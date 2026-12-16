@@ -321,6 +321,44 @@ legend{font-family:var(--serif);font-size:21px;margin-bottom:8px;padding:0}
 .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
 .ch button{aspect-ratio:1/1.05;border-radius:26px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;align-content:center;gap:14px;font-family:var(--serif);font-size:24px}
 .pin .lk{justify-self:start}
+.pin .warn{color:var(--ortext)}
+
+/* App-Sperre */
+#lock{position:fixed;inset:0;z-index:85;background:var(--sand) linear-gradient(180deg,var(--top),var(--sand));display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));overflow:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lkc{width:100%;max-width:340px;display:grid;justify-items:center;text-align:center;gap:10px}
+.lkc .word svg{width:122px;height:36px}
+.lkc h2{font-size:38px;line-height:1.05;margin:14px 0 0}
+.lkc p{color:var(--ink2);min-height:24px}
+.lkc p.bad{color:var(--ortext);font-weight:600}
+.dots{display:flex;gap:16px;justify-content:center;margin:10px 0 16px}
+.dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink2);transition:background .12s,box-shadow .12s}
+.dots i.on{background:var(--or);box-shadow:none}
+.dots.bad{animation:shake .42s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.kp{display:grid;grid-template-columns:repeat(3,74px);gap:14px 26px;justify-content:center}
+.kp button{width:74px;height:74px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-family:var(--serif);font-size:30px;line-height:1;color:var(--ink);display:grid;place-items:center;touch-action:manipulation;transition:background .1s}
+.kp button:active{background:var(--sand2)}
+.kp .fn{background:none;box-shadow:none;color:var(--ink2)}
+.kp .fn .i{width:30px;height:30px;stroke-width:1.5}
+.kp button:disabled{opacity:.35}
+.lkc .lk{margin-top:12px}
+@media(max-height:660px){.lkc h2{font-size:30px;margin-top:4px}.dots{margin:4px 0 10px}.kp{grid-template-columns:repeat(3,64px);gap:10px 24px}.kp button{width:64px;height:64px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){.dots.bad{animation:none}}
+.lks{border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px;display:grid;gap:12px}
+.lks h3{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+.lks .hint{margin:0}
+.lks .seg{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+.lks .chk{min-height:44px}
+.lks>.lk{justify-self:start}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btns .btn{flex:1 1 140px}
+.pinin{-webkit-text-security:disc;letter-spacing:.3em}
+.nks{display:grid;margin:-4px 0 2px}
+.nk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;padding:9px 2px;cursor:pointer}
+.nk input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--or)}
+.nk b{display:block;font-weight:600}
+.nk small{display:block;color:var(--mute);font-size:14px;line-height:1.35;margin-top:1px}
+.lks .warn{margin:0}
 
 /* Kiste und Los */
 #fx{position:fixed;inset:0;z-index:80;background:radial-gradient(120% 70% at 50% 42%,light-dark(#FCF5EA,#2A2019),var(--sand));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
@@ -393,6 +431,7 @@ legend{font-family:var(--serif);font-size:21px;margin-bottom:8px;padding:0}
 <div id="login" hidden role="dialog" aria-modal="true" aria-label="Anmelden"></div>
 <div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Foto"></div>
 <div id="fx" hidden role="dialog" aria-modal="true" aria-label="Ziehung"></div>
+<div id="lock" hidden role="dialog" aria-modal="true" aria-label="forme ist gesperrt"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -451,6 +490,9 @@ const I = {
   flame:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21c-3.6 0-6.5-2.6-6.5-6.3 0-2.6 1.4-4.4 2.9-6 .2 1.6 1 2.7 2.1 3.1-.3-3.4 1.5-6.4 4.4-8.3-.3 3 3.6 5.4 3.6 10.6 0 3.9-2.9 6.9-6.5 6.9z"/><path d="M12 21c-1.5 0-2.7-1.1-2.7-2.8 0-1.6 1.3-2.6 2.2-3.8.9 1.5 3.2 2 3.2 4 0 1.5-1.2 2.6-2.7 2.6z"/></svg>',
   ticket:'<svg class="i" viewBox="0 0 24 24"><path d="M3.5 8A1.5 1.5 0 0 1 5 6.5h14A1.5 1.5 0 0 1 20.5 8v2a2 2 0 0 0 0 4v2a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2a2 2 0 0 0 0-4z"/><path d="M14.5 7.5v1.5M14.5 11.25v1.5M14.5 15v1.5"/></svg>',
   fork:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3.5v5.5a2 2 0 0 0 4 0V3.5M9 3.5v17"/><path d="M17 20.5v-17c-1.9.8-3 3.2-3 6.2 0 2.3.9 3.5 3 3.8"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
+  face:'<svg class="i" viewBox="0 0 24 24"><path d="M4 8.5v-2A2.5 2.5 0 0 1 6.5 4h2M15.5 4h2A2.5 2.5 0 0 1 20 6.5v2M20 15.5v2a2.5 2.5 0 0 1-2.5 2.5h-2M8.5 20h-2A2.5 2.5 0 0 1 4 17.5v-2M9 9v1.5M15 9v1.5M12 9v4.5h-1M9.5 16.2c1.4 1 3.6 1 5 0"/></svg>',
+  del:'<svg class="i" viewBox="0 0 24 24"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9L3.5 12z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/></svg>',
   leaf:'<svg class="i" viewBox="0 0 24 24"><path d="M5.5 18.5C5 10.5 10 5 19 4.5c.5 9-4.6 14.3-12.5 14.5z"/><path d="M5 19.5c2.5-4 5.5-7 9-9"/></svg>',
 };
 
@@ -496,6 +538,7 @@ function rnd(n){ const r = new Uint32Array(1); crypto.getRandomValues(r); return
 const ls = {
   get(k){ try { return localStorage.getItem(k); } catch { return null; } },
   set(k,v){ try { localStorage.setItem(k,v); } catch {} },
+  del(k){ try { localStorage.removeItem(k); } catch {} },
 };
 const S = {
   me:null, uid:null, email:'', auth:'wait', tab:'aktivitaet', week:monday(today()), kp:null, zp:null,
@@ -504,6 +547,8 @@ const S = {
   mode:'connecting', synced:false, slow:false, loadedAt:0, rtDown:false,
   sheet:null, armed:null, fx:null,
   intro:'wait', bootTimeout:false,
+  locked:false, lk:{buf:'', busy:false, msg:'', bad:false}, loginNote:'', loginMail:'',
+  push:{sub:null, prefs:{}, busy:false, msg:'', ok:false},
 };
 const ready = () => S.mode === 'online' && S.synced;
 const canWrite = () => ready() && S.auth === 'in';
@@ -740,7 +785,7 @@ async function connect(){
   sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') setTimeout(signedOut, 0); });
   let session = null;
   try { session = (await sb.auth.getSession()).data?.session || null; } catch {}
-  if (session) signedIn(session);
+  if (session){ if (lockCfg(session.user.id)) S.locked = true; signedIn(session); checkIntro(); }
   else { S.auth = 'out'; authSettled(); }
 }
 function authSettled(){
@@ -763,7 +808,8 @@ async function signedIn(session){
   subscribe();
   await loadAll();
   if (S.uid !== uid) return;
-  if (S.intro === 'done' && !loginEl.hidden) enterApp();
+  pushSync();
+  if (S.intro === 'done' && !S.locked && document.body.classList.contains('boot')) enterApp();
   else render();
 }
 function signedOut(){
@@ -772,16 +818,17 @@ function signedOut(){
   clearTimeout(loadT); pend.clear(); inflight.clear();
   for (const e of PH.values()) if (e.url.startsWith('blob:')) URL.revokeObjectURL(e.url);
   PH.clear();
-  Object.assign(S, {uid:null, email:'', me:null, kp:null, zp:null, auth:'out', mode:'connecting', synced:false, slow:false, c:EMPTY(), cfg:null, armed:null});
+  Object.assign(S, {uid:null, email:'', me:null, kp:null, zp:null, auth:'out', mode:'connecting', synced:false, slow:false, c:EMPTY(), cfg:null, armed:null, push:{sub:null, prefs:{}, busy:false, msg:'', ok:false}});
   if (S.sheet){ S.sheet = null; $('#sheet').hidden = true; $('#panel').innerHTML = ''; }
   if (!fx.hidden){ fxT.forEach(clearTimeout); fxT = []; fx.hidden = true; fx.innerHTML = ''; S.fx = null; }
   $('#lbx').hidden = true; $('#lbx').innerHTML = '';
+  hideLock();
   document.body.style.overflow = '';
   if (S.intro === 'done') showLogin(true); else checkIntro();
 }
 function logout(){
   if (!sb) return;
-  sb.auth.signOut({scope:'local'}).catch(() => {}).finally(signedOut);
+  pushForget().finally(() => sb.auth.signOut({scope:'local'}).catch(() => {}).finally(signedOut));
 }
 function loginMsg(e){
   const c = e?.code || '', m = String(e?.message || '');
@@ -794,6 +841,7 @@ function loginMsg(e){
 async function doLogin(){
   const mail = $('#l-mail'), pw = $('#l-pw'), w = $('#l-warn'), btn = $('#l-go');
   if (!mail || !sb || btn.disabled) return;
+  S.loginNote = '';
   const say = t => { w.textContent = t; w.hidden = false; };
   if (!mail.value.trim() || !pw.value) return say('Bitte E-Mail und Passwort eingeben.');
   btn.disabled = true; btn.textContent = 'Anmelden …'; w.hidden = true;
@@ -821,6 +869,336 @@ async function savePw(){
     : 'Das hat nicht geklappt. Bitte noch einmal versuchen.');
 }
 
+/* ---------- App-Sperre ---------- */
+const lockEl = $('#lock');
+const BIO = /iPhone/.test(navigator.userAgent) ? 'Face ID' : /Macintosh/.test(navigator.userAgent) ? (navigator.maxTouchPoints > 1 ? 'Face ID oder Touch ID' : 'Touch ID') : 'Fingerabdruck';
+const LK_AFTER = [[0, 'Sofort'], [60, '1 Min.'], [300, '5 Min.'], [900, '15 Min.']];
+const lkKey = uid => 'forme.lock.' + uid, lfKey = uid => 'forme.lockf.' + uid;
+const b64u = {
+  enc: u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+  dec: s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0)),
+};
+let bioOK = false, bioBusy = false, bioAt = 0, lkTick = 0, hidAt = 0, picking = 0;
+(async () => { try { bioOK = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch {} })();
+function lockCfg(uid = S.uid){
+  if (!uid) return null;
+  let c = null; try { c = JSON.parse(ls.get(lkKey(uid)) || 'null'); } catch {}
+  return c && c.v === 1 && typeof c.hash === 'string' && typeof c.salt === 'string' && c.len >= 4 && c.len <= 6 ? c : null;
+}
+function lockSave(c){ ls.set(lkKey(S.uid), JSON.stringify(c)); }
+function lockFails(){ let f = null; try { f = JSON.parse(ls.get(lfKey(S.uid)) || 'null'); } catch {} return f && typeof f.n === 'number' ? f : {n:0, until:0}; }
+function setFails(f){ if (f.n) ls.set(lfKey(S.uid), JSON.stringify(f)); else ls.del(lfKey(S.uid)); }
+function forgetCred(id){ try { if (id && PublicKeyCredential.signalUnknownCredential) PublicKeyCredential.signalUnknownCredential({rpId:location.hostname, credentialId:id}).catch(() => {}); } catch {} }
+function lockDrop(){ const c = lockCfg(); if (c?.cred) forgetCred(c.cred); ls.del(lkKey(S.uid)); ls.del(lfKey(S.uid)); }
+async function pinHash(pin, salt){
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt:b64u.dec(salt), iterations:150000}, k, 256);
+  return b64u.enc(new Uint8Array(bits));
+}
+async function bioCreate(){
+  const cred = await navigator.credentials.create({publicKey:{
+    rp:{name:'forme'},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)), name:S.email || 'forme', displayName:'forme' + (P[S.me] ? ' · ' + P[S.me].n : '')},
+    challenge:crypto.getRandomValues(new Uint8Array(32)),
+    pubKeyCredParams:[{type:'public-key', alg:-7}, {type:'public-key', alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:'platform', userVerification:'required', residentKey:'discouraged'},
+    timeout:60000, attestation:'none',
+  }});
+  if (!cred?.rawId) throw new Error('bio');
+  return b64u.enc(new Uint8Array(cred.rawId));
+}
+async function bioCheck(id){
+  const a = await navigator.credentials.get({publicKey:{
+    challenge:crypto.getRandomValues(new Uint8Array(32)),
+    allowCredentials:[{type:'public-key', id:b64u.dec(id)}],
+    userVerification:'required', timeout:60000,
+  }});
+  const ad = new Uint8Array(a?.response?.authenticatorData || new ArrayBuffer(0));
+  return ad.length > 32 && (ad[32] & 4) === 4 && b64u.enc(new Uint8Array(a.rawId)) === id;
+}
+const pickingNow = () => picking && Date.now() - picking < 180000;
+function setInert(on){ for (const q of ['.app', '#sheet', '#login', '#lbx', '#fx']){ const el = $(q); if (el) el.inert = on; } }
+function lockName(){ const p = S.me || ls.get('forme.me.' + S.uid); return P[p]?.n || ''; }
+function lockHTML(){
+  const c = lockCfg(), n = lockName(), bio = !!(c?.bio && c.cred);
+  const word = `<span class="word" aria-hidden="true">${$('.top .word').innerHTML}</span>`;
+  const keys = ['1','2','3','4','5','6','7','8','9'].map(k => `<button type="button" data-a="kd" data-v="${k}">${k}</button>`).join('')
+    + (bio ? `<button type="button" class="fn" data-a="kbio" aria-label="Mit ${BIO} entsperren">${I.face}</button>` : '<span></span>')
+    + '<button type="button" data-a="kd" data-v="0">0</button>'
+    + `<button type="button" class="fn" data-a="kdel" aria-label="Letzte Ziffer löschen">${I.del}</button>`;
+  return `<div class="lkc">${word}<h2>${n ? `Hallo, ${esc(n)}.` : 'forme ist gesperrt.'}</h2>
+    <p id="k-msg" aria-live="polite"></p>
+    <div class="dots" aria-hidden="true">${'<i></i>'.repeat(c?.len || 4)}</div>
+    <div class="kp" role="group" aria-label="PIN eingeben">${keys}</div>
+    <button class="lk" type="button" data-a="kforgot">PIN vergessen?</button></div>`;
+}
+function lockPaint(){
+  if (!S.locked || lockEl.hidden) return;
+  const c = lockCfg(), f = lockFails(), wait = Math.max(0, Math.ceil((f.until - Date.now()) / 1000));
+  lockEl.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i < S.lk.buf.length));
+  let t = S.lk.msg, bad = S.lk.bad;
+  if (wait){ t = `Zu viele Versuche. Bitte warte ${wait} Sekunden.`; bad = true; }
+  else if (!t) t = c?.bio && c.cred ? `Entsperre mit ${BIO} oder deiner PIN.` : 'Gib deine PIN ein.';
+  const m = $('#k-msg'); if (m){ if (m.textContent !== t) m.textContent = t; m.classList.toggle('bad', !!bad); }
+  lockEl.querySelectorAll('[data-a=kd],[data-a=kdel]').forEach(b => { b.disabled = !!wait || S.lk.busy; });
+  clearTimeout(lkTick);
+  if (wait) lkTick = setTimeout(lockPaint, 1000);
+}
+function showLock(animate){
+  S.lk = {buf:'', busy:false, msg:'', bad:false};
+  lockEl.innerHTML = lockHTML(); lockEl.hidden = false; lockEl.scrollTop = 0;
+  setInert(true);
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  lockPaint();
+  if (animate && !RM) lockEl.animate([{opacity:0}, {opacity:1}], {duration:240, easing:'ease-out'});
+}
+function hideLock(){
+  S.locked = false; clearTimeout(lkTick);
+  lockEl.hidden = true; lockEl.innerHTML = ''; setInert(false);
+}
+function lockNow(animate){
+  if (S.locked || S.auth !== 'in' || !lockCfg()) return;
+  S.locked = true; showLock(animate);
+}
+function unlock(){
+  if (!S.locked) return;
+  S.locked = false; clearTimeout(lkTick); setFails({n:0, until:0}); setInert(false);
+  if (document.body.classList.contains('boot')){ if (S.intro === 'done' && S.auth === 'in' && loginEl.hidden) enterApp(); }
+  else render();
+  const done = () => { if (!S.locked){ lockEl.hidden = true; lockEl.innerHTML = ''; } };
+  if (RM) done(); else lockEl.animate([{opacity:1}, {opacity:0}], {duration:260, easing:'ease-in'}).finished.then(done, done);
+}
+function autoBio(){ const c = lockCfg(); if (c?.bio && c.cred && !document.hidden && Date.now() - bioAt > 3000) tryBio(true); }
+async function tryBio(quiet){
+  const c = lockCfg();
+  if (!S.locked || !c?.bio || !c.cred || bioBusy) return;
+  bioBusy = true;
+  try {
+    if (await bioCheck(c.cred)) return unlock();
+    throw new Error('uv');
+  } catch (e){
+    if (!quiet && S.locked){ S.lk.msg = e?.name === 'NotAllowedError' ? `${BIO} abgebrochen. Gib deine PIN ein.` : `${BIO} hat nicht geklappt. Gib deine PIN ein.`; S.lk.bad = false; lockPaint(); }
+  } finally { bioBusy = false; bioAt = Date.now(); }
+}
+async function keyDigit(d){
+  if (!S.locked || S.lk.busy) return;
+  const c = lockCfg(); if (!c) return unlock();
+  if (lockFails().until > Date.now() || S.lk.buf.length >= c.len) return lockPaint();
+  S.lk.buf += d; S.lk.bad = false; lockPaint();
+  if (S.lk.buf.length < c.len) return;
+  S.lk.busy = true; lockPaint();
+  let ok = false;
+  try { ok = (await pinHash(S.lk.buf, c.salt)) === c.hash; } catch {}
+  S.lk.busy = false;
+  if (!S.locked) return;
+  if (ok) return unlock();
+  const f = lockFails(); f.n++;
+  if (f.n >= 10) return lockReset('Zu viele falsche PIN-Versuche. Die App-Sperre ist ausgeschaltet. Bitte melde dich mit deinem Passwort an.');
+  if (f.n >= 5) f.until = Date.now() + 30000;
+  setFails(f);
+  S.lk.buf = ''; S.lk.bad = true;
+  S.lk.msg = f.n >= 3 ? `Falsche PIN. Noch ${10 - f.n} Versuche, dann wirst du abgemeldet.` : 'Falsche PIN.';
+  lockPaint();
+  const dots = lockEl.querySelector('.dots');
+  if (dots){ dots.classList.remove('bad'); void dots.offsetWidth; dots.classList.add('bad'); }
+}
+function keyDel(){ if (S.locked && !S.lk.busy && S.lk.buf){ S.lk.buf = S.lk.buf.slice(0, -1); lockPaint(); } }
+function lockReset(note){
+  S.loginMail = S.email; S.loginNote = note || '';
+  lockDrop(); hideLock();
+  logout();
+}
+function lockSec(){
+  const c = lockCfg();
+  if (S.sheet?.pinEdit) return `<h3>${c ? 'PIN ändern' : 'PIN einrichten'}</h3>
+    <form id="kf" class="form" novalidate>
+      <label class="fld"><span class="fl">Neue PIN (4 bis 6 Ziffern)</span><span class="inp"><input id="k-1" class="pinin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></span></label>
+      <label class="fld"><span class="fl">PIN wiederholen</span><span class="inp"><input id="k-2" class="pinin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></span></label>
+      <p class="warn" id="k-warn" role="alert" hidden></p>
+      <div class="btns"><button class="btn ghost" type="button" data-a="lockcancel">Abbrechen</button><button class="btn pri" type="submit" id="k-go">PIN speichern</button></div>
+    </form>`;
+  if (!c) return `<h3>App-Sperre</h3><p class="hint">Schützt forme auf diesem Gerät mit einer PIN${bioOK ? ` oder mit ${BIO}` : ''}, falls jemand dein entsperrtes Handy in die Hand nimmt.</p>
+    <button class="btn out wide" type="button" data-a="lockset">${I.lock}PIN einrichten</button>`;
+  return `<h3>App-Sperre</h3><p class="hint">Eingeschaltet. Gilt nur für dieses Gerät.</p>
+    <div><span class="fl">Automatisch sperren</span><div class="seg" role="group" aria-label="Automatisch sperren">${LK_AFTER.map(([sec, t]) => `<button type="button" data-a="lockafter" data-v="${sec}" aria-pressed="${c.after === sec}">${t}</button>`).join('')}</div></div>
+    ${bioOK ? `<label class="chk"><input type="checkbox" id="k-bio"${c.bio && c.cred ? ' checked' : ''}>Mit ${BIO} entsperren</label>` : ''}
+    <p class="warn" id="k-warn" role="alert" hidden></p>
+    <div class="btns"><button class="btn out" type="button" data-a="lockset">PIN ändern</button><button class="btn ghost" type="button" data-a="lockoff">Ausschalten</button></div>
+    <button class="lk" type="button" data-a="locknow">Jetzt sperren</button>`;
+}
+function paintLks(){ const el = $('#lks'); if (el) el.innerHTML = lockSec(); }
+async function savePin(){
+  const a = $('#k-1').value.trim(), b = $('#k-2').value.trim(), w = $('#k-warn'), btn = $('#k-go');
+  const say = t => { w.textContent = t; w.hidden = false; };
+  if (!/^\d{4,6}$/.test(a)) return say('Die PIN muss aus 4 bis 6 Ziffern bestehen.');
+  if (/^(\d)\1+$/.test(a) || '0123456789'.includes(a) || '9876543210'.includes(a)) return say('Bitte keine einfache Folge wie 1234 oder 1111.');
+  if (a !== b) return say('Die beiden PINs stimmen nicht überein.');
+  btn.disabled = true;
+  const old = lockCfg();
+  try {
+    const salt = b64u.enc(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await pinHash(a, salt);
+    lockSave({v:1, len:a.length, salt, hash, after:old ? old.after : 0, bio:!!old?.bio, cred:old?.cred || null});
+    setFails({n:0, until:0});
+  } catch { btn.disabled = false; return say('Die PIN konnte nicht gespeichert werden.'); }
+  if (S.sheet) S.sheet.pinEdit = false;
+  paintLks(); toast(old ? 'PIN geändert' : 'App-Sperre ist eingeschaltet');
+}
+async function setBio(on){
+  const c = lockCfg(); if (!c) return paintLks();
+  if (!on){ forgetCred(c.cred); c.bio = false; c.cred = null; lockSave(c); return paintLks(); }
+  const box = $('#k-bio'); if (box) box.disabled = true;
+  try {
+    const id = await bioCreate();
+    const now = lockCfg(); if (!now) return paintLks();
+    now.cred = id; now.bio = true; lockSave(now); paintLks(); toast(`${BIO} ist eingerichtet`);
+  } catch (e){
+    paintLks();
+    const w = $('#k-warn'); if (w){ w.textContent = e?.name === 'NotAllowedError' ? `${BIO} wurde abgebrochen.` : `${BIO} konnte nicht eingerichtet werden.`; w.hidden = false; }
+  }
+}
+
+/* ---------- Mitteilungen ---------- */
+const VAPID_PUB = 'BNPesXkV_olBoQW1-Ui6GHf8r45jsbOt2WCV9B8b1osvfBwLyHcm035QIGJyMs4AvT3aNtdx03k4TAln_aqG_Wg';
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let swReg = null;
+if ('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { const g = e.data?.go; if (typeof g === 'string' && TABS[g] && S.auth === 'in') setTab(g); });
+}
+const swReady = () => swReg ? Promise.resolve(swReg) : Promise.race([navigator.serviceWorker.ready, new Promise((_, rej) => setTimeout(() => rej(new Error('sw')), 8000))]);
+const otherName = () => P[PEOPLE.find(p => p !== S.me)]?.n || 'Die andere Person';
+function pushKinds(){
+  const o = otherName();
+  return [
+    ['abend', 'Erinnerung um 20 Uhr', 'Wenn du an dem Tag noch nichts eingetragen hast.'],
+    ['akt', `${o} war beim Sport`, `Sobald ${o} etwas einträgt.`],
+    ['einl', `${o} löst etwas ein`, 'Überraschung geöffnet oder Strafe gezogen.'],
+    ['stand', 'Tabellenstand', 'Sonntags um 12 Uhr.'],
+    ['endspurt', 'Endspurt', 'Sonntags um 18 Uhr, wenn dir noch Punkte fehlen.'],
+    ['woche', 'Wochenabschluss', 'Montags um 8 Uhr.'],
+    ['strafe', 'Offene Strafe', 'Wenn sie nach 3 Tagen noch nicht abgehakt ist.'],
+    ['mess', 'Messwerte', 'Am Monatsersten um 9 Uhr.'],
+  ];
+}
+function pushState(){
+  if (!PUSH_OK) return IOS && !STANDALONE ? 'home' : 'unsupported';
+  if (Notification.permission === 'denied') return 'denied';
+  return S.push.sub ? 'on' : 'off';
+}
+async function pushSave(sub){
+  const j = sub.toJSON();
+  const {error} = await sb.rpc('push_save', {p_endpoint:j.endpoint, p_p256dh:j.keys?.p256dh || '', p_auth:j.keys?.auth || '', p_ua:navigator.userAgent.slice(0, 200)});
+  if (error) throw error;
+}
+async function pushSync(){
+  if (!sb || S.auth !== 'in') return;
+  const uid = S.uid;
+  if (PUSH_OK && Notification.permission === 'granted'){
+    try {
+      const sub = await (await swReady()).pushManager.getSubscription();
+      if (sub) await pushSave(sub);
+      if (S.uid === uid) S.push.sub = sub;
+    } catch {}
+  } else S.push.sub = null;
+  try {
+    const {data, error} = await sb.from('push_prefs').select('prefs').maybeSingle();
+    if (!error && S.uid === uid) S.push.prefs = data?.prefs && typeof data.prefs === 'object' && !Array.isArray(data.prefs) ? data.prefs : {};
+  } catch {}
+  paintNts();
+}
+function pushOn(){
+  if (!PUSH_OK || !sb || S.push.busy) return;
+  const opts = {userVisibleOnly:true, applicationServerKey:b64u.dec(VAPID_PUB)};
+  // subscribe() direkt im Tipp aufrufen, sonst fragt das iPhone nicht nach der Erlaubnis
+  const p = swReg ? swReg.pushManager.subscribe(opts) : swReady().then(r => r.pushManager.subscribe(opts));
+  S.push.busy = true; S.push.msg = ''; paintNts();
+  p.then(async sub => { await pushSave(sub); S.push.sub = sub; toast('Mitteilungen sind eingeschaltet'); })
+   .catch(e => {
+     if (Notification.permission === 'denied') return;
+     S.push.ok = false;
+     S.push.msg = e?.name === 'NotAllowedError' ? 'Ohne deine Erlaubnis kann forme keine Mitteilungen schicken.'
+       : e instanceof DOMException ? 'Dieses Gerät konnte sich nicht für Mitteilungen anmelden. Bitte später noch einmal versuchen.'
+       : isNet(e) ? 'Keine Verbindung. Bitte später noch einmal versuchen.'
+       : 'Mitteilungen konnten nicht eingeschaltet werden. Ist das Skript 3-push.sql in Supabase ausgeführt?';
+   })
+   .finally(() => { S.push.busy = false; paintNts(); });
+}
+async function pushOff(){
+  const sub = S.push.sub; if (!sub || S.push.busy) return;
+  S.push.busy = true; S.push.msg = ''; paintNts();
+  try { await sb.rpc('push_drop', {p_endpoint:sub.endpoint}); } catch {}
+  try { await sub.unsubscribe(); } catch {}
+  S.push.sub = null; S.push.busy = false; paintNts();
+  toast('Mitteilungen auf diesem Gerät ausgeschaltet');
+}
+async function pushForget(){
+  try {
+    const sub = S.push.sub || (PUSH_OK && swReg && Notification.permission === 'granted' ? await swReg.pushManager.getSubscription() : null);
+    if (!sub || !sb) return;
+    await Promise.race([sb.rpc('push_drop', {p_endpoint:sub.endpoint}), new Promise(r => setTimeout(r, 2500))]);
+    await sub.unsubscribe();
+  } catch {}
+}
+async function pushPref(k, on){
+  if (!sb || !S.uid) return;
+  const prefs = {...S.push.prefs, [k]:on}; S.push.prefs = prefs;
+  let error = null;
+  try { ({error} = await sb.from('push_prefs').upsert({user_id:S.uid, prefs, updated_at:new Date().toISOString()}, {onConflict:'user_id'})); } catch (e){ error = e; }
+  if (error){ toast(isNet(error) ? 'Keine Verbindung. Die Einstellung wurde nicht gespeichert.' : 'Die Einstellung konnte nicht gespeichert werden.'); pushSync(); }
+}
+function pushVerdict(st){
+  if (!st) return [false, 'Supabase hat nicht rechtzeitig geantwortet. Gibt es die Funktion „push“?'];
+  if (st.timed_out) return [false, 'Die Funktion „push“ hat zu lange gebraucht.'];
+  if (st.status === 401) return [false, 'Die Funktion „push“ verlangt eine Anmeldung. Schalte in Supabase bei der Funktion die JWT-Prüfung aus.'];
+  if (st.status === 404) return [false, 'Die Funktion „push“ wurde nicht gefunden. Heißt sie genau „push“?'];
+  if (st.status === 403) return [false, 'Die Funktion lehnt ab: Das Secret FORME_PUSH_SECRET stimmt nicht mit 3-push.sql überein.'];
+  if (st.status !== 200) return [false, `Die Funktion meldet einen Fehler${st.status ? ` (${st.status})` : ''}${st.error ? ': ' + st.error : ''}`];
+  const rs = Array.isArray(st.results) ? st.results : [];
+  if (rs.some(r => r.status >= 200 && r.status < 300)) return [true, 'Gesendet. Die Mitteilung sollte gleich erscheinen.'];
+  const r = rs[0];
+  if (!r) return [false, 'Für dieses Gerät kam keine Antwort.'];
+  if (r.status === 404 || r.status === 410) return [false, 'Dieses Gerät ist beim Mitteilungsdienst abgemeldet. Schalte Mitteilungen aus und wieder ein.'];
+  return [false, `Der Mitteilungsdienst lehnt ab${r.status ? ` (${r.status})` : ''}${r.text ? ': ' + r.text : ''}`];
+}
+async function pushTest(){
+  if (!sb || S.push.busy) return;
+  S.push.busy = true; S.push.ok = true; S.push.msg = 'Wird gesendet …'; paintNts();
+  let ok = false, txt = '';
+  try {
+    const {data:rid, error} = await sb.rpc('push_test');
+    if (error) throw error;
+    if (!rid) txt = 'Dieses Gerät ist noch nicht registriert. Schalte Mitteilungen aus und wieder ein.';
+    else {
+      let st = null;
+      for (let i = 0; i < 15 && !st; i++){
+        await new Promise(r => setTimeout(r, 1000));
+        const {data} = await sb.rpc('push_status', {rid});
+        if (data?.state === 'done') st = data;
+      }
+      [ok, txt] = pushVerdict(st);
+    }
+  } catch (e){ txt = isNet(e) ? 'Keine Verbindung.' : 'Der Test hat nicht geklappt. Ist das Skript 3-push.sql in Supabase ausgeführt?'; }
+  S.push.busy = false; S.push.ok = ok; S.push.msg = txt; paintNts();
+}
+function ntsSec(){
+  const st = pushState(), busy = S.push.busy ? ' disabled' : '';
+  const msg = S.push.msg ? `<p class="warn${S.push.ok ? ' ok' : ''}" id="n-warn" role="status">${esc(S.push.msg)}</p>` : '';
+  const h = '<h3>Mitteilungen</h3>';
+  if (st === 'home') return h + '<p class="hint">Mitteilungen gehen auf dem iPhone nur, wenn du forme vom Home-Bildschirm aus öffnest.</p>';
+  if (st === 'unsupported') return h + '<p class="hint">Dieser Browser kann keine Mitteilungen empfangen.</p>';
+  if (st === 'denied') return h + `<p class="hint">Mitteilungen sind für forme ausgeschaltet. ${IOS ? 'Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen → forme.' : 'Erlauben kannst du sie in den Website-Einstellungen deines Browsers.'}</p>`;
+  if (st === 'off') return h + `<p class="hint">Erinnerungen, Wochenstand und was ${esc(otherName())} macht, direkt aufs Handy. Was genau, wählst du danach aus.</p>${msg}
+    <button class="btn out wide" type="button" data-a="pushon"${busy}>${I.bell}Mitteilungen einschalten</button>`;
+  return h + `<p class="hint">Eingeschaltet auf diesem Gerät. Wähle, was du bekommen möchtest:</p>
+    <div class="nks">${pushKinds().map(([k, t, d]) => `<label class="nk"><input type="checkbox" data-pk="${k}"${S.push.prefs[k] !== false ? ' checked' : ''}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>
+    ${msg}
+    <div class="btns"><button class="btn out" type="button" data-a="pushtest"${busy}>Test senden</button><button class="btn ghost" type="button" data-a="pushoff"${busy}>Ausschalten</button></div>`;
+}
+function paintNts(){ const el = $('#nts'); if (el) el.innerHTML = ntsSec(); }
+
 /* ---------- Fotos ---------- */
 const PH = new Map(), phWant = new Set();
 const PIX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -835,9 +1213,9 @@ async function fetchUrls(){
   const ids = [...phWant]; phWant.clear();
   if (!ids.length || !sb) return;
   try {
-    const {data, error} = await sb.storage.from('fotos').createSignedUrls(ids, 3600);
+    const {data, error} = await sb.storage.from('fotos').createSignedUrls(ids, 600);
     if (error) throw error;
-    const exp = Date.now() + 3600e3;
+    const exp = Date.now() + 600e3;
     for (const r of data || []) if (r?.path && typeof r.signedUrl === 'string' && /^https:\/\//.test(r.signedUrl)) PH.set(r.path, {url:r.signedUrl, exp});
   } catch {}
   for (const id of ids) if (!PH.has(id)) PH.set(id, {url:PIX, exp:Date.now() + 300e3});
@@ -1423,6 +1801,8 @@ function sheetAcct(){
   const p = S.me;
   return `<div class="sh-h"><h2 id="sh-t">Dein Konto</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <div class="acc">${P[p] ? av(p, 'lg') : ''}<div><p class="nm">${P[p] ? P[p].n : ''}</p><p class="meta">${esc(S.email)}</p></div></div>
+  <div id="lks" class="lks">${lockSec()}</div>
+  <div id="nts" class="lks">${ntsSec()}</div>
   <form id="pwf" class="form pwf" novalidate><fieldset><legend>Passwort ändern</legend>
     <label class="fld"><span class="fl">Neues Passwort</span><span class="inp"><input type="password" id="p-1" autocomplete="new-password" minlength="8"></span></label>
     <label class="fld"><span class="fl">Neues Passwort wiederholen</span><span class="inp"><input type="password" id="p-2" autocomplete="new-password" minlength="8"></span></label>
@@ -1474,9 +1854,9 @@ function loginHTML(){
   if (S.auth === 'error') return `<div class="pin">${word}<h2>Keine Verbindung.</h2><p>forme kann gerade nicht prüfen, wer du bist. Prüfe dein Internet und versuche es noch einmal.</p><button class="btn pri wide" type="button" data-a="retry">Erneut versuchen</button><button class="lk" type="button" data-a="logout">Abmelden</button></div>`;
   return `<div class="pin">${word}<h2>Schön, dass du da bist.</h2><p>Melde dich mit deinem forme-Konto an.</p>
     <form id="lf" class="form" novalidate>
-      <label class="fld"><span class="fl">E-Mail</span><span class="inp"><input type="email" id="l-mail" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></span></label>
+      <label class="fld"><span class="fl">E-Mail</span><span class="inp"><input type="email" id="l-mail" value="${esc(S.loginMail)}" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next"></span></label>
       <label class="fld"><span class="fl">Passwort</span><span class="inp"><input type="password" id="l-pw" autocomplete="current-password" enterkeyhint="go"></span></label>
-      <p class="warn" id="l-warn" role="alert" hidden></p>
+      <p class="warn" id="l-warn" role="alert"${S.loginNote ? '' : ' hidden'}>${esc(S.loginNote)}</p>
       <button class="btn pri wide" type="submit" id="l-go">Anmelden</button>
     </form></div>`;
 }
@@ -1538,7 +1918,7 @@ setTimeout(() => { if (S.intro === 'wait' || S.intro === 'queued') splash.queryS
 setTimeout(() => { S.bootTimeout = true; checkIntro(); }, 8000);
 function checkIntro(){
   if (S.intro !== 'wait') return;
-  if (!((S.auth === 'in' && ready()) || LOGIN_STATES.includes(S.auth) || S.slow || S.bootTimeout)) return;
+  if (!(S.locked || (S.auth === 'in' && ready()) || LOGIN_STATES.includes(S.auth) || S.slow || S.bootTimeout)) return;
   S.intro = 'queued';
   setTimeout(() => {
     const fonts = document.fonts?.ready || Promise.resolve();
@@ -1546,26 +1926,33 @@ function checkIntro(){
   }, Math.max(0, 1100 - (performance.now() - T_BOOT)));
 }
 const LOGIN_STATES = ['out', 'nomember', 'noconfig', 'error'];
-function runIntro(){ try { LOGIN_STATES.includes(S.auth) ? introLogin() : intro(); } catch { endIntro(); } }
-function introLogin(){
+function runIntro(){ try { S.locked ? introLogin(lockEl) : LOGIN_STATES.includes(S.auth) ? introLogin(loginEl) : intro(); } catch { endIntro(); } }
+function introLogin(el){
   S.intro = 'run';
-  showLogin(false);
-  const target = loginEl.querySelector('.word');
+  if (el === lockEl) showLock(false); else showLogin(false);
+  const target = el.querySelector('.word');
   if (RM){
     splash.animate([{opacity:1}, {opacity:0}], {duration:220, fill:'forwards'});
-    return setTimeout(() => { splash.hidden = true; S.intro = 'done'; }, 240);
+    return setTimeout(() => { splash.hidden = true; introLoginDone(el); }, 240);
   }
   const sw = splash.querySelector('.spw');
   const a = sw.getBoundingClientRect(), b = target.getBoundingClientRect();
   const sc = b.width / a.width, dx = b.left - a.left, dy = b.top - a.top;
-  for (const el of splash.querySelectorAll('.spl, .spm')) el.animate([{opacity:0}], {duration:220, fill:'forwards'});
+  for (const x of splash.querySelectorAll('.spl, .spm')) x.animate([{opacity:0}], {duration:220, fill:'forwards'});
   sw.animate([{transform:'translate(0,0) scale(1)'}, {transform:`translate(${dx}px,${dy}px) scale(${sc})`}], {duration:760, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'});
   target.style.opacity = '0';
   const ease = 'cubic-bezier(.2,.8,.2,1)';
-  const els = [...loginEl.querySelectorAll('.pin > :not(.word):not(form), .pin form > *')];
-  els.forEach((el, i) => el.animate([{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'none'}], {delay:560 + 45 * i, duration:540, easing:ease, fill:'backwards'}));
+  const els = [...el.querySelectorAll('.pin > :not(.word):not(form), .pin form > *, .lkc > :not(.word)')];
+  els.forEach((x, i) => x.animate([{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'none'}], {delay:560 + 45 * i, duration:540, easing:ease, fill:'backwards'}));
   setTimeout(() => { target.style.opacity = ''; splash.hidden = true; }, 760);
-  setTimeout(() => { S.intro = 'done'; if (S.auth === 'in') enterApp(); }, 560 + 45 * els.length + 540);
+  setTimeout(() => introLoginDone(el), 560 + 45 * els.length + 540);
+}
+function introLoginDone(el){
+  S.intro = 'done';
+  if (el !== lockEl){ if (S.auth === 'in') enterApp(); return; }
+  if (LOGIN_STATES.includes(S.auth) && loginEl.hidden) showLogin(false);
+  if (S.locked) autoBio();
+  else if (S.auth === 'in' && loginEl.hidden) enterApp();
 }
 function staggerEls(){
   const flat = el => el.hasAttribute('data-st') ? [...el.children].flatMap(flat) : [el];
@@ -1618,7 +2005,10 @@ document.addEventListener('click', e => {
     case 'day': if (v <= today() && S.me && S.auth === 'in') openSheet({kind:'day', d:v, p:S.me}); break;
     case 'tog': toggleSport(v); break;
     case 'close': closeSheet(); break;
-    case 'who': if (S.auth === 'in') openSheet({kind:'acct'}); break;
+    case 'who': if (S.auth === 'in'){ S.push.msg = ''; openSheet({kind:'acct'}); pushSync(); } break;
+    case 'pushon': pushOn(); break;
+    case 'pushoff': pushOff(); break;
+    case 'pushtest': pushTest(); break;
     case 'logout': logout(); break;
     case 'retry': location.reload(); break;
     case 'kp': S.kp = v; S.armed = null; render(); break;
@@ -1640,17 +2030,48 @@ document.addEventListener('click', e => {
     case 'cmp': S.cmp = v; render(); break;
     case 'lb': openLb(v); break;
     case 'lbx': $('#lbx').hidden = true; $('#lbx').innerHTML = ''; break;
+    case 'kd': keyDigit(v); break;
+    case 'kdel': keyDel(); break;
+    case 'kbio': tryBio(false); break;
+    case 'kforgot': if (confirm('PIN vergessen?\n\nDu wirst abgemeldet und meldest dich mit deinem Passwort neu an. Die App-Sperre wird dabei ausgeschaltet, du kannst sie danach im Konto neu einrichten.')) lockReset('Die App-Sperre ist ausgeschaltet. Melde dich mit deinem Passwort an.'); break;
+    case 'lockset': if (S.sheet?.kind === 'acct'){ S.sheet.pinEdit = true; paintLks(); $('#k-1')?.focus(); } break;
+    case 'lockcancel': if (S.sheet) S.sheet.pinEdit = false; paintLks(); break;
+    case 'lockafter': { const c = lockCfg(); if (c){ c.after = Number(v); lockSave(c); paintLks(); } break; }
+    case 'lockoff': lockDrop(); paintLks(); toast('App-Sperre ist ausgeschaltet'); break;
+    case 'locknow': closeSheet(); lockNow(true); break;
   }
 });
-document.addEventListener('change', e => { if (e.target.id === 'f-file' && e.target.files?.length){ addPhotos([...e.target.files]); e.target.value = ''; } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'f-file'){ setTimeout(() => { picking = 0; }, 2000); if (e.target.files?.length){ addPhotos([...e.target.files]); e.target.value = ''; } }
+  else if (e.target.id === 'k-bio') setBio(e.target.checked);
+  else if (e.target.dataset?.pk) pushPref(e.target.dataset.pk, e.target.checked);
+});
+document.addEventListener('cancel', e => { if (e.target.id === 'f-file') setTimeout(() => { picking = 0; }, 2000); }, true);
+document.addEventListener('click', e => { if (e.target.closest?.('label.add, #f-file')) picking = Date.now(); }, true);
 document.addEventListener('keydown', e => {
+  if (S.locked){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^[0-9]$/.test(e.key)){ e.preventDefault(); keyDigit(e.key); }
+    else if (e.key === 'Backspace'){ e.preventDefault(); keyDel(); }
+    else if (e.key === 'Escape') e.preventDefault();
+    return;
+  }
   if (e.key !== 'Escape') return;
   if (!$('#lbx').hidden){ $('#lbx').hidden = true; $('#lbx').innerHTML = ''; }
   else if (!fx.hidden) fxClose();
   else if (S.sheet) closeSheet();
 });
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) return;
+  const c = S.auth === 'in' ? lockCfg() : null;
+  if (document.hidden){
+    hidAt = Date.now();
+    if (c && c.after === 0 && !pickingNow()) lockNow(false);
+    return;
+  }
+  const away = hidAt ? Date.now() - hidAt : 0; hidAt = 0;
+  if (pickingNow()) picking = 0;
+  else if (c && away > 0 && away >= c.after * 1000) lockNow(false);
+  if (S.locked) autoBio();
   if (S.auth === 'in' && Date.now() - S.loadedAt > 60000) loadAll();
   render();
 });
@@ -1658,6 +2079,7 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'lf') doLogin();
   else if (e.target.id === 'pwf') savePw();
+  else if (e.target.id === 'kf') savePin();
 });
 let lastW = 0;
 const ro = new ResizeObserver(() => { const w = $('#main').clientWidth; if (w !== lastW){ lastW = w; drawCharts(); } });
