@@ -209,7 +209,46 @@ nav [aria-current=page] .i{background:var(--orsoft);stroke-width:1.8;color:var(-
 .goal p{font-family:var(--serif);font-size:25px;line-height:1.2;overflow-wrap:anywhere;white-space:pre-line}
 .goal.h p{font-size:21px}
 .goal p.ph{opacity:.6;font-size:19px}
-.goal.done p{text-decoration:line-through;text-decoration-thickness:1.5px}
+.goal.multi p{font-size:21px}
+.goal.h.multi p{font-size:19px}
+.gi.done p{text-decoration:line-through;text-decoration-thickness:1.5px}
+.gi+.gi{border-top:1px solid rgba(244,239,230,.18);margin-top:18px;padding-top:14px}
+.goal.h .gi+.gi{border-top-color:var(--line)}
+.gih{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;min-height:30px}
+.gtag{font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:rgba(244,239,230,.14);white-space:nowrap}
+.goal.h .gtag{background:var(--sand);color:var(--mute)}
+.gdue{font-size:13px;opacity:.75}
+.ged{margin:-4px -10px -4px auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:inherit;opacity:.7;flex:none}
+.ged .i{width:18px;height:18px}
+.gends{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:6px;opacity:.7;font-variant-numeric:tabular-nums}
+.gends+.gfoot{margin-top:4px}
+.gfoot b{font-weight:700}
+.gih .gst{margin-left:auto;font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gih .gst::before{content:'';width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.gih .gst.on::before{background:currentColor}
+.gih .gst+.ged{margin-left:0}
+.gtag{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gcols{position:relative;height:46px;margin-top:16px;padding-right:30px;display:flex;align-items:flex-end;gap:4px;border-bottom:1px solid rgba(244,239,230,.25)}
+.gcols i{flex:1;max-width:24px;border-radius:4px 4px 1px 1px;background:rgba(244,239,230,.3)}
+.gcols i.ok{background:#F4EFE6}
+.gcols i.cur{background:transparent;border:1.5px dashed rgba(244,239,230,.6);border-bottom:0}
+.gtl{position:absolute;left:0;right:0;border-top:1.5px dashed currentColor;opacity:.55;pointer-events:none}
+.gtl em{position:absolute;right:0;bottom:2px;font-style:normal;font-size:11px;font-weight:700;line-height:1}
+.goal.h .gcols{border-bottom-color:var(--line)}
+.goal.h .gcols i{background:var(--sand2)}
+.goal.h .gcols i.ok{background:var(--or)}
+.goal.h .gcols i.cur{background:transparent;border-color:var(--or)}
+.gseg{display:flex;gap:5px;margin-top:16px;position:relative}
+.gseg i{flex:1;height:5px;border-radius:9px;background:rgba(244,239,230,.2)}
+.gseg i.on{background:#F4EFE6}
+.goal.h .gseg i{background:var(--sand2)}
+.goal.h .gseg i.on{background:var(--or)}
+.gseg b{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:currentColor;opacity:.55}
+.gbar.gtime{height:3px}
+.gadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;border-radius:14px;border:1.5px dashed rgba(244,239,230,.38);color:inherit;font-size:15px;font-weight:600}
+.goal.h .gadd{border-color:var(--line2);color:var(--ink)}
+.gadd small{font-weight:500;opacity:.65;margin-left:4px;font-size:13px}
+.gadd .i{width:18px;height:18px}
 .gbar{height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin-top:16px;position:relative;overflow:hidden}
 .gbar i{position:absolute;inset:0 auto 0 0;border-radius:9px;background:#F4EFE6}
 .goal.h .gbar{background:var(--sand2)}.goal.h .gbar i{background:var(--or)}
@@ -745,6 +784,7 @@ const I = {
   jk:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.8-7 9-4.1-1.2-7-4.6-7-9V6.1z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>',
   dl:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>',
   star:'<svg class="i" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/></svg>',
+  pen:'<svg class="i" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4.1L15.6 5.2a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.6 18.6z"/><path d="M13.6 7.2l3.2 3.2"/></svg>',
   leaf:'<svg class="i" viewBox="0 0 24 24"><path d="M5.5 18.5C5 10.5 10 5 19 4.5c.5 9-4.6 14.3-12.5 14.5z"/><path d="M5 19.5c2.5-4 5.5-7 9-9"/></svg>',
 };
 
@@ -2536,9 +2576,14 @@ function openPenalty(id){
 function firstSunday(y, m){ const d = new Date(y, m, 1); d.setDate(1 + (7 - d.getDay()) % 7); return ymd(d); }
 
 /* ---------- Ziele ---------- */
+// Pro Zeitraum bis zu 3 Ziele, jedes mit eigener Art (Freitext, Messwert, Punkte) und eigenem Balken.
 const GT = {text:'Freitext', metric:'Messwert', points:'Punkte'};
-const goalObj = (g, key) => g && g[key] && typeof g[key] === 'object' ? g[key] : {};
-const goalType = x => GT[x.type] ? x.type : 'text';
+const GMAX = 3;
+const GPER = {
+  year:{n:'Jahresziel', pl:'Jahresziele', months:12, cls:'y', ph:'z. B. einen Halbmarathon laufen'},
+  half:{n:'Halbjahresziel', pl:'Halbjahresziele', months:6, cls:'h', ph:'z. B. sauber 10 Liegestütze schaffen'}
+};
+const goalType = x => GT[x?.type] ? x.type : 'text';
 const metricOf = k => METRICS.find(m => m.k === k);
 function goalText(x){
   const t = typeof x.text === 'string' ? x.text.trim() : '', ty = goalType(x), m = metricOf(x.m);
@@ -2547,70 +2592,131 @@ function goalText(x){
   if (ty === 'points' && num(x.target) != null) return `Im Schnitt ${fmt(x.target)} Punkte pro Woche`;
   return '';
 }
+// Ziele eines Zeitraums als Liste. Ältere Versionen speicherten ein einzelnes Objekt.
+function goalList(g, key){
+  const v = g && g[key], arr = Array.isArray(v) ? v : v && typeof v === 'object' ? [v] : [];
+  return arr.filter(x => x && typeof x === 'object' && !Array.isArray(x) && goalText(x)).slice(0, GMAX);
+}
 const goalSteps = x => (Array.isArray(x.steps) ? x.steps : []).filter(st => st && typeof st.t === 'string' && st.t.trim()).slice(0, 3);
-// Stand eines Ziels: pct = Fortschritt 0..1, exp = erwarteter Stand nach verstrichener Zeit
+const goalFrom = (x, months) => { const t = today(); return isDate(x.from) && x.from <= t ? x.from : isDate(x.due) ? addMonths(x.due, -months) : t; };
+// Stand eines Ziels: pct = Fortschritt 0..1, exp = erwarteter Stand nach verstrichener Zeit, on = im Plan
 function goalProg(p, x, months){
-  const t = today(), ty = goalType(x);
-  const from = isDate(x.from) && x.from <= t ? x.from : isDate(x.due) ? addMonths(x.due, -months) : t;
+  const t = today(), ty = goalType(x), from = goalFrom(x, months);
   const total = isDate(x.due) ? Math.max(1, daysBetween(from, x.due)) : 0, left = isDate(x.due) ? daysBetween(t, x.due) : null;
   const exp = total ? Math.min(1, Math.max(0, daysBetween(from, t) / total)) : null;
-  const r = {pct:null, exp, left, total, el:total ? Math.min(total, Math.max(1, daysBetween(from, t) + 1)) : 0, txt:'', on:null};
+  const r = {ty, pct:null, exp, left, total, el:total ? Math.min(total, Math.max(1, daysBetween(from, t) + 1)) : 0, on:null, reached:false};
   if (ty === 'metric'){
     const m = metricOf(x.m), s0 = num(x.startV), tg = num(x.target), cur = m ? metricNow(p, m.k) : null;
-    if (!m || tg == null) return r;
-    if (s0 == null || cur == null){ r.txt = `Ziel ${fmt(tg)} ${m.u} · noch kein Messwert`; return r; }
+    Object.assign(r, {m, s0, tg, cur});
+    if (!m || tg == null || s0 == null || cur == null) return r;
     r.pct = s0 === tg ? (cur === tg ? 1 : 0) : Math.min(1, Math.max(0, (s0 - cur) / (s0 - tg)));
-    r.txt = `Start ${fmt(s0)} · jetzt ${fmt(cur)} · Ziel ${fmt(tg)} ${m.u}`;
+    r.reached = r.pct >= 1;
   } else if (ty === 'points'){
-    const tg = num(x.target); if (tg == null || tg <= 0) return r;
-    const ws = closedWeeks().filter(w => w >= monday(from)).map(w => evalWeek(p, w)).filter(ev => ev.o !== 'pause');
-    if (!ws.length){ r.txt = `Ziel Ø ${fmt(tg)} Punkte pro Woche · die erste Woche läuft`; return r; }
-    const avg = Math.round(ws.reduce((a, ev) => a + ev.pts, 0) / ws.length * 10) / 10;
-    r.pct = Math.min(1, avg / tg); r.on = avg >= tg;
-    r.txt = `Ø ${fmt(avg)} von ${fmt(tg)} Punkten pro Woche · ${ws.length} ${ws.length === 1 ? 'Woche' : 'Wochen'}`;
+    const tg = num(x.target); r.tg = tg;
+    if (tg == null || tg <= 0) return r;
+    const w0 = monday(from), cw = monday(t);
+    const ws = closedWeeks().filter(w => w >= w0).map(w => ({w, ...evalWeek(p, w)})).filter(ev => ev.o !== 'pause');
+    r.weeks = ws.map(ev => ({w:ev.w, pts:ev.pts, ok:ev.pts >= tg}));
+    r.hit = r.weeks.filter(z => z.ok).length;
+    if (cw >= w0 && (left == null || left >= 0)) r.cur = {w:cw, pts:weekPts(p, cw), cur:true};
+    if (!ws.length) return r;
+    r.avg = Math.round(ws.reduce((a, ev) => a + ev.pts, 0) / ws.length * 10) / 10;
+    r.pct = Math.min(1, r.avg / tg); r.on = r.avg >= tg;
+    r.reached = r.on && left != null && left < 0;
     return r;
   } else {
-    const st = goalSteps(x); if (!st.length) return r;
+    const st = goalSteps(x); r.steps = st;
+    if (!st.length) return r;
     const n = st.filter(z => z.done).length;
-    r.pct = n / st.length; r.txt = `${n} von ${st.length} Etappen`;
+    r.pct = n / st.length; r.n = n; r.reached = n === st.length;
   }
   if (r.pct != null && exp != null) r.on = r.pct >= 1 || r.pct >= exp - 0.03;
   return r;
 }
-function goalBar(p, x, months, key){
-  const r = goalProg(p, x, months), own = p === S.me && canWrite();
-  if (!isDate(x.due) && r.pct == null) return '';
-  const st = goalType(x) === 'text' ? goalSteps(x) : [];
-  const steps = st.length ? `<ul class="gsteps">${st.map((z, i) => `<li><button data-a="gstep" data-v="${key}:${i}" aria-pressed="${!!z.done}" ${own ? '' : 'disabled'}><span class="bx" aria-hidden="true">${I.ck}</span><span>${esc(z.t)}</span></button></li>`).join('')}</ul>` : '';
-  if (r.pct == null){
-    if (!isDate(x.due)) return steps + (r.txt ? `<div class="gfoot"><span>${esc(r.txt)}</span></div>` : '');
-    const w = x.done ? 100 : Math.min(100, r.el / r.total * 100);
-    const foot = x.done ? '<span>Erreicht</span>' : r.left < 0 ? '<span>Zieldatum ist vorbei</span>' : `<span>${r.txt ? esc(r.txt) : `Tag ${r.el} von ${r.total}`}</span><span>noch ${tageN(r.left)}</span>`;
-    return `${steps}<div class="gbar" role="img" aria-label="${x.done ? 'Erreicht' : `Tag ${r.el} von ${r.total}`}"><i style="width:${w.toFixed(1)}%"></i></div><div class="gfoot">${foot}</div>`;
+// Statuszeile unter jedem Ziel
+function goalStat(x, r){
+  if (x.done || r.reached) return {t:'Erreicht', on:true};
+  if (r.left != null && r.left < 0) return {t:'Zieldatum ist vorbei', on:false};
+  if (r.on == null) return null;
+  return {t:r.on ? 'im Plan' : 'hinter dem Plan', on:r.on};
+}
+function goalViz(p, x, r, key, i){
+  const own = p === S.me && canWrite(), done = !!x.done || r.reached;
+  const st = goalStat(x, r), pc = v => `${(Math.min(1, Math.max(0, v)) * 100).toFixed(1)}%`;
+  const foot = l => l ? `<div class="gfoot"><span>${l}</span></div>` : '';
+  const mark = !done && r.exp != null ? `<b style="left:${pc(r.exp)}" aria-hidden="true"></b>` : '';
+
+  if (r.ty === 'metric'){
+    const {m, s0, tg, cur} = r; if (!m || tg == null) return '';
+    const u = ` ${m.u}`;
+    if (s0 == null || cur == null) return `<div class="gbar"></div><div class="gends"><span>${s0 != null ? fmt(s0) + u : 'Start offen'}</span><span>Ziel ${fmt(tg)}${u}</span></div>${foot('noch kein Messwert')}`;
+    const rest = Math.round(Math.abs(tg - cur) * 10) / 10, w = done ? 1 : r.pct;
+    const lbl = `${m.n}: Start ${fmt(s0)}, jetzt ${fmt(cur)}, Ziel ${fmt(tg)}${u}. ${Math.round(r.pct * 100)} Prozent geschafft${st ? ', ' + st.t : ''}`;
+    return `<div class="gbar" role="img" aria-label="${esc(lbl)}"><i style="width:${pc(w)}"></i>${mark}</div>
+      <div class="gends" aria-hidden="true"><span>${fmt(s0)}${u}</span><span>${fmt(tg)}${u}</span></div>
+      ${foot(`jetzt <b>${fmt(cur)}${u}</b>${r.reached ? '' : ` · noch ${fmt(rest)}${u}`}`)}`;
   }
-  const done = x.done || r.pct >= 1, w = done ? 100 : r.pct * 100;
-  const stat = done ? 'Erreicht' : r.left != null && r.left < 0 ? 'Zieldatum ist vorbei' : r.on ? 'im Plan' : 'hinter dem Plan';
-  const right = done || (r.left != null && r.left < 0) ? '' : r.left != null ? `noch ${tageN(r.left)}` : '';
-  const mark = !done && r.exp != null && goalType(x) !== 'points' ? `<b style="left:${(r.exp * 100).toFixed(1)}%"></b>` : '';
-  return `${steps}<div class="gbar" role="img" aria-label="${esc(`${Math.round(r.pct * 100)} Prozent erreicht, ${stat}`)}"><i style="width:${w.toFixed(1)}%"></i>${mark}</div>
-    <div class="gfoot"><span>${esc(r.txt)}</span></div><div class="gfoot"><span class="gst${done || r.on ? ' on' : ''}">${stat}</span>${right ? `<span>${right}</span>` : ''}</div>`;
+
+  if (r.ty === 'points'){
+    const tg = r.tg; if (tg == null) return '';
+    const cols = [...(r.weeks || []).slice(r.cur ? -9 : -10), ...(r.cur ? [r.cur] : [])];
+    const max = Math.max(tg * 1.35, ...cols.map(z => z.pts), 1);
+    const bars = cols.map(z => `<i class="${z.cur ? 'cur' : z.ok ? 'ok' : ''}" style="height:${Math.max(z.pts ? 7 : 3, z.pts / max * 100).toFixed(1)}%"></i>`).join('');
+    const n = r.weeks?.length || 0;
+    const lbl = n ? `Im Schnitt ${fmt(r.avg)} von ${fmt(tg)} Punkten pro Woche, ${r.hit} von ${n} ${n === 1 ? 'Woche' : 'Wochen'} geschafft${st ? ', ' + st.t : ''}` : `Ziel ${fmt(tg)} Punkte pro Woche, die erste Woche läuft`;
+    return `<div class="gcols" role="img" aria-label="${esc(lbl)}"><span class="gtl" style="bottom:${pc(tg / max)}"><em>${fmt(tg)}</em></span>${bars || '<i class="cur" style="height:3%"></i>'}</div>
+      ${foot(n ? `Ø <b>${fmt(r.avg)}</b> von ${fmt(tg)} · ${r.hit} von ${n} ${n === 1 ? 'Woche' : 'Wochen'} geschafft` : r.cur ? `Die erste Woche läuft · bisher <b>${fmt(r.cur.pts)}</b> ${r.cur.pts === 1 ? 'Punkt' : 'Punkte'}` : 'Die erste Woche läuft')}`;
+  }
+
+  const steps = r.steps || [];
+  if (steps.length){
+    const list = `<ul class="gsteps">${steps.map((z, j) => `<li><button data-a="gstep" data-v="${key}:${i}:${j}" aria-pressed="${!!z.done}" ${own ? '' : 'disabled'}><span class="bx" aria-hidden="true">${I.ck}</span><span>${esc(z.t)}</span></button></li>`).join('')}</ul>`;
+    return `<div class="gseg" role="img" aria-label="${esc(`${r.n} von ${steps.length} Etappen geschafft${st ? ', ' + st.t : ''}`)}">${steps.map(z => `<i class="${z.done ? 'on' : ''}"></i>`).join('')}${mark}</div>
+      ${list}${foot(`${r.n} von ${steps.length} Etappen`)}`;
+  }
+  // Freitext ohne Etappen: Zeit bis zum Zieldatum
+  if (!isDate(x.due)) return '';
+  if (done) return `<div class="gbar gtime"><i style="width:100%"></i></div>`;
+  const tl = r.left < 0 ? '' : `Tag ${r.el} von ${r.total}`;
+  return `<div class="gbar gtime" role="img" aria-label="${esc(r.left < 0 ? 'Zieldatum ist vorbei' : `Tag ${r.el} von ${r.total}`)}"><i style="width:${pc(r.el / r.total)}"></i></div>${foot(tl)}`;
+}
+function goalCard(p, key){
+  const per = GPER[key], list = goalList(S.c.goals.get(p) || {}, key), own = p === S.me && canWrite();
+  const dues = [...new Set(list.map(x => isDate(x.due) ? x.due : ''))], same = list.length && dues.length === 1 && dues[0] ? dues[0] : '';
+  const allDone = list.length && list.every(x => x.done), left = same ? daysBetween(today(), same) : null;
+  const head = same ? `bis ${fmtDate(same)}${left >= 0 && !allDone ? `<span class="gleft"> · noch ${tageN(left)}</span>` : ''}` : '';
+  const items = list.map((x, i) => {
+    const ty = goalType(x), m = metricOf(x.m), txt = goalText(x);
+    const tag = ty === 'metric' && m ? m.n : ty === 'points' ? 'Punkte' : goalSteps(x).length ? 'Etappen' : 'Freitext';
+    const r = goalProg(p, x, per.months), st = goalStat(x, r), dl = isDate(x.due) ? daysBetween(today(), x.due) : null;
+    const dueLine = !same && isDate(x.due) ? `<span class="gdue">bis ${fmtDate(x.due)}${dl >= 0 && !x.done && !r.reached ? ` · noch ${tageN(dl)}` : ''}</span>` : '';
+    const stat = st ? `<span class="gst${st.on ? ' on' : ''}">${st.t}</span>` : '';
+    return `<div class="gi${x.done ? ' done' : ''}"><div class="gih"><span class="gtag">${esc(tag)}</span>${stat}${own ? `<button class="ged" data-a="goal" data-v="${key}:${i}" aria-label="${esc(`${per.n} bearbeiten: ${txt}`)}">${I.pen}</button>` : ''}</div>
+      <p>${esc(txt)}</p>${goalViz(p, x, r, key, i)}${dueLine ? `<div class="gfoot">${dueLine}</div>` : ''}</div>`;
+  }).join('');
+  const add = own && list.length < GMAX ? `<button class="gadd" data-a="goal" data-v="${key}:new">${I.plus}<span>${list.length ? `Weiteres ${per.n} <small>${list.length} von ${GMAX}</small>` : `${per.n} festlegen`}</span></button>` : '';
+  return `<div class="goal ${per.cls}${list.length > 1 ? ' multi' : ''}"><span class="gl"><span>${list.length > 1 ? per.pl : per.n}</span>${head ? `<span>${head}</span>` : ''}</span>
+    ${items || `<p class="ph">Noch nicht festgelegt</p>`}${add}</div>`;
 }
 function heroZiele(){
-  const p = S.zp, own = p === S.me, g = S.c.goals.get(p) || {};
-  const goal = (key, label, cls, months) => {
-    const x = goalObj(g, key), txt = goalText(x);
-    return `<div class="goal ${cls}${x.done ? ' done' : ''}"><span class="gl"><span>${label}</span>${isDate(x.due) ? `<span>bis ${fmtDate(x.due)}</span>` : ''}</span>${txt ? `<p>${esc(txt)}</p>${goalBar(p, x, months, key)}` : '<p class="ph">Noch nicht festgelegt</p>'}</div>`;
-  };
-  return `<div class="th"><h1>Ziele</h1></div><div class="goals" data-st>${goal('year', 'Jahresziel', 'y', 12)}${goal('half', 'Halbjahresziel', 'h', 6)}</div>
-  ${own && canWrite() ? '<button class="btn out wide" data-a="goal">Ziele bearbeiten</button>' : ''}`;
+  const p = S.zp;
+  return `<div class="th"><h1>Ziele</h1></div><div class="goals" data-st>${goalCard(p, 'year')}${goalCard(p, 'half')}</div>`;
+}
+// Speichert beide Zeiträume als Listen (wandelt die alte Form dabei um)
+function goalWrite(p, key, list){
+  const g = S.c.goals.get(p) || {};
+  const out = {p, year:goalList(g, 'year'), half:goalList(g, 'half'), at:Date.now()};
+  out[key] = list.slice(0, GMAX);
+  write(`goals/${p}`, out);
 }
 function toggleStep(v){
-  const p = S.me, [key, i] = String(v).split(':'), g = S.c.goals.get(p);
-  if (!g || !canWrite() || !['year', 'half'].includes(key)) return;
-  const x = goalObj(g, key), st = goalSteps(x).map(z => ({t:z.t, done:!!z.done})), n = Number(i);
+  const p = S.me, [key, gi, si] = String(v).split(':'), g = S.c.goals.get(p);
+  if (!g || !canWrite() || !GPER[key]) return;
+  const list = goalList(g, key), x = list[Number(gi)]; if (!x) return;
+  const st = goalSteps(x).map(z => ({t:z.t, done:!!z.done})), n = Number(si);
   if (!st[n]) return;
   st[n].done = !st[n].done;
-  write(`goals/${p}`, {...g, [key]:{...x, steps:st}, at:Date.now()});
+  goalWrite(p, key, list.map((z, j) => j === Number(gi) ? {...z, steps:st} : z));
 }
 function photoStrip(ids){
   const ok = (Array.isArray(ids) ? ids : []).filter(okId);
@@ -2776,103 +2882,109 @@ function drawCharts(){
 }
 
 /* ---------- Formulare ---------- */
-function openGoal(){
+function openGoal(v){
   const p = S.zp; if (p !== S.me || !canWrite()) return;
-  const g = S.c.goals.get(p) || {}, t = today();
-  const draft = (key, months) => {
-    const x = goalObj(g, key), ty = goalType(x), m = metricOf(x.m) ? x.m : 'weight';
-    const st = goalSteps(x).map(z => ({t:z.t, done:!!z.done}));
-    while (st.length < 3) st.push({t:'', done:false});
-    return {type:ty, text:typeof x.text === 'string' ? x.text : '', due:isDate(x.due) ? x.due : addMonths(t, months), done:!!x.done, m,
-      target:num(x.target) != null ? String(x.target).replace('.', ',') : '', startV:num(x.startV) != null ? String(x.startV).replace('.', ',') : '', steps:st};
-  };
-  openSheet({kind:'goal', p, d:{year:draft('year', 12), half:draft('half', 6)}, msg:''});
+  const [key, iv] = String(v || '').split(':'), per = GPER[key]; if (!per) return;
+  const list = goalList(S.c.goals.get(p) || {}, key), i = iv === 'new' ? -1 : Number(iv);
+  if (i >= 0 ? !list[i] : list.length >= GMAX) return;
+  const x = i >= 0 ? list[i] : {}, t = today();
+  // Neue Ziele: eine Art, die es im Zeitraum noch nicht gibt, und dasselbe Zieldatum wie die anderen
+  const ty = i >= 0 ? goalType(x) : Object.keys(GT).find(k => !list.some(z => goalType(z) === k)) || 'text';
+  const usedM = list.filter(z => goalType(z) === 'metric').map(z => z.m);
+  const m = metricOf(x.m) ? x.m : (METRICS.find(mm => !usedM.includes(mm.k)) || METRICS[0]).k;
+  const st = goalSteps(x).map(z => ({t:z.t, done:!!z.done}));
+  while (st.length < 3) st.push({t:'', done:false});
+  const due = isDate(x.due) ? x.due : list.find(z => isDate(z.due))?.due || addMonths(t, per.months);
+  const d = {type:ty, text:typeof x.text === 'string' ? x.text : '', due, done:!!x.done, m,
+    target:num(x.target) != null ? String(x.target).replace('.', ',') : '', startV:num(x.startV) != null ? String(x.startV).replace('.', ',') : '', steps:st};
+  openSheet({kind:'goal', p, key, i, d, msg:'', delArm:false});
 }
 const numIn = v => { const r = String(v ?? '').trim().replace(/\s/g, '').replace(',', '.'); if (!r) return null; const n = Number(r); return isFinite(n) ? n : NaN; };
 function sheetGoal(){
-  const sh = S.sheet, p = sh.p;
-  const blk = (key, label, ph) => {
-    const x = sh.d[key], ty = x.type, m = metricOf(x.m), now = m ? metricNow(p, m.k) : null;
-    let body = '';
-    if (ty === 'metric'){
-      body = `<div class="chips" role="group" aria-label="Messwert">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${key}:${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div>
-        <div class="fields"><label class="fld"><span class="fl">Startwert</span><span class="inp"><input id="g-${key}-start" inputmode="decimal" autocomplete="off" value="${esc(x.startV)}" placeholder="${now != null ? fmt(now) : '–'}"><em>${m.u}</em></span></label>
-        <label class="fld"><span class="fl">Zielwert</span><span class="inp"><input id="g-${key}-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="–"><em>${m.u}</em></span></label></div>
-        <p class="hint" style="margin:0">${now != null ? `Aktuell: ${fmt(now)} ${m.u}${m.k === 'weight' ? ' (Schnitt der letzten Woche mit Einträgen)' : ''}. Leer gelassen nimmt der Startwert diesen Wert.` : `Für ${m.n} gibt es noch keinen Eintrag. Trag den Startwert hier ein.`}</p>
-        <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-${key}" maxlength="300" placeholder="Leer lassen für „${esc(m.n)} auf … ${m.u}“">${esc(x.text)}</textarea></label>`;
-    } else if (ty === 'points'){
-      body = `<label class="fld"><span class="fl">Punkte pro Woche im Schnitt</span><span class="inp"><input id="g-${key}-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="${baseTh(monday(today())).win}"><em>Punkte</em></span></label>
-        <p class="hint" style="margin:0">Gezählt werden alle fertigen Wochen ab dem Speichern. Ganze Pausenwochen zählen nicht mit.</p>
-        <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-${key}" maxlength="300" placeholder="Leer lassen für „Im Schnitt … Punkte pro Woche“">${esc(x.text)}</textarea></label>`;
-    } else {
-      body = `<label class="fld"><span class="fl">Ziel</span><textarea id="g-${key}" maxlength="300" placeholder="${ph}">${esc(x.text)}</textarea></label>
-        <div class="fld"><span class="fl">Etappen zum Abhaken (optional)</span>${x.steps.map((z, i) => `<span class="inp"><input id="g-${key}-s${i}" maxlength="80" autocomplete="off" value="${esc(z.t)}" placeholder="Etappe ${i + 1}"></span>`).join('')}</div>`;
-    }
-    return `<fieldset><legend>${label}</legend>
-      <div class="seg s3" role="group" aria-label="Art des ${label}s">${Object.entries(GT).map(([k, n]) => `<button type="button" data-a="gtype" data-v="${key}:${k}" aria-pressed="${ty === k}">${n}</button>`).join('')}</div>
-      ${body}
-      <div class="row2"><label class="fld"><span class="fl">Zieldatum</span><input type="date" id="g-${key}-due" value="${esc(x.due)}"></label><label class="chk"><input type="checkbox" id="g-${key}-done" ${x.done ? 'checked' : ''}>Erreicht</label></div></fieldset>`;
-  };
-  return `<div class="sh-h"><h2 id="sh-t">Ziele von ${esc(P[p].n)}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
-  <div class="form">${blk('year', 'Jahresziel', 'z. B. einen Halbmarathon laufen')}${blk('half', 'Halbjahresziel', 'z. B. sauber 10 Liegestütze schaffen')}
-  <p class="warn" id="g-warn" role="alert"${sh.msg ? '' : ' hidden'}>${esc(sh.msg)}</p></div>
-  <div class="sh-f"><span class="sp"></span><button class="btn ghost" data-a="close">Abbrechen</button><button class="btn pri" data-a="gsave">Speichern</button></div>`;
+  const sh = S.sheet, p = sh.p, per = GPER[sh.key], x = sh.d, ty = x.type, m = metricOf(x.m), now = m ? metricNow(p, m.k) : null;
+  let body = '';
+  if (ty === 'metric'){
+    body = `<div class="chips" role="group" aria-label="Messwert">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div>
+      <div class="fields"><label class="fld"><span class="fl">Startwert</span><span class="inp"><input id="g-start" inputmode="decimal" autocomplete="off" value="${esc(x.startV)}" placeholder="${now != null ? fmt(now) : '–'}"><em>${m.u}</em></span></label>
+      <label class="fld"><span class="fl">Zielwert</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="–"><em>${m.u}</em></span></label></div>
+      <p class="hint" style="margin:0">${now != null ? `Aktuell: ${fmt(now)} ${m.u}${m.k === 'weight' ? ' (Schnitt der letzten Woche mit Einträgen)' : ''}. Leer gelassen nimmt der Startwert diesen Wert.` : `Für ${m.n} gibt es noch keinen Eintrag. Trag den Startwert hier ein.`} Der Balken läuft vom Start- zum Zielwert.</p>
+      <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-text" maxlength="300" placeholder="Leer lassen für „${esc(m.n)} auf … ${m.u}“">${esc(x.text)}</textarea></label>`;
+  } else if (ty === 'points'){
+    body = `<label class="fld"><span class="fl">Punkte pro Woche im Schnitt</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="${baseTh(monday(today())).win}"><em>Punkte</em></span></label>
+      <p class="hint" style="margin:0">Die Säulen zeigen deine Wochen ab dem Speichern, die Linie dein Ziel. Ganze Pausenwochen zählen nicht mit.</p>
+      <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-text" maxlength="300" placeholder="Leer lassen für „Im Schnitt … Punkte pro Woche“">${esc(x.text)}</textarea></label>`;
+  } else {
+    body = `<label class="fld"><span class="fl">Ziel</span><textarea id="g-text" maxlength="300" placeholder="${per.ph}">${esc(x.text)}</textarea></label>
+      <div class="fld"><span class="fl">Etappen zum Abhaken (optional)</span>${x.steps.map((z, j) => `<span class="inp"><input id="g-s${j}" maxlength="80" autocomplete="off" value="${esc(z.t)}" placeholder="Etappe ${j + 1}"></span>`).join('')}</div>
+      <p class="hint" style="margin:0">Mit Etappen füllt sich der Balken Stück für Stück. Ohne Etappen zeigt er die Zeit bis zum Zieldatum.</p>`;
+  }
+  return `<div class="sh-h"><h2 id="sh-t">${sh.i < 0 ? `Neues ${per.n}` : `${per.n} bearbeiten`}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <div class="form">
+    <div class="seg s3" role="group" aria-label="Art des Ziels">${Object.entries(GT).map(([k, n]) => `<button type="button" data-a="gtype" data-v="${k}" aria-pressed="${ty === k}">${n}</button>`).join('')}</div>
+    ${body}
+    <div class="row2"><label class="fld"><span class="fl">Zieldatum</span><input type="date" id="g-due" value="${esc(x.due)}"></label>${sh.i >= 0 ? `<label class="chk"><input type="checkbox" id="g-done" ${x.done ? 'checked' : ''}>Erreicht</label>` : ''}</div>
+    <p class="warn" id="g-warn" role="alert"${sh.msg ? '' : ' hidden'}>${esc(sh.msg)}</p>
+  </div>
+  <div class="sh-f">${sh.i >= 0 ? `<button class="btn ${sh.delArm ? 'arm' : 'ghost'}" data-a="gdel">${sh.delArm ? 'Wirklich löschen?' : 'Löschen'}</button>` : ''}<span class="sp"></span><button class="btn ghost" data-a="close">Abbrechen</button><button class="btn pri" data-a="gsave">Speichern</button></div>`;
 }
 function goalForm(){
   const sh = S.sheet; if (sh?.kind !== 'goal') return;
-  for (const key of ['year', 'half']){
-    const x = sh.d[key], v = id => { const el = $(`#g-${key}${id}`); return el ? el.value : null; };
-    const t = v(''); if (t != null) x.text = t;
-    const due = v('-due'); if (due != null) x.due = due;
-    const dn = $(`#g-${key}-done`); if (dn) x.done = dn.checked;
-    const tg = v('-target'); if (tg != null) x.target = tg;
-    const s0 = v('-start'); if (s0 != null) x.startV = s0;
-    x.steps.forEach((z, i) => { const sv = v(`-s${i}`); if (sv != null) z.t = sv; });
-  }
+  const x = sh.d, v = id => { const el = $(`#g-${id}`); return el ? el.value : null; };
+  const t = v('text'); if (t != null) x.text = t;
+  const due = v('due'); if (due != null) x.due = due;
+  const dn = $('#g-done'); if (dn) x.done = dn.checked;
+  const tg = v('target'); if (tg != null) x.target = tg;
+  const s0 = v('start'); if (s0 != null) x.startV = s0;
+  x.steps.forEach((z, j) => { const sv = v(`s${j}`); if (sv != null) z.t = sv; });
 }
 function goalPaint(){ const y = $('#panel').scrollTop; $('#panel').innerHTML = sheetGoal(); $('#panel').scrollTop = y; }
 function goalSet(v, field){
   const sh = S.sheet; if (sh?.kind !== 'goal') return;
-  const [key, val] = String(v).split(':'); if (!sh.d[key]) return;
   goalForm();
-  if (field === 'type' && GT[val]){ sh.d[key].type = val; sh.d[key].target = ''; }
-  if (field === 'm' && metricOf(val)){ sh.d[key].m = val; sh.d[key].target = ''; sh.d[key].startV = ''; }
-  sh.msg = ''; goalPaint();
+  if (field === 'type' && GT[v] && sh.d.type !== v){ sh.d.type = v; sh.d.target = ''; }
+  if (field === 'm' && metricOf(v) && sh.d.m !== v){ sh.d.m = v; sh.d.target = ''; sh.d.startV = ''; }
+  sh.msg = ''; sh.delArm = false; goalPaint();
 }
 function saveGoal(){
   goalForm();
-  const sh = S.sheet, p = sh.p, g = S.c.goals.get(p) || {}, t = today(), out = {};
-  const fail = m => { sh.msg = m; goalPaint(); const w = $('#g-warn'); w?.scrollIntoView({block:'nearest'}); };
-  for (const [key, label] of [['year', 'Jahresziel'], ['half', 'Halbjahresziel']]){
-    const x = sh.d[key], prev = goalObj(g, key), ty = x.type;
-    const o = {type:ty, text:x.text.trim().slice(0, 300), due:isDate(x.due) ? x.due : '', done:x.done};
-    let same;
-    if (ty === 'metric'){
-      const m = metricOf(x.m), tg = numIn(x.target);
-      let s0 = numIn(x.startV);
-      if (tg == null && !o.text){ out[key] = {...o, type:'text', text:''}; continue; }
-      if (tg == null || isNaN(tg) || tg <= 0 || tg > 500) return fail(`${label}: Bitte einen gültigen Zielwert eintragen.`);
-      if (s0 == null) s0 = metricNow(p, m.k);
-      if (s0 == null) return fail(`${label}: Bitte einen Startwert eintragen. Für ${m.n} gibt es noch keinen Eintrag.`);
-      if (isNaN(s0) || s0 <= 0 || s0 > 500) return fail(`${label}: Bitte einen gültigen Startwert eintragen.`);
-      Object.assign(o, {m:m.k, target:Math.round(tg * 10) / 10, startV:Math.round(s0 * 10) / 10});
-      same = goalType(prev) === 'metric' && prev.m === m.k;
-    } else if (ty === 'points'){
-      const tg = numIn(x.target);
-      if (tg == null && !o.text){ out[key] = {...o, type:'text', text:''}; continue; }
-      if (tg == null || isNaN(tg) || tg <= 0 || tg > 60) return fail(`${label}: Bitte eintragen, wie viele Punkte du im Schnitt pro Woche schaffen willst.`);
-      o.target = Math.round(tg * 10) / 10;
-      same = goalType(prev) === 'points';
-    } else {
-      const old = goalSteps(prev);
-      o.steps = x.steps.map(z => z.t.trim().slice(0, 80)).filter(Boolean).map(st => ({t:st, done:!!old.find(z => z.t === st)?.done}));
-      same = goalType(prev) === 'text' && (typeof prev.text === 'string' ? prev.text.trim() : '') === o.text;
-    }
-    o.from = same && isDate(prev.from) ? prev.from : t;
-    out[key] = o;
+  const sh = S.sheet, p = sh.p, key = sh.key, per = GPER[key], t = today();
+  const list = goalList(S.c.goals.get(p) || {}, key), prev = sh.i >= 0 ? list[sh.i] || {} : {}, x = sh.d, ty = x.type;
+  const fail = m => { sh.msg = m; goalPaint(); $('#g-warn')?.scrollIntoView({block:'nearest'}); };
+  if (sh.i < 0 && list.length >= GMAX) return fail(`Du hast schon ${GMAX} ${per.pl}.`);
+  const o = {type:ty, text:x.text.trim().slice(0, 300), due:isDate(x.due) ? x.due : '', done:sh.i >= 0 && x.done};
+  if (o.due && o.due < t && !o.done && o.due !== prev.due) return fail('Das Zieldatum liegt in der Vergangenheit.');
+  let same;
+  if (ty === 'metric'){
+    const m = metricOf(x.m), tg = numIn(x.target);
+    let s0 = numIn(x.startV);
+    if (tg == null || isNaN(tg) || tg <= 0 || tg > 500) return fail('Bitte einen gültigen Zielwert eintragen.');
+    if (s0 == null) s0 = metricNow(p, m.k);
+    if (s0 == null) return fail(`Bitte einen Startwert eintragen. Für ${m.n} gibt es noch keinen Eintrag.`);
+    if (isNaN(s0) || s0 <= 0 || s0 > 500) return fail('Bitte einen gültigen Startwert eintragen.');
+    Object.assign(o, {m:m.k, target:Math.round(tg * 10) / 10, startV:Math.round(s0 * 10) / 10});
+    same = goalType(prev) === 'metric' && prev.m === m.k;
+  } else if (ty === 'points'){
+    const tg = numIn(x.target);
+    if (tg == null || isNaN(tg) || tg <= 0 || tg > 60) return fail('Bitte eintragen, wie viele Punkte du im Schnitt pro Woche schaffen willst.');
+    o.target = Math.round(tg * 10) / 10;
+    same = goalType(prev) === 'points';
+  } else {
+    if (!o.text) return fail('Bitte beschreibe dein Ziel.');
+    const old = goalSteps(prev);
+    o.steps = x.steps.map(z => z.t.trim().slice(0, 80)).filter(Boolean).map(st => ({t:st, done:!!old.find(z => z.t === st)?.done}));
+    same = goalType(prev) === 'text';
   }
-  write(`goals/${p}`, {p, year:out.year, half:out.half, at:Date.now()});
-  closeSheet(true); toast('Ziele gespeichert');
+  o.from = same && isDate(prev.from) ? prev.from : t;
+  goalWrite(p, key, sh.i >= 0 ? list.map((z, j) => j === sh.i ? o : z) : [...list, o]);
+  closeSheet(true); toast(sh.i >= 0 ? 'Ziel gespeichert' : `${per.n} angelegt`);
+}
+function deleteGoal(){
+  const sh = S.sheet; if (sh?.kind !== 'goal' || sh.i < 0) return;
+  goalForm();
+  if (!sh.delArm){ sh.delArm = true; sh.msg = ''; goalPaint(); return; }
+  const list = goalList(S.c.goals.get(sh.p) || {}, sh.key);
+  goalWrite(sh.p, sh.key, list.filter((z, j) => j !== sh.i));
+  closeSheet(true); toast('Ziel gelöscht');
 }
 function openMeas(v){
   const p = S.zp; if (p !== S.me || !canWrite()) return;
@@ -3289,7 +3401,8 @@ document.addEventListener('click', e => {
     case 'pen': openPenalty(v); break;
     case 'item': if (S.c.ledger.has(v)){ if (S.sheet) closeSheet(false, true); openSheet({kind:'item', id:v}); const el = $('#thr'); if (el) el.scrollTop = el.scrollHeight; if (b.dataset.f) $('#r-txt')?.focus(); } break;
     case 'done': markDone(v); break;
-    case 'goal': openGoal(); break;
+    case 'goal': openGoal(v); break;
+    case 'gdel': deleteGoal(); break;
     case 'gsave': saveGoal(); break;
     case 'gtype': goalSet(v, 'type'); break;
     case 'gmet': goalSet(v, 'm'); break;
