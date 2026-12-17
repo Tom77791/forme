@@ -464,6 +464,39 @@ legend{font-family:var(--serif);font-size:21px;margin-bottom:8px;padding:0}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:370px){.wrap{padding-inline:14px}.days{gap:4px}.day{border-radius:12px}.lr{gap:4px 10px;padding:14px 14px 8px}h1{font-size:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Pausen, Notizen, Ziele, Gewicht */
+.slot.pz{display:grid;place-items:center;border-style:solid;font-family:var(--serif);font-size:12px;font-weight:500;line-height:1}
+.slot.pz.m{border-color:var(--or);color:var(--ortext)}.slot.pz.t{border-color:var(--gr);color:var(--grtext)}
+.slot.pz.wait{border-style:dashed;opacity:.8}
+.meter.pz i{opacity:.22}
+.pzn{font-size:12px;color:var(--mute);margin:2px 0 6px;line-height:1.3}
+.mw .pzn{margin-top:6px}
+.pl.pause{background:var(--sand2);color:var(--mute)}
+.pzl{color:var(--mute);font-size:15px}
+.ln b.pzb{background:var(--sand2);color:var(--mute);font-weight:600}
+.an{display:block;font-size:13px;line-height:1.3;color:var(--mute);margin-top:1px;overflow-wrap:anywhere}
+.pzbtn{margin-top:10px}
+.dnote{margin-top:16px}
+.seg.s3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.seg.s3 button{font-size:15px}
+.pzseg{margin-top:0}
+.gbar{overflow:visible}
+.gbar b{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:currentColor;opacity:.55}
+.gfoot+.gfoot{margin-top:4px}
+.gst{font-weight:700;opacity:.9}
+.gsteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px}
+.gsteps button{display:flex;align-items:center;gap:10px;text-align:left;font-size:15px;line-height:1.3;color:inherit;min-height:36px;width:100%}
+.gsteps button:disabled{opacity:1;cursor:default}
+.gsteps .bx{width:22px;height:22px;border-radius:7px;border:1.5px solid currentColor;display:grid;place-items:center;flex:none;opacity:.75}
+.gsteps .bx .ck{display:none;width:16px;height:16px;stroke-width:3;stroke:var(--goal)}
+.goal.h .gsteps .bx .ck{stroke:var(--card)}
+.gsteps [aria-pressed=true] .bx{background:currentColor;opacity:1}
+.gsteps [aria-pressed=true] .bx .ck{display:block}
+.gsteps [aria-pressed=true] .bx+span{text-decoration:line-through;opacity:.7}
+.wq{display:grid;gap:12px;margin-top:12px}
+.wrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:end}
+.wq .warn{margin:0}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -498,7 +531,8 @@ const T_BOOT = performance.now();
 /* ---------- Stammdaten ---------- */
 const PEOPLE = ['maria','tom'];
 const P = {maria:{n:'Maria', i:'M', c:'m'}, tom:{n:'Tom', i:'T', c:'t'}};
-const SPORTS = [
+/* Sportarten und Grenzen kommen aus den Einstellungen (config/app). Das hier gilt nur, falls dort nichts steht. */
+const SPORTS0 = [
   {k:'gym', n:'Fitnessstudio', p:3},
   {k:'run', n:'Joggen', p:2},
   {k:'padel', n:'Padel', p:1},
@@ -506,9 +540,8 @@ const SPORTS = [
   {k:'ride', n:'Reiten', p:1},
   {k:'home', n:'Hometraining', p:1},
 ];
-const SP = Object.fromEntries(SPORTS.map(s => [s.k, s]));
-const BYPTS = [...SPORTS].sort((a, b) => b.p - a.p);
-const MIN = 9, WIN = 12;
+const MIN0 = 9, WIN0 = 12, URLAUB0 = 14;
+const PZ = {krank:{n:'Krank', s:'K'}, urlaub:{n:'Urlaub', s:'U'}};
 const METRICS = [
   {k:'weight', n:'Gewicht', u:'kg'},
   {k:'fat', n:'Körperfett', u:'%'},
@@ -518,8 +551,10 @@ const METRICS = [
   {k:'arm', n:'Oberarm', u:'cm'},
   {k:'thigh', n:'Oberschenkel', u:'cm'},
 ];
+// Gewicht wird schnell und häufig eingetragen, alles andere im Monats-Update
+const MMET = METRICS.filter(m => m.k !== 'weight');
 const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', ziele:'Ziele'};
-const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies'];
+const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights'];
 const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const WDL = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MO = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -538,6 +573,7 @@ const I = {
   ck:'<svg class="i ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   ok:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  pz:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg>',
   lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>',
   gift:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11.5" rx="2.5"/><path d="M4 13.5h16M12 9v11.5M12 9C10.5 5.5 6.5 5 6.5 7.3 6.5 9 9.5 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.7C17.5 9 14.5 9 12 9z"/></svg>',
   flag:'<svg class="i" viewBox="0 0 24 24"><path d="M6 21V4.5M6 4.5h11.5l-2.5 4 2.5 4H6"/></svg>',
@@ -600,7 +636,7 @@ const ls = {
 const S = {
   me:null, uid:null, email:'', auth:'wait', tab:'aktivitaet', week:monday(today()), kp:null, zp:null,
   metric:'weight', pt:null, cmp:null,
-  c:{activities:new Map(), ledger:new Map(), goals:new Map(), measures:new Map(), reactions:new Map(), notes:new Map(), replies:new Map()}, cfg:null,
+  c:Object.fromEntries(COLLS.map(k => [k, new Map()])), cfg:null,
   mode:'connecting', synced:false, slow:false, loadedAt:0, rtDown:false,
   sheet:null, armed:null, fx:null, rx:null, undoNote:null,
   intro:'wait', bootTimeout:false,
@@ -610,10 +646,78 @@ const S = {
 const ready = () => S.mode === 'online' && S.synced;
 const canWrite = () => ready() && S.auth === 'in';
 
+/* ---------- Einstellungen: Sportarten und Grenzen ---------- */
+let spFor, spMemo, DV = 0;
+function spx(){
+  if (spMemo && spFor === S.cfg) return spMemo;
+  const v = Array.isArray(S.cfg?.sports) ? S.cfg.sports : [], seen = new Set();
+  let all = v.map(s => s && typeof s.k === 'string' && /^[a-z0-9_-]{1,24}$/.test(s.k) && !seen.has(s.k) && typeof s.n === 'string' && s.n.trim()
+    ? (seen.add(s.k), {k:s.k, n:s.n.trim(), p:typeof s.p === 'number' && isFinite(s.p) ? Math.min(10, Math.max(0, Math.round(s.p))) : 0, aus:s.aus === true}) : null).filter(Boolean);
+  if (!all.length) all = SPORTS0.map(s => ({...s, aus:false}));
+  const act = all.filter(s => !s.aus);
+  spFor = S.cfg;
+  spMemo = {all, act, map:Object.fromEntries(all.map(s => [s.k, s])), by:[...act].sort((a, b) => b.p - a.p)};
+  return spMemo;
+}
+const spName = k => spx().map[k]?.n || k;
+function baseTh(w){
+  const v = (Array.isArray(S.cfg?.schwellen) ? S.cfg.schwellen : [])
+    .filter(e => e && isDate(e.ab) && typeof e.min === 'number' && typeof e.win === 'number' && isFinite(e.min) && isFinite(e.win))
+    .sort((a, b) => a.ab.localeCompare(b.ab));
+  const e = v.filter(x => x.ab <= w).pop() || v[0];
+  return e ? {min:Math.round(e.min), win:Math.round(e.win)} : {min:MIN0, win:WIN0};
+}
+const urlaubMax = () => typeof S.cfg?.urlaubTage === 'number' && isFinite(S.cfg.urlaubTage) ? Math.round(S.cfg.urlaubTage) : URLAUB0;
+
+/* ---------- Pausen (krank, Urlaub) ---------- */
+const pzMemo = new Map();
+function pauseIdx(p){
+  const key = p + ':' + DV, hit = pzMemo.get(key);
+  if (hit) return hit;
+  const out = new Map(), other = partnerOf(p);
+  for (const [id, x] of S.c.pauses){
+    if (x?.p !== p || !PZ[x.kind] || !Array.isArray(x.days)) continue;
+    const ok = S.c.pauseok.get(`${other}_${id}`)?.on === `pauses/${id}`;
+    for (const d of x.days) if (isDate(d) && !out.has(d)) out.set(d, {id, kind:x.kind, ok});
+  }
+  if (pzMemo.size > 40) pzMemo.clear();
+  pzMemo.set(key, out);
+  return out;
+}
+const pauseDay = (p, d) => pauseIdx(p).get(d) || null;
+function pausesOf(p){
+  const other = partnerOf(p), out = [];
+  for (const [id, x] of S.c.pauses){
+    if (x?.p !== p || !PZ[x.kind] || !Array.isArray(x.days)) continue;
+    const days = x.days.filter(isDate).sort();
+    if (days.length) out.push({id, kind:x.kind, days, ok:S.c.pauseok.get(`${other}_${id}`)?.on === `pauses/${id}`, at:tsOf(x)});
+  }
+  return out.sort((a, b) => b.days[0].localeCompare(a.days[0]));
+}
+function daysLabel(days){
+  const a = days[0], b = days[days.length - 1];
+  if (days.length === 1) return fmtDate(a);
+  const da = parse(a), db = parse(b);
+  const span = da.getMonth() === db.getMonth() && da.getFullYear() === db.getFullYear() ? `${da.getDate()}.–${fmtDate(b)}` : `${fmtDate(a)} – ${fmtDate(b)}`;
+  return `${span} · ${tageN(days.length)}`;
+}
+
 /* ---------- Punkte & Wertung ---------- */
-function daySports(p, d){ const x = S.c.activities.get(`${p}_${d}`); return Array.isArray(x?.s) ? SPORTS.map(s => s.k).filter(k => x.s.includes(k)) : []; }
-function dayPts(p, d){ return daySports(p, d).reduce((a, k) => a + SP[k].p, 0); }
+const dayDoc = (p, d) => S.c.activities.get(`${p}_${d}`);
+function daySports(p, d){ const x = dayDoc(p, d); return Array.isArray(x?.s) ? spx().all.map(s => s.k).filter(k => x.s.includes(k)) : []; }
+function sportPts(x, k){ const v = x?.pt?.[k]; return typeof v === 'number' && isFinite(v) ? Math.min(10, Math.max(0, Math.round(v))) : spx().map[k]?.p ?? 0; }
+function dayPts(p, d){ const x = dayDoc(p, d); return daySports(p, d).reduce((a, k) => a + sportPts(x, k), 0); }
 function weekPts(p, w){ let t = 0; for (let i = 0; i < 7; i++) t += dayPts(p, addDays(w, i)); return t; }
+// Wertung einer Woche: bestätigte Pausentage ohne Sport senken die Grenzen anteilig
+function evalWeek(p, w){
+  const b = baseTh(w), pts = weekPts(p, w), idx = pauseIdx(p);
+  let pz = 0, pend = 0;
+  for (let i = 0; i < 7; i++){ const d = addDays(w, i), x = idx.get(d); if (x && !dayPts(p, d)){ if (x.ok) pz++; else pend++; } }
+  if (pz >= 7) return {pts, min:0, win:0, pz, pend, b, o:'pause'};
+  const {min, win} = evalCalc(b, pz);
+  return {pts, min, win, pz, pend, b, o:pts >= win ? 'reward' : pts >= min ? 'ok' : 'penalty'};
+}
+const weekLocked = (p, w) => { const x = S.c.ledger.get(`${p}_${w}`); return typeof x?.item === 'string' && !!x.item; };
 function startWeek(){
   if (isDate(S.cfg?.start)) return monday(S.cfg.start);
   let min = null;
@@ -625,18 +729,18 @@ function closedWeeks(){
   for (let w = startWeek(), n = 0; w < cur && n < 600; w = addDays(w, 7), n++) out.push(w);
   return out;
 }
-const outcome = pts => pts >= WIN ? 'reward' : pts >= MIN ? 'ok' : 'penalty';
-function statusText(pts, w){
-  const cur = monday(today());
+function statusText(p, w){
+  const cur = monday(today()), ev = evalWeek(p, w), pts = ev.pts;
   if (w < startWeek()) return 'Vor dem Start, zählt nicht';
-  if (w < cur) return pts >= WIN ? 'Überraschung verdient' : pts >= MIN ? 'Minimum geschafft' : 'Strafe fällig';
-  if (pts >= WIN) return 'Überraschung gesichert';
-  if (pts >= MIN) return `Minimum geschafft, noch ${pts1(WIN-pts)} bis zur Überraschung`;
-  return `Noch ${pts1(MIN-pts)} bis zum Minimum`;
+  if (ev.o === 'pause') return w < cur ? 'Pausenwoche, zählt nicht' : 'Diese Woche ist Pause';
+  if (w < cur) return ev.o === 'reward' ? 'Überraschung verdient' : ev.o === 'ok' ? 'Minimum geschafft' : ev.pend ? 'Strafe fällig, Pause noch nicht bestätigt' : 'Strafe fällig';
+  if (pts >= ev.win) return 'Überraschung gesichert';
+  if (pts >= ev.min) return `Minimum geschafft, noch ${pts1(ev.win - pts)} bis zur Überraschung`;
+  return `Noch ${pts1(ev.min - pts)} bis zum Minimum`;
 }
 function canEditDay(d){
   const t = today();
-  return canWrite() && d <= t && d >= startWeek() && monday(d) >= addDays(monday(t), -7);
+  return canWrite() && d <= t && d >= startWeek() && monday(d) >= addDays(monday(t), -7) && !(S.me && weekLocked(S.me, monday(d)));
 }
 
 /* ---------- Belohnungen & Strafen ---------- */
@@ -658,8 +762,8 @@ function catName(k){ const c = Array.isArray(S.cfg?.rewardCats) ? S.cfg.rewardCa
 function accountItems(p){
   const out = new Map();
   for (const w of closedWeeks()){
-    const pts = weekPts(p, w), o = outcome(pts);
-    if (o !== 'ok') out.set(`${p}_${w}`, {id:`${p}_${w}`, p, w, pts, kind:o, item:'', desc:'', cat:'', drawnAt:0, doneAt:0});
+    const ev = evalWeek(p, w);
+    if (ev.o === 'reward' || ev.o === 'penalty') out.set(`${p}_${w}`, {id:`${p}_${w}`, p, w, pts:ev.pts, kind:ev.o, item:'', desc:'', cat:'', drawnAt:0, doneAt:0, pend:ev.o === 'penalty' && ev.pend > 0});
   }
   for (const [id, d] of S.c.ledger){
     if (d?.p !== p || (d.kind !== 'reward' && d.kind !== 'penalty') || !isDate(d.w)) continue;
@@ -677,8 +781,8 @@ function lastDrawn(p, kind, cat){
 function ownItem(id, kind){
   if (!S.me || !S.synced || !canWrite()) return null;
   const it = accountItems(S.me).find(x => x.id === id);
-  if (!it || it.kind !== kind || it.item) return null;
-  if (kind === 'reward' && openPen(S.me).length) return null;
+  if (!it || it.kind !== kind || it.item || it.pend) return null;
+  if (kind === 'reward' && openPen(S.me).some(x => !x.pend)) return null;
   return it;
 }
 function drawReward(id, ck){
@@ -751,8 +855,9 @@ function lastSent(){
 }
 function notesToday(){ const d = berlinDay(); let k = 0; for (const n of S.c.notes.values()) if (n?.p === S.me && n.day === d) k++; return k; }
 function cheerPresets(){
-  const pts = weekPts(partnerOf(S.me), monday(today()));
-  return ['Ab zum Sport! 🏃', pts >= WIN ? 'Überraschung verdient! 🎉' : `Noch ${pts1(pts < MIN ? MIN - pts : WIN - pts)}! 💪`, 'Stolz auf dich 💛', 'Zusammen trainieren?', 'Meine Überraschung 😏'];
+  const ev = evalWeek(partnerOf(S.me), monday(today())), pts = ev.pts;
+  const second = ev.o === 'pause' ? '' : pts >= ev.win ? 'Überraschung verdient! 🎉' : `Noch ${pts1(pts < ev.min ? ev.min - pts : ev.win - pts)}! 💪`;
+  return ['Ab zum Sport! 🏃', second, 'Stolz auf dich 💛', 'Zusammen trainieren?', 'Meine Überraschung 😏'].filter(Boolean);
 }
 function sendNote(){
   const sh = S.sheet;
@@ -789,7 +894,7 @@ function thrBlock(x){
   return `<div class="thr">${list.length > 3 ? `<button class="lk" data-a="item" data-v="${esc(x.id)}">Alle ${list.length} Nachrichten</button>` : ''}${bubbles(list.slice(-3))}${qr}
     ${qr && !list.length && other ? `<p class="meta">Hier sprecht ihr ab, wann und wie. ${esc(P[other].n)} sieht deine Antwort und bekommt eine Mitteilung.</p>` : ''}</div>`;
 }
-const freshRew = x => Date.now() - x.drawnAt < 14 * 864e5 || tsOf(thread(x.id).at(-1)) > Date.now() - 3 * 864e5;
+const freshRew = x => Date.now() - (x.doneAt || x.drawnAt) < 3 * 864e5 || tsOf(thread(x.id).at(-1)) > Date.now() - 3 * 864e5;
 
 /* ---------- Messwerte ---------- */
 function measures(p){
@@ -799,7 +904,27 @@ function measures(p){
   months.sort((a, b) => a.date.localeCompare(b.date));
   return {base: base && isDate(base.date) ? {id:`${p}_base`, ...base} : null, months};
 }
+// Gewicht: schnelle Einträge (weights) plus ältere Werte aus den Monats-Updates
+function weightsOf(p){
+  const by = new Map();
+  const {base, months} = measures(p);
+  for (const m of [base, ...months]) if (m && num(m.v?.weight) != null) by.set(m.date, {date:m.date, v:m.v.weight, old:true});
+  for (const [id, x] of S.c.weights) if (x?.p === p && isDate(x.d) && num(x.v) != null) by.set(x.d, {id, date:x.d, v:x.v});
+  return [...by.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+function weekAvgs(p){
+  const by = new Map();
+  for (const x of weightsOf(p)){ const w = monday(x.date), o = by.get(w) || {w, sum:0, n:0}; o.sum += x.v; o.n++; by.set(w, o); }
+  return [...by.values()].sort((a, b) => a.w.localeCompare(b.w)).map(o => ({w:o.w, v:Math.round(o.sum / o.n * 10) / 10, n:o.n}));
+}
+// Aktueller Stand eines Messwerts: Gewicht als letzter Wochenschnitt, sonst der neueste Eintrag
+function metricNow(p, k){
+  if (k === 'weight'){ const a = weekAvgs(p).at(-1); return a ? a.v : null; }
+  const s = series(p, k).at(-1);
+  return s ? s.v : null;
+}
 function series(p, k){
+  if (k === 'weight') return weekAvgs(p).map(a => ({date:a.w, v:a.v, n:a.n, l:`KW ${isoWeek(a.w)}`, long:`Woche ab ${fmtDate(a.w)}${a.n > 1 ? `, Schnitt aus ${a.n} Werten` : ''}`}));
   const {base, months} = measures(p), out = [];
   if (base && num(base.v?.[k]) != null) out.push({date:base.date, v:base.v[k], l:'Start', long:`Start, ${fmtDate(base.date)}`});
   for (const m of months) if (num(m.v?.[k]) != null) out.push({date:m.date, v:m.v[k], l:MO[parse(m.date).getMonth()], long:monthLabel(m.month, true)});
@@ -812,7 +937,7 @@ const SB_READY = !!(window.supabase && typeof window.supabase.createClient === '
   && typeof CONF.url === 'string' && /^https:\/\/\S+$/.test(CONF.url) && !/HIER/i.test(CONF.url)
   && typeof CONF.key === 'string' && CONF.key.length > 20 && !/HIER/i.test(CONF.key));
 let sb = null, chan = null;
-const EMPTY = () => ({activities:new Map(), ledger:new Map(), goals:new Map(), measures:new Map(), reactions:new Map(), notes:new Map(), replies:new Map()});
+const EMPTY = () => Object.fromEntries(COLLS.map(k => [k, new Map()]));
 const splitPath = path => { const i = path.indexOf('/'); return [path.slice(0, i), path.slice(i + 1)]; };
 const personOf = (c, id, d) => c === 'goals' ? id : d && P[d.p] ? d.p : id.split('_')[0];
 const isNet = e => !e?.code || /fetch|network|load failed/i.test(String(e?.message || ''));
@@ -823,6 +948,7 @@ function applyLocal(path, data){
   const [c, id] = splitPath(path);
   const m = S.c[c]; if (!m) return;
   data === null ? m.delete(id) : m.set(id, data);
+  DV++;
 }
 function write(path, data){
   applyLocal(path, data); render();
@@ -895,7 +1021,7 @@ function loadAll(){
         else if (c[r.col]) c[r.col].set(r.id, r.data);
       }
       for (const [path, d] of inflight){ const [k, id] = splitPath(path); if (c[k]) d === null ? c[k].delete(id) : c[k].set(id, d); }
-      S.c = c; S.cfg = cfg; S.synced = true; S.slow = false; S.loadedAt = Date.now(); loadN = 0;
+      S.c = c; S.cfg = cfg; S.synced = true; S.slow = false; S.loadedAt = Date.now(); loadN = 0; DV++;
     } catch {
       if (S.uid !== uid) return;
       S.slow = true; loadN++;
@@ -924,6 +1050,7 @@ function onChange(ev){
     const m = S.c[row.col]; if (!m) return;
     if (del) m.delete(row.id); else if (ok) m.set(row.id, row.data);
   }
+  DV++;
   render();
 }
 
@@ -968,6 +1095,7 @@ function signedOut(){
   for (const e of PH.values()) if (e.url.startsWith('blob:')) URL.revokeObjectURL(e.url);
   PH.clear();
   Object.assign(S, {uid:null, email:'', me:null, kp:null, zp:null, auth:'out', mode:'connecting', synced:false, slow:false, c:EMPTY(), cfg:null, armed:null, push:{sub:null, prefs:{}, busy:false, msg:'', ok:false}});
+  DV++;
   if (S.sheet){ S.sheet = null; $('#sheet').hidden = true; $('#panel').innerHTML = ''; }
   if (!fx.hidden){ fxT.forEach(clearTimeout); fxT = []; fx.hidden = true; fx.innerHTML = ''; S.fx = null; }
   $('#lbx').hidden = true; $('#lbx').innerHTML = '';
@@ -1222,9 +1350,10 @@ const otherName = () => P[PEOPLE.find(p => p !== S.me)]?.n || 'Die andere Person
 function pushKinds(){
   const o = otherName();
   return [
-    ['abend', 'Erinnerung um 20 Uhr', 'Wenn du an dem Tag noch nichts eingetragen hast.'],
+    ['abend', 'Erinnerung um 20 Uhr', 'Wenn du an dem Tag noch nichts eingetragen hast. Nicht an Pausentagen.'],
     ['akt', `${o} war beim Sport`, `Sobald ${o} etwas einträgt.`],
     ['einl', `${o} löst etwas ein`, 'Überraschung geöffnet oder Strafe gezogen.'],
+    ['pause', 'Pausen', `Wenn ${o} krank oder Urlaub einträgt und wenn ${o} deine Pause bestätigt.`],
     ['anfeuern', `${o} feuert dich an`, 'Nachrichten aus der Tabelle. Eigene Texte stehen nur in der App.'],
     ['reakt', 'Reaktionen', `Wenn ${o} auf deine Einheit oder Nachricht reagiert.`],
     ['antwort', 'Antworten im Konto', 'Beim Absprechen von Überraschungen und Strafen.'],
@@ -1232,7 +1361,8 @@ function pushKinds(){
     ['endspurt', 'Endspurt', 'Sonntags um 18 Uhr, wenn dir noch Punkte fehlen.'],
     ['woche', 'Wochenabschluss', 'Montags um 8 Uhr.'],
     ['strafe', 'Offene Strafe', 'Wenn sie nach 3 Tagen noch nicht abgehakt ist.'],
-    ['mess', 'Messwerte', 'Am Monatsersten um 9 Uhr.'],
+    ['mess', 'Monats-Update', 'Am ersten Sonntag im Monat um 9 Uhr, wenn es noch fehlt.'],
+    ['wiegen', 'Wiegen', 'Um 8 Uhr, wenn du 4 Tage lang kein Gewicht eingetragen hast.'],
   ];
 }
 function pushState(){
@@ -1345,7 +1475,7 @@ function ntsSec(){
   if (st === 'off') return h + `<p class="hint">Erinnerungen, Wochenstand und was ${esc(otherName())} macht, direkt aufs Handy. Was genau, wählst du danach aus.</p>${msg}
     <button class="btn out wide" type="button" data-a="pushon"${busy}>${I.bell}Mitteilungen einschalten</button>`;
   return h + `<p class="hint">Eingeschaltet auf diesem Gerät. Wähle, was du bekommen möchtest:</p>
-    <div class="nks">${pushKinds().map(([k, t, d]) => `<label class="nk"><input type="checkbox" data-pk="${k}"${S.push.prefs[k] !== false ? ' checked' : ''}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>
+    <div class="nks">${pushKinds().map(([k, t, d]) => `<label class="nk"><input type="checkbox" data-pk="${k}"${(k === 'wiegen' ? S.push.prefs[k] === true : S.push.prefs[k] !== false) ? ' checked' : ''}><span><b>${esc(t)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>
     ${msg}
     <div class="btns"><button class="btn out" type="button" data-a="pushtest"${busy}>Test senden</button><button class="btn ghost" type="button" data-a="pushoff"${busy}>Ausschalten</button></div>`;
 }
@@ -1390,10 +1520,19 @@ function delPhotos(ids){
 /* ---------- Bausteine ---------- */
 const pc = p => p === 'maria' ? 'var(--or)' : 'var(--gr)';
 const av = (p, cls = '') => `<span class="av ${P[p].c} ${cls}" aria-hidden="true">${P[p].i}</span>`;
-function meter(p, pts, labels){
-  const max = Math.max(15, pts), at = v => (v / max * 100).toFixed(2) + '%';
-  return `<div class="meter" role="img" aria-label="${esc(P[p].n)}: ${pts} von ${WIN} Punkten"><i style="width:${at(Math.min(pts, max))};background:${pc(p)}"></i><b style="left:${at(MIN)}"></b><b style="left:${at(WIN)}"></b></div>` +
-    (labels ? `<div class="mlab" aria-hidden="true"><span style="left:${at(MIN)}">${MIN}</span><span style="left:${at(WIN)}">${WIN}</span></div>` : '');
+function meter(p, pts, labels, ev){
+  ev = ev || {min:MIN0, win:WIN0, o:'ok'};
+  if (ev.o === 'pause') return `<div class="meter pz" role="img" aria-label="${esc(P[p].n)}: Pausenwoche"><i style="width:100%;background:${pc(p)}"></i></div>` +
+    (labels ? '<div class="mlab" aria-hidden="true"><span style="left:50%">Pause</span></div>' : '');
+  const max = Math.max(ev.win + 3, pts), at = v => (v / max * 100).toFixed(2) + '%';
+  return `<div class="meter" role="img" aria-label="${esc(P[p].n)}: ${pts} von ${ev.win} Punkten"><i style="width:${at(Math.min(pts, max))};background:${pc(p)}"></i><b style="left:${at(ev.min)}"></b><b style="left:${at(ev.win)}"></b></div>` +
+    (labels ? `<div class="mlab" aria-hidden="true"><span style="left:${at(ev.min)}">${ev.min}</span><span style="left:${at(ev.win)}">${ev.win}</span></div>` : '');
+}
+function pzLine(ev){
+  const pd = n => `${n} ${n === 1 ? 'Pausentag' : 'Pausentage'} unbestätigt`;
+  if (ev.o === 'pause') return `<p class="pzn">Ganze Woche Pause</p>`;
+  if (!ev.pz && !ev.pend) return '';
+  return `<p class="pzn">${[ev.pz ? `${tageN(ev.pz)} Pause` : '', ev.pend ? pd(ev.pend) : ''].filter(Boolean).join(' · ')}</p>`;
 }
 function seg(action, cur){
   return `<div class="seg" role="group" aria-label="Person">${PEOPLE.map(p => `<button data-a="${action}" data-v="${p}" aria-pressed="${p === cur}">${av(p, 'sm')}${P[p].n}</button>`).join('')}</div>`;
@@ -1411,20 +1550,31 @@ function heroAkt(){
   const w = S.week, t = today();
   const tiles = [...Array(7)].map((_, i) => {
     const d = addDays(w, i), dt = parse(d), fut = d > t, ro = !canEditDay(d);
-    const lbl = `${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}` + PEOPLE.map(p => { const s = daySports(p, d); return s.length ? `. ${P[p].n}: ${s.map(k => SP[k].n).join(', ')}` : ''; }).join('');
-    const slots = PEOPLE.map(p => dayPts(p, d) > 0 ? av(p) : '<span class="slot" aria-hidden="true"></span>').join('');
+    const lbl = `${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}` + PEOPLE.map(p => {
+      const s = daySports(p, d), z = pauseDay(p, d);
+      return s.length ? `. ${P[p].n}: ${s.map(spName).join(', ')}` : z ? `. ${P[p].n}: ${PZ[z.kind].n}${z.ok ? '' : ', nicht bestätigt'}` : '';
+    }).join('');
+    const slots = PEOPLE.map(p => {
+      if (dayPts(p, d) > 0) return av(p);
+      const z = pauseDay(p, d);
+      return z ? `<span class="slot pz ${P[p].c}${z.ok ? '' : ' wait'}" aria-hidden="true">${PZ[z.kind].s}</span>` : '<span class="slot" aria-hidden="true"></span>';
+    }).join('');
     return `<button class="day${d === t ? ' today' : ''}${fut ? ' fut' : ro ? ' ro' : ''}" data-a="day" data-v="${d}" ${fut ? 'disabled' : ''} aria-label="${esc(lbl)}"><span class="wd">${WD[i]}</span><span class="dn">${dt.getDate()}</span><span class="bs">${slots}</span></button>`;
   }).join('');
-  const mini = PEOPLE.map(p => { const pts = weekPts(p, w); return `<div class="mi"><div class="h">${av(p, 'sm')}<b>${pts}</b><span>${pts === 1 ? 'Punkt' : 'Punkte'}</span></div>${meter(p, pts, true)}</div>`; }).join('');
+  const mini = PEOPLE.map(p => { const ev = evalWeek(p, w), pts = ev.pts; return `<div class="mi"><div class="h">${av(p, 'sm')}<b>${pts}</b><span>${pts === 1 ? 'Punkt' : 'Punkte'}</span></div>${meter(p, pts, true, ev)}${pzLine(ev)}</div>`; }).join('');
   return weekHead('Aktivität') + `<div class="days" data-st>${tiles}</div><div class="mini" data-st>${mini}</div>`;
 }
+function pauseLine(p, d){
+  const z = pauseDay(p, d);
+  return `<span class="ln">${av(p, 'sm')}<span class="pzl">${PZ[z.kind].n}${z.ok ? '' : ' · wartet auf Bestätigung'}</span><span class="rxs"></span><b class="pzb">Pause</b></span>`;
+}
 function actLine(p, d){
-  const id = `${p}_${d}`, from = partnerOf(p), r = from ? rxOf(from, 'activities', id) : null, e = rxE(r), names = daySports(p, d).map(k => SP[k].n).join(', ');
+  const id = `${p}_${d}`, from = partnerOf(p), r = from ? rxOf(from, 'activities', id) : null, e = rxE(r), names = daySports(p, d).map(spName).join(', '), note = dayDoc(p, d)?.n;
   const mine = !!S.me && from === S.me, open = mine && S.rx === id;
   let chip = '';
   if (mine) chip = `<button class="rxb${e ? ' on ' + P[from].c : ''}${open ? ' open' : ''}" data-a="rx" data-v="${id}" aria-expanded="${open}" aria-label="${e ? `Deine Reaktion ${e} ändern` : `Auf ${esc(gen(p))} ${esc(names)} reagieren`}" ${canWrite() ? '' : 'disabled'}>${e ? `<span aria-hidden="true">${e}</span>Du` : I.smile}</button>`;
   else if (e) chip = `<span class="rxc ${P[from].c}" role="img" aria-label="${esc(P[from].n)} reagiert mit ${e}"><span aria-hidden="true">${e}</span>${esc(P[from].n)}</span>`;
-  let h = `<span class="ln">${av(p, 'sm')}<span>${names}</span><span class="rxs">${chip}</span><b>+${dayPts(p, d)}</b></span>`;
+  let h = `<span class="ln">${av(p, 'sm')}<span>${esc(names)}${typeof note === 'string' && note ? `<small class="an">${esc(note)}</small>` : ''}</span><span class="rxs">${chip}</span><b>+${dayPts(p, d)}</b></span>`;
   if (open) h += `<span class="rxbar ${P[S.me].c}" role="group" aria-label="Reaktion wählen">${EMO.map(([x, l]) => `<button data-a="rxe" data-v="${id}" data-e="${x}" aria-label="Mit ${l} reagieren" aria-pressed="${e === x}">${x}</button>`).join('')}</span>
     <span class="rxh">${e ? 'Nochmal auf dein Emoji tippen nimmt die Reaktion zurück.' : `${esc(P[p].n)} bekommt eine Mitteilung.`}</span>`;
   return h;
@@ -1440,49 +1590,166 @@ function noteCard(){
     <p class="mt">${esc(n.t)}</p>
     ${e ? `<p class="meta">${esc(P[from].n)} bekommt dein ${e}</p>` : `<div class="qchips">${[['🫶', 'Danke 🫶'], ['🔥', 'Bin dran 🔥']].map(([x, l]) => `<button class="qchip" data-a="nreact" data-v="${esc(n.id)}" data-e="${x}"${dis}>${l}</button>`).join('')}</div>`}</div>`;
 }
+function pzCards(){
+  if (!S.me) return '';
+  const other = partnerOf(S.me), dis = canWrite() ? '' : ' disabled';
+  return pausesOf(other).filter(x => !x.ok).map(x => `<div class="card msg" data-st role="group" aria-label="Pause von ${esc(P[other].n)}">
+    <div class="mh">${av(other, 'sm')}<p><b>${esc(P[other].n)} hat eine Pause eingetragen</b>${x.at ? ` · ${ago(x.at)}` : ''}</p></div>
+    <p class="mt">${PZ[x.kind].n} · ${esc(daysLabel(x.days))}</p>
+    <p class="hint" style="margin:0">Wenn du bestätigst, sinken für diese Tage Minimum und Überraschung bei ${esc(P[other].n)}. Bist du nicht einverstanden, sprecht euch ab. ${esc(P[other].n)} kann die Pause zurückziehen.</p>
+    <div><button class="btn pri" data-a="pzok" data-v="${esc(x.id)}"${dis}>${I.ok}Pause bestätigen</button></div></div>`).join('');
+}
 function mainAkt(){
   if (!ready()) return loading();
   const w = S.week, t = today(), days = [...Array(7)].map((_, i) => addDays(w, i)).reverse(), other = partnerOf(S.me);
-  const rows = days.filter(d => PEOPLE.some(p => dayPts(p, d))).map(d => {
+  const rows = days.filter(d => PEOPLE.some(p => dayPts(p, d) || pauseDay(p, d))).map(d => {
     const dt = parse(d), i = (dt.getDay()+6)%7;
-    const lines = PEOPLE.filter(p => dayPts(p, d)).map(p => actLine(p, d)).join('');
+    const lines = PEOPLE.map(p => dayPts(p, d) ? actLine(p, d) : pauseDay(p, d) ? pauseLine(p, d) : '').join('');
     return `<div class="card drow"><button class="dhit" data-a="day" data-v="${d}" aria-label="${WDL[i]} bearbeiten"></button><span class="dd" aria-hidden="true"><small>${WD[i]}</small><b>${dt.getDate()}.</b></span><span class="dl">${lines}</span></div>`;
   }).join('');
   const canRx = other && days.some(d => dayPts(other, d) > 0);
   const editable = days.some(d => canEditDay(d)), cur = monday(t);
   let hint;
   if (w < startWeek()) hint = 'Diese Woche liegt vor dem Start und zählt nicht.';
+  else if (S.me && weekLocked(S.me, w)) hint = 'Für diese Woche ist deine Kiste oder Strafe schon gezogen. Deshalb bleibt sie, wie sie ist.';
   else if (!editable && w < cur) hint = 'Diese Woche ist abgeschlossen und kann nicht mehr geändert werden.';
-  else if (w < cur) hint = 'Die Woche ist gewertet. Vergessene Einheiten kannst du bis Sonntag nachtragen.';
+  else if (w < cur) hint = 'Die Woche ist gewertet. Vergessene Einheiten kannst du bis Sonntag nachtragen, solange du für sie noch nichts gezogen hast.';
   else hint = 'Tippe auf einen Tag, um deine Einheiten einzutragen. Mehrere Sportarten pro Tag sind möglich.';
   if (canRx && w >= startWeek()) hint += ` Mit dem Gesicht neben ${esc(gen(other))} Einträgen reagierst du.`;
   const todayBtn = w === cur && canEditDay(t) ? `<button class="btn pri wide" data-a="day" data-v="${t}">${I.plus}Heute eintragen</button>` : '';
-  return `${noteCard()}<section class="sec" data-st><h2>Woche im Detail</h2><p class="hint">${hint}</p>
-    <div class="stack" data-st>${rows || emptyBox('Noch keine Einheit.', 'In dieser Woche ist noch nichts eingetragen.')}</div></section>${todayBtn}`;
+  const pzBtn = S.me && canWrite() ? `<button class="btn ghost wide pzbtn" data-a="pause">${I.pz}Krank oder Urlaub eintragen</button>` : '';
+  return `${pzCards()}${noteCard()}<section class="sec" data-st><h2>Woche im Detail</h2><p class="hint">${hint}</p>
+    <div class="stack" data-st>${rows || emptyBox('Noch keine Einheit.', 'In dieser Woche ist noch nichts eingetragen.')}</div></section>${todayBtn}${pzBtn}`;
 }
 function sheetDay(){
-  const {d, p} = S.sheet, dt = parse(d), i = (dt.getDay()+6)%7, sel = daySports(p, d), can = canEditDay(d);
+  const {d, p} = S.sheet, dt = parse(d), i = (dt.getDay()+6)%7, sel = daySports(p, d), can = canEditDay(d), z = pauseDay(p, d), x = dayDoc(p, d);
+  const list = [...spx().act, ...spx().all.filter(s => s.aus && sel.includes(s.k))];
+  const foot = can ? `Deine Punkte an diesem Tag: <b>${pts1(dayPts(p, d))}</b>`
+    : weekLocked(p, monday(d)) ? 'Für diese Woche ist schon gezogen. Sie bleibt, wie sie ist.' : 'Dieser Tag kann nicht mehr geändert werden.';
+  const pzNote = z ? `<p class="note">${I.pz}<span>${PZ[z.kind].n}${z.ok ? '' : ', noch nicht bestätigt'}. ${sel.length ? 'Weil du hier Sport eingetragen hast, zählt der Tag ganz normal.' : 'Machst du doch Sport, zählt der Tag ganz normal.'}</span></p>` : '';
+  const other = P[partnerOf(p)]?.n || '';
   return `<div class="sh-h"><h2 id="sh-t">${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
-  <div class="opts">${SPORTS.map(s => `<button class="opt" data-a="tog" data-v="${s.k}" aria-pressed="${sel.includes(s.k)}" ${can ? '' : 'disabled'} style="--pc:${pc(p)}"><b>${s.n}</b><span>+${pts1(s.p)}</span>${I.ck}</button>`).join('')}</div>
-  <div class="sh-f"><span class="meta">${can ? `Deine Punkte an diesem Tag: <b>${pts1(dayPts(p, d))}</b>` : 'Dieser Tag kann nicht mehr geändert werden.'}</span><button class="btn pri" data-a="close">Fertig</button></div>`;
+  ${pzNote}
+  <div class="opts">${list.map(s => `<button class="opt" data-a="tog" data-v="${s.k}" aria-pressed="${sel.includes(s.k)}" ${can ? '' : 'disabled'} style="--pc:${pc(p)}"><b>${esc(s.n)}</b><span>+${pts1(sel.includes(s.k) ? sportPts(x, s.k) : s.p)}</span>${I.ck}</button>`).join('')}</div>
+  ${sel.length ? `<label class="fld dnote"><span class="fl">Notiz (optional, sieht auch ${esc(other)})</span><span class="inp"><input id="d-note" maxlength="80" value="${esc(typeof x?.n === 'string' ? x.n : '')}" placeholder="z. B. 5 km in 28 Min." autocomplete="off" enterkeyhint="done" ${can ? '' : 'disabled'}></span></label>` : ''}
+  <div class="sh-f"><span class="meta">${foot}</span><button class="btn pri" data-a="close">Fertig</button></div>`;
+}
+// Gespeichert wird, was der Server auch so speichert: Punkte schon eingetragener Sportarten bleiben
+function dayData(p, d, keys, note){
+  const x = dayDoc(p, d), old = new Set(Array.isArray(x?.s) ? x.s : []), pt = {};
+  for (const k of keys) pt[k] = old.has(k) && typeof x?.pt?.[k] === 'number' ? sportPts(x, k) : spx().map[k]?.p ?? 0;
+  const out = {p, d, s:keys, pt, at:Date.now()}, n = note !== undefined ? note : typeof x?.n === 'string' ? x.n : '';
+  if (n) out.n = n;
+  return out;
 }
 function toggleSport(k){
-  const {d, p} = S.sheet;
-  if (p !== S.me || !canEditDay(d) || !SP[k]) return;
+  const {d, p} = S.sheet, sp = spx().map[k];
+  if (p !== S.me || !canEditDay(d) || !sp) return;
   const cur = new Set(daySports(p, d));
-  cur.has(k) ? cur.delete(k) : cur.add(k);
-  const s = SPORTS.map(x => x.k).filter(x => cur.has(x));
-  write(`activities/${p}_${d}`, s.length ? {p, d, s, at:Date.now()} : null);
+  if (cur.has(k)) cur.delete(k);
+  else if (sp.aus) return;
+  else cur.add(k);
+  const s = spx().all.map(x => x.k).filter(x => cur.has(x));
+  write(`activities/${p}_${d}`, s.length ? dayData(p, d, s) : null);
+}
+function saveDayNote(v){
+  const sh = S.sheet; if (sh?.kind !== 'day') return;
+  const {d, p} = sh, x = dayDoc(p, d), keys = daySports(p, d);
+  if (p !== S.me || !canEditDay(d) || !x || !keys.length) return;
+  const n = [...String(v || '').trim()].slice(0, 80).join('');
+  if ((typeof x.n === 'string' ? x.n : '') === n) return;
+  write(`activities/${p}_${d}`, dayData(p, d, keys, n));
+}
+
+/* ---------- Pause eintragen ---------- */
+const quarterOf = d => `${d.slice(0, 4)}-Q${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}`;
+function urlaubUsed(p, q, skipId){
+  let n = 0;
+  for (const x of pausesOf(p)) if (x.kind === 'urlaub' && x.id !== skipId) n += x.days.filter(d => quarterOf(d) === q).length;
+  return n;
+}
+function openPause(){
+  if (!S.me || !canWrite()) return;
+  const t = today();
+  openSheet({kind:'pause', p:S.me, k:'krank', from:t, to:t, msg:'', arm:null});
+}
+// Welche Tage einer Pause kann man noch entfernen?
+const pzRemovable = (p, d) => d >= addDays(monday(today()), -7) && !weekLocked(p, monday(d));
+function sheetPause(){
+  const sh = S.sheet, p = sh.p, t = today(), other = P[partnerOf(p)]?.n || '', max = urlaubMax();
+  const minD = [addDays(monday(t), -7), startWeek()].sort().pop(), maxD = sh.k === 'krank' ? t : addDays(t, 120);
+  const q = quarterOf(isDate(sh.from) ? sh.from : t), used = urlaubUsed(p, q);
+  const info = sh.k === 'krank' ? 'Krank geht für diese und letzte Woche, bis heute.' : `Urlaub kannst du bis 120 Tage im Voraus eintragen. Im Quartal ${q.slice(-1)}/${q.slice(0, 4)} hast du noch ${Math.max(0, max - used)} von ${max} Urlaubstagen.`;
+  const mine = pausesOf(p).filter(x => x.days.some(d => d >= addDays(monday(t), -7)));
+  const rows = mine.map(x => {
+    const rem = x.days.filter(d => pzRemovable(p, d)), armed = sh.arm === x.id;
+    const btn = rem.length ? `<button class="lk" type="button" data-a="pzdel" data-v="${esc(x.id)}">${armed ? 'Wirklich entfernen?' : rem.length === x.days.length ? 'Entfernen' : 'Rest entfernen'}</button>` : '';
+    return `<div class="li"><span class="lt">${PZ[x.kind].n} · ${esc(daysLabel(x.days))}</span><span class="meta">${x.ok ? `bestätigt von ${esc(other)}` : 'wartet auf Bestätigung'}<br>${btn}</span></div>`;
+  }).join('');
+  return `<div class="sh-h"><h2 id="sh-t">Pause eintragen</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <form id="pzf" class="form" novalidate>
+    <div class="seg pzseg" role="group" aria-label="Art der Pause">${Object.entries(PZ).map(([k, v]) => `<button type="button" data-a="pzk" data-v="${k}" aria-pressed="${sh.k === k}">${v.n}</button>`).join('')}</div>
+    <div class="fields"><label class="fld"><span class="fl">Von</span><input type="date" id="pz-from" value="${esc(sh.from)}" min="${minD}" max="${maxD}"></label>
+      <label class="fld"><span class="fl">Bis</span><input type="date" id="pz-to" value="${esc(sh.to)}" min="${minD}" max="${maxD}"></label></div>
+    <p class="hint" style="margin:0">${info} An Pausentagen sinken Minimum und Überraschung anteilig, zum Beispiel bei 3 Tagen von ${baseTh(monday(t)).min} auf ${evalCalc(baseTh(monday(t)), 3).min} und von ${baseTh(monday(t)).win} auf ${evalCalc(baseTh(monday(t)), 3).win} Punkte. ${esc(other)} muss die Pause bestätigen. Machst du an einem Pausentag doch Sport, zählt der Tag ganz normal.</p>
+    <p class="warn" id="pz-warn" role="alert"${sh.msg ? '' : ' hidden'}>${esc(sh.msg)}</p>
+    <div class="sh-f"><span class="sp"></span><button class="btn ghost" type="button" data-a="close">Abbrechen</button><button class="btn pri" type="submit" ${canWrite() ? '' : 'disabled'}>Eintragen</button></div>
+  </form>
+  ${rows ? `<div class="sthr"><h3>Deine Pausen</h3><div class="card list">${rows}</div></div>` : ''}`;
+}
+function evalCalc(b, pz){ const min = Math.round(b.min * (7 - pz) / 7); return {min, win:Math.max(Math.ceil(b.win * (7 - pz) / 7), min + 1)}; }
+function pzForm(){ const sh = S.sheet; if (sh?.kind !== 'pause') return; const f = $('#pz-from'), t = $('#pz-to'); if (f) sh.from = f.value; if (t) sh.to = t.value; }
+function pzRender(){ pzForm(); $('#panel').innerHTML = sheetPause(); }
+function savePause(){
+  pzForm();
+  const sh = S.sheet, p = sh.p, t = today(), say = m => { sh.msg = m; $('#panel').innerHTML = sheetPause(); };
+  if (!isDate(sh.from) || !isDate(sh.to)) return say('Bitte Von und Bis wählen.');
+  const a = sh.from <= sh.to ? sh.from : sh.to, b = sh.from <= sh.to ? sh.to : sh.from;
+  const days = [];
+  for (let d = a; d <= b && days.length <= 31; d = addDays(d, 1)) days.push(d);
+  if (days.length > 31) return say('Eine Pause hat höchstens 31 Tage. Trag längere Pausen bitte in mehreren Teilen ein.');
+  if (a < startWeek()) return say('Vor dem Start gibt es keine Pausen.');
+  if (a < addDays(monday(t), -7)) return say('Pausen gehen nur für diese und letzte Woche oder später.');
+  if (sh.k === 'krank' && b > t) return say('Krank kannst du nur bis heute eintragen. Urlaub geht auch im Voraus.');
+  if (b > addDays(t, 120)) return say('Pausen gehen höchstens 120 Tage im Voraus.');
+  if (days.some(d => weekLocked(p, monday(d)))) return say('Für eine dieser Wochen ist schon gezogen. Sie bleibt, wie sie ist.');
+  const idx = pauseIdx(p);
+  if (days.some(d => idx.has(d))) return say('Für einen dieser Tage ist schon eine Pause eingetragen.');
+  if (sh.k === 'urlaub'){
+    const max = urlaubMax();
+    for (const q of new Set(days.map(quarterOf))) if (urlaubUsed(p, q) + days.filter(d => quarterOf(d) === q).length > max) return say(`Pro Quartal gehen höchstens ${max} Urlaubstage.`);
+  }
+  const now = Date.now();
+  write(`pauses/${p}_${now}`, {p, kind:sh.k, days, at:now});
+  closeSheet(true);
+  toast(`Eingetragen. ${P[partnerOf(p)]?.n || ''} muss die Pause noch bestätigen.`);
+}
+function delPause(id){
+  const sh = S.sheet, p = S.me, x = pausesOf(p).find(y => y.id === id);
+  if (!sh || !x || !canWrite()) return;
+  if (sh.arm !== id){ sh.arm = id; return pzRender(); }
+  sh.arm = null;
+  const keep = x.days.filter(d => !pzRemovable(p, d));
+  if (keep.length === x.days.length) return pzRender();
+  write(`pauses/${id}`, keep.length ? {...S.c.pauses.get(id), days:keep} : null);
+  pzRender();
+  toast(keep.length ? 'Die übrigen Tage sind entfernt.' : 'Pause entfernt');
+}
+function confirmPause(id){
+  const x = S.c.pauses.get(id), me = S.me;
+  if (!me || !canWrite() || !x || x.p !== partnerOf(me)) return;
+  write(`pauseok/${me}_${id}`, {p:me, on:`pauses/${id}`, at:Date.now()});
+  toast('Pause bestätigt');
 }
 
 /* ---------- Tabelle ---------- */
 function heroTab(){
   const w = S.week;
-  const rows = PEOPLE.map(p => ({p, pts:weekPts(p, w)})).sort((a, b) => b.pts - a.pts || a.p.localeCompare(b.p));
+  const rows = PEOPLE.map(p => { const ev = evalWeek(p, w); return {p, ev, pts:ev.pts}; }).sort((a, b) => b.pts - a.pts || a.p.localeCompare(b.p));
   const tie = rows[0].pts === rows[1].pts;
   const lb = rows.map((r, i) => {
     const rank = tie ? 1 : i + 1, lead = rank === 1 && r.pts > 0;
-    return `<div class="lr${lead ? ' lead' : ''}"><span class="rk">${rank}</span>${av(r.p, 'lg')}<div><p class="nm">${P[r.p].n}${lead ? `<span class="flag">${tie ? 'Gleichstand' : 'Führt'}</span>` : ''}</p><p class="st">${esc(statusText(r.pts, w))}</p></div><p class="pt">${r.pts}<small>${r.pts === 1 ? 'Punkt' : 'Punkte'}</small></p><div class="mw">${meter(r.p, r.pts, true)}</div>${cheerRow(r.p)}</div>`;
+    return `<div class="lr${lead ? ' lead' : ''}"><span class="rk">${rank}</span>${av(r.p, 'lg')}<div><p class="nm">${P[r.p].n}${lead ? `<span class="flag">${tie ? 'Gleichstand' : 'Führt'}</span>` : ''}</p><p class="st">${esc(statusText(r.p, w))}</p></div><p class="pt">${r.pts}<small>${r.pts === 1 ? 'Punkt' : 'Punkte'}</small></p><div class="mw">${meter(r.p, r.pts, true, r.ev)}${pzLine(r.ev)}</div>${cheerRow(r.p)}</div>`;
   }).join('');
   return weekHead('Tabelle') + `<div class="lb" data-st>${lb}</div>`;
 }
@@ -1508,28 +1775,36 @@ function sheetCheer(){
 function mainTab(){
   if (!ready()) return loading();
   const cw = closedWeeks().reverse(), cur = monday(today());
-  const tot = {}; for (const p of PEOPLE) tot[p] = {pts:weekPts(p, cur), wins:0, rew:0, pen:0};
+  const tot = {};
+  for (const p of PEOPLE){
+    const its = accountItems(p);
+    tot[p] = {pts:weekPts(p, cur), wins:0, rew:its.filter(x => x.kind === 'reward').length, pen:its.filter(x => x.kind === 'penalty').length, pz:0};
+  }
+  // Ergebnis einer Woche wie im Konto: Gezogenes zählt, sonst die Wertung
+  const res = (p, w) => { const l = S.c.ledger.get(`${p}_${w}`), ev = evalWeek(p, w); return {ev, o:weekLocked(p, w) && (l.kind === 'reward' || l.kind === 'penalty') ? l.kind : ev.o}; };
   for (const w of cw){
     const a = weekPts('maria', w), b = weekPts('tom', w);
     tot.maria.pts += a; tot.tom.pts += b;
     if (a > b) tot.maria.wins++; else if (b > a) tot.tom.wins++;
-    for (const [p, x] of [['maria', a], ['tom', b]]){ const o = outcome(x); if (o === 'reward') tot[p].rew++; else if (o === 'penalty') tot[p].pen++; }
+    for (const p of PEOPLE) if (evalWeek(p, w).o === 'pause') tot[p].pz++;
   }
-  const lab = {reward:'Überraschung', ok:'geschafft', penalty:'Strafe'};
-  const hist = cw.map(w => `<div class="hr"><div class="hk"><b>KW ${isoWeek(w)}</b><span>${rangeLabel(w)}</span></div><div class="hp">${PEOPLE.map(p => { const x = weekPts(p, w), o = outcome(x); return `<span class="pl ${o}">${av(p, 'sm')}<b>${x}</b> ${lab[o]}</span>`; }).join('')}</div></div>`).join('');
+  const lab = {reward:'Überraschung', ok:'geschafft', penalty:'Strafe', pause:'Pause'};
+  const hist = cw.map(w => `<div class="hr"><div class="hk"><b>KW ${isoWeek(w)}</b><span>${rangeLabel(w)}</span></div><div class="hp">${PEOPLE.map(p => { const {ev, o} = res(p, w); return `<span class="pl ${o}">${av(p, 'sm')}<b>${ev.pts}</b> ${lab[o]}${ev.pz && o !== 'pause' ? ` · ${tageN(ev.pz)} Pause` : ''}</span>`; }).join('')}</div></div>`).join('');
+  const bt = baseTh(cur), ex = evalCalc(bt, 3);
   return `
-  <section class="sec" data-st><h2>Punkte pro Sport</h2><div class="card" style="margin-top:12px">${BYPTS.map(s => `<div class="rr"><span>${s.n}</span><span class="pp" aria-label="${pts1(s.p)}">${'<i></i>'.repeat(s.p)}<em>${pts1(s.p)}</em></span></div>`).join('')}</div>
-    <div class="scale"><div class="z pen"><b>0–${MIN-1}</b><span>Strafe</span></div><div class="z ok"><b>${MIN}–${WIN-1}</b><span>Minimum geschafft</span></div><div class="z rew"><b>${WIN}+</b><span>Überraschung</span></div></div>
-    <p class="hint" style="margin-top:12px">Die Woche läuft von Montag bis Sonntag. Danach landet die Überraschung oder Strafe automatisch im Konto.</p></section>
+  <section class="sec" data-st><h2>Punkte pro Sport</h2><div class="card" style="margin-top:12px">${spx().by.map(s => `<div class="rr"><span>${esc(s.n)}</span><span class="pp" aria-label="${pts1(s.p)}">${'<i></i>'.repeat(s.p)}<em>${pts1(s.p)}</em></span></div>`).join('')}</div>
+    <div class="scale"><div class="z pen"><b>0–${bt.min - 1}</b><span>Strafe</span></div><div class="z ok"><b>${bt.min}–${bt.win - 1}</b><span>Minimum geschafft</span></div><div class="z rew"><b>${bt.win}+</b><span>Überraschung</span></div></div>
+    <p class="hint" style="margin-top:12px">Die Woche läuft von Montag bis Sonntag. Danach landet die Überraschung oder Strafe automatisch im Konto.</p>
+    <p class="hint">Krank oder Urlaub: Bestätigte Pausentage senken die Grenzen anteilig. Bei 3 Pausentagen gilt zum Beispiel Minimum ${ex.min} und Überraschung ab ${ex.win}. Eine ganze Pausenwoche zählt nicht.</p></section>
   <section class="sec" data-st><h2>Bilanz seit dem Start</h2><div class="bil">${PEOPLE.map(p => `<div class="card"><p class="who2">${av(p)}${P[p].n}</p>
-    <p class="kv"><span>Punkte</span><b>${tot[p].pts}</b></p><p class="kv"><span>Wochensiege</span><b>${tot[p].wins}</b></p><p class="kv"><span>Überraschungen</span><b>${tot[p].rew}</b></p><p class="kv"><span>Strafen</span><b>${tot[p].pen}</b></p></div>`).join('')}</div></section>
+    <p class="kv"><span>Punkte</span><b>${tot[p].pts}</b></p><p class="kv"><span>Wochensiege</span><b>${tot[p].wins}</b></p><p class="kv"><span>Überraschungen</span><b>${tot[p].rew}</b></p><p class="kv"><span>Strafen</span><b>${tot[p].pen}</b></p>${tot[p].pz ? `<p class="kv"><span>Pausenwochen</span><b>${tot[p].pz}</b></p>` : ''}</div>`).join('')}</div></section>
   <section class="sec" data-st><h2>Verlauf</h2>${hist ? `<div class="card" style="margin-top:12px">${hist}</div>` : emptyBox('Noch keine Woche gewertet.', 'Sobald die erste Woche vorbei ist, steht sie hier.')}</section>`;
 }
 
 /* ---------- Konto ---------- */
 function heroKonto(){
   const p = S.kp;
-  const r = ready() ? openRew(p).length : '–', n = ready() ? openPen(p).length : '–';
+  const r = ready() ? accountItems(p).filter(x => x.kind === 'reward' && !x.doneAt).length : '–', n = ready() ? openPen(p).length : '–';
   return `<div class="th"><h1>Konto</h1></div>${seg('kp', p)}
   <div class="kst" data-st><div class="ks${r > 0 ? ' hl' : ''}"><b>${r}</b><span>${r === 1 ? 'Überraschung' : 'Überraschungen'} offen</span></div><div class="ks${n > 0 ? ' pn' : ''}"><b>${n}</b><span>${n === 1 ? 'Strafe' : 'Strafen'} offen</span></div></div>`;
 }
@@ -1537,11 +1812,12 @@ function mainKonto(){
   if (!ready()) return loading();
   const p = S.kp, own = p === S.me, its = accountItems(p);
   const rewOpen = its.filter(x => x.kind === 'reward' && !x.item);
-  const rewDone = its.filter(x => x.kind === 'reward' && x.item).sort((a, b) => b.drawnAt - a.drawnAt);
+  const rewTodo = its.filter(x => x.kind === 'reward' && x.item && !x.doneAt).sort((a, b) => a.drawnAt - b.drawnAt);
+  const rewDone = its.filter(x => x.kind === 'reward' && x.item && x.doneAt).sort((a, b) => b.doneAt - a.doneAt);
   const rewFresh = rewDone.filter(freshRew), rewOld = rewDone.filter(x => !freshRew(x));
   const penOpen = its.filter(x => x.kind === 'penalty' && !x.doneAt);
   const penDone = its.filter(x => x.kind === 'penalty' && x.doneAt).sort((a, b) => b.doneAt - a.doneAt);
-  const blocked = penOpen.length > 0, hasCats = cats().length > 0, hasPen = penItems().length > 0;
+  const blocked = penOpen.some(x => !x.pend), hasCats = cats().length > 0, hasPen = penItems().length > 0;
   const who = esc(P[p].n), live = S.synced && canWrite();
   const rewCard = x => `<div class="card it gift"><div class="ih"><span class="tag or">${I.gift}Überraschung</span><span class="meta">KW ${isoWeek(x.w)} · ${pts1(x.pts)}</span></div>
     <p class="big">Bereit zum <em>Öffnen</em></p>
@@ -1551,17 +1827,20 @@ function mainKonto(){
       `<button class="btn pri wide" data-a="cats" data-v="${x.id}" ${live ? '' : 'disabled'}>${I.gift}Kiste aussuchen</button>`}</div>`;
   const penCard = x => `<div class="card it"><div class="ih"><span class="tag dk">${I.flag}Strafe</span><span class="meta">KW ${isoWeek(x.w)} · ${pts1(x.pts)}</span></div>
     ${x.item ? `<p class="big">${esc(x.item)}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}<p class="meta" style="margin-bottom:14px">Gezogen am ${fmtTs(x.drawnAt)}</p>` : '<p class="big">Noch nicht gezogen</p>'}
-    ${!own ? `${x.item ? thrBlock(x) : ''}<p class="hint" style="margin:0">Nur ${who} kann die Strafe ${x.item ? 'abhaken' : 'ziehen'}.</p>` :
+    ${!own ? `${x.item ? thrBlock(x) : ''}<p class="hint" style="margin:0">${x.pend ? `Die Pause von ${who} in dieser Woche wartet noch auf deine Bestätigung.` : `Nur ${who} kann die Strafe ${x.item ? 'abhaken' : 'ziehen'}.`}</p>` :
+      x.pend ? `<p class="lockn">${I.lock}<span>Deine Pause in dieser Woche wartet noch auf Bestätigung. Danach steht fest, ob die Strafe bleibt.</span></p>` :
       x.item ? `${thrBlock(x)}<button class="btn wide ${S.armed === x.id ? 'arm' : 'out'}" data-a="done" data-v="${x.id}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich erledigt? Nochmal tippen' : I.ok + 'Als abgearbeitet markieren'}</button>` :
       !hasPen ? '<p class="hint" style="margin:0">Die Liste der Strafen wird noch hinterlegt.</p>' :
       `<button class="btn dark wide" data-a="pen" data-v="${x.id}" ${live ? '' : 'disabled'}>Strafe ziehen</button>`}</div>`;
   const rewDrawn = x => { const u = catUI(x.cat), cn = catName(x.cat); return `<div class="card it"><div class="ih"><span class="tag ct" style="--kc:${u.c}">${I[u.i]}${esc(cn || 'Überraschung')}</span><span class="meta">KW ${isoWeek(x.w)} · ${pts1(x.pts)}</span></div>
-    <p class="big">${esc(x.item)}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}<p class="meta" style="margin-bottom:14px">Eingelöst am ${fmtTs(x.drawnAt)}</p>${thrBlock(x)}</div>`; };
+    <p class="big">${esc(x.item)}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}<p class="meta" style="margin-bottom:14px">Gezogen am ${fmtTs(x.drawnAt)}${x.doneAt ? ` · eingelöst am ${fmtTs(x.doneAt)}` : ' · noch nicht eingelöst'}</p>${thrBlock(x)}
+    ${x.doneAt ? '' : own ? `<button class="btn wide ${S.armed === x.id ? 'arm' : 'out'}" data-a="done" data-v="${x.id}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich eingelöst? Nochmal tippen' : I.ok + 'Als eingelöst markieren'}</button>`
+      : `<p class="hint" style="margin:0">Noch offen. Nur ${who} kann sie als eingelöst markieren.</p>`}</div>`; };
   const cnt = x => { const k = thread(x.id).length; return k ? ` · <span class="cnt" aria-label="${k} ${k === 1 ? 'Nachricht' : 'Nachrichten'}">${I.chat}${k}</span>` : ''; };
   const doneList = (arr, empty, when) => arr.length ? `<div class="card list">${arr.map(x => `<button class="li" data-a="item" data-v="${x.id}"><span class="lt">${esc(x.item)}</span><span class="meta">${x.cat && catName(x.cat) ? esc(catName(x.cat)) + ' · ' : ''}KW ${isoWeek(x.w)} · ${when(x)}${cnt(x)}</span></button>`).join('')}</div>` : empty ? `<p class="hint">${empty}</p>` : '';
   return `${own ? '' : `<p class="hint">Du siehst das Konto von ${who}.</p>`}
-  <section class="sec" data-st><h2>Belohnungen</h2><div class="stack" data-st style="margin-top:12px">${rewOpen.map(rewCard).join('') + rewFresh.map(rewDrawn).join('') || emptyBox('Keine offene Überraschung.', `Ab ${WIN} Punkten in einer Woche gibt es eine Kiste.`)}</div>
-    ${rewOld.length || !rewFresh.length ? `<h3>${rewFresh.length ? 'Früher eingelöst' : 'Eingelöst'}</h3>${doneList(rewOld, 'Noch nichts eingelöst.', x => fmtTs(x.drawnAt))}` : ''}</section>
+  <section class="sec" data-st><h2>Belohnungen</h2><div class="stack" data-st style="margin-top:12px">${rewOpen.map(rewCard).join('') + rewTodo.map(rewDrawn).join('') + rewFresh.map(rewDrawn).join('') || emptyBox('Keine offene Überraschung.', `Ab ${baseTh(monday(today())).win} Punkten in einer Woche gibt es eine Kiste.`)}</div>
+    ${rewOld.length || !rewFresh.length ? `<h3>${rewFresh.length ? 'Früher eingelöst' : 'Eingelöst'}</h3>${doneList(rewOld, 'Noch nichts eingelöst.', x => 'eingelöst ' + fmtTs(x.doneAt))}` : ''}</section>
   <section class="sec" data-st><h2>Strafen</h2><div class="stack" data-st style="margin-top:12px">${penOpen.map(penCard).join('') || emptyBox('Keine offene Strafe.', 'Weiter so.')}</div>
     <h3>Abgearbeitet</h3>${doneList(penDone, 'Noch nichts abgearbeitet.', x => 'erledigt ' + fmtTs(x.doneAt))}</section>`;
 }
@@ -1577,7 +1856,7 @@ function sheetItem(){
   return `<div class="sh-h"><h2 id="sh-t" class="vh">${rew ? 'Überraschung' : 'Strafe'}</h2><span class="sp"></span><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <div class="rev">${rew ? `<span class="tag ct" style="--kc:${u.c}">${I[u.i]}${esc(cn || 'Überraschung')}</span>` : `<span class="tag dk">${I.flag}Strafe</span>`}
   <p class="big">${esc(d.item)}</p>${d.desc ? `<p class="desc">${esc(d.desc)}</p>` : ''}
-  <p class="meta">KW ${isDate(d.w) ? isoWeek(d.w) : ''} · ${rew ? 'eingelöst ' + fmtTs(d.drawnAt) : d.doneAt ? 'erledigt ' + fmtTs(d.doneAt) : 'gezogen ' + fmtTs(d.drawnAt)}</p></div>
+  <p class="meta">KW ${isDate(d.w) ? isoWeek(d.w) : ''} · gezogen ${fmtTs(d.drawnAt)}${d.doneAt ? (rew ? ' · eingelöst ' : ' · erledigt ') + fmtTs(d.doneAt) : rew ? ' · noch nicht eingelöst' : ''}</p></div>
   <div class="sthr"><h3>Absprechen</h3><div class="thr" id="thr">${thrInner(S.sheet.id)}</div>
   ${canTalk(S.sheet.id) ? `<form id="rf" class="form" novalidate><div class="qchips">${QR.map((t, i) => `<button class="qchip" type="button" data-a="qr" data-v="${esc(S.sheet.id)}" data-i="${i}">${esc(t)}</button>`).join('')}</div>
     <label class="fld"><span class="fl">Eigene Antwort</span><span class="inp ta"><textarea id="r-txt" rows="2" maxlength="300" placeholder="Wann und wie?"></textarea></span></label>
@@ -1594,7 +1873,7 @@ function markDone(id){
   }
   S.armed = null;
   write(`ledger/${id}`, {...d, doneAt:Date.now()});
-  toast('Strafe abgearbeitet');
+  toast(d.kind === 'reward' ? 'Als eingelöst markiert' : 'Strafe abgearbeitet');
 }
 
 /* ---------- Kiste & Los ---------- */
@@ -1672,7 +1951,7 @@ function openBox(){
   const ch = fx.querySelector('.fx-chest'), card = fx.querySelector('.fx-card'), hint = $('#fx-hint'), foot = fx.querySelector('.fx-foot');
   ch.disabled = true; f.idle?.cancel();
   card.innerHTML = `<span class="tag ct">${I[catUI(f.ck).i]}${esc(x.cat.n)}</span><p class="ft">${esc(x.t)}</p>${x.d ? `<p class="fd">${esc(x.d)}</p>` : ''}`;
-  const finish = () => { hint.textContent = `Eingelöst für KW ${isoWeek(x.w)}. Du findest sie im Konto unter „Eingelöst“.`; foot.hidden = false; if (!RM) foot.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], {duration:380, easing:'cubic-bezier(.2,.8,.2,1)'}); foot.querySelector('button').focus({preventScroll:true}); };
+  const finish = () => { hint.textContent = `Gezogen für KW ${isoWeek(x.w)}. Sobald ihr sie eingelöst habt, markiere sie im Konto als eingelöst.`; foot.hidden = false; if (!RM) foot.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], {duration:380, easing:'cubic-bezier(.2,.8,.2,1)'}); foot.querySelector('button').focus({preventScroll:true}); };
   if (RM){ ch.hidden = true; card.hidden = false; return finish(); }
   hint.textContent = '';
   ch.animate([{transform:'rotate(0) scale(1)'}, {transform:'rotate(-7deg) scale(1.03)', offset:.14}, {transform:'rotate(7deg) scale(1.05)', offset:.28}, {transform:'rotate(-9deg) scale(1.07)', offset:.42}, {transform:'rotate(9deg) scale(1.09)', offset:.56}, {transform:'rotate(-6deg) scale(1.1)', offset:.72}, {transform:'rotate(3deg) scale(1.11)', offset:.86}, {transform:'rotate(0) scale(1.12)'}], {duration:700, easing:'ease-in-out', fill:'forwards'});
@@ -1744,25 +2023,85 @@ function openPenalty(id){
   later(finish, at + 260);
 }
 
+/* ---------- Monats-Update am ersten Sonntag ---------- */
+function firstSunday(y, m){ const d = new Date(y, m, 1); d.setDate(1 + (7 - d.getDay()) % 7); return ymd(d); }
+
 /* ---------- Ziele ---------- */
-function goalBar(x, months){
-  if (!isDate(x.due)) return '';
-  const t = today(), from = isDate(x.from) && x.from <= t ? x.from : addMonths(x.due, -months);
-  const total = Math.max(1, daysBetween(from, x.due)), left = daysBetween(t, x.due);
-  const el = Math.min(total, Math.max(1, daysBetween(from, t) + 1));
-  const w = x.done ? 100 : Math.min(100, el / total * 100);
-  const foot = x.done ? '<span>Erreicht</span>' : left < 0 ? '<span>Zieldatum ist vorbei</span>' : `<span>Tag ${el} von ${total}</span><span>noch ${tageN(left)}</span>`;
-  return `<div class="gbar" role="img" aria-label="${x.done ? 'Erreicht' : `Tag ${el} von ${total}`}"><i style="width:${w.toFixed(1)}%"></i></div><div class="gfoot">${foot}</div>`;
+const GT = {text:'Freitext', metric:'Messwert', points:'Punkte'};
+const goalObj = (g, key) => g && g[key] && typeof g[key] === 'object' ? g[key] : {};
+const goalType = x => GT[x.type] ? x.type : 'text';
+const metricOf = k => METRICS.find(m => m.k === k);
+function goalText(x){
+  const t = typeof x.text === 'string' ? x.text.trim() : '', ty = goalType(x), m = metricOf(x.m);
+  if (t) return t;
+  if (ty === 'metric' && m && num(x.target) != null) return `${m.n} auf ${fmt(x.target)} ${m.u}`;
+  if (ty === 'points' && num(x.target) != null) return `Im Schnitt ${fmt(x.target)} Punkte pro Woche`;
+  return '';
+}
+const goalSteps = x => (Array.isArray(x.steps) ? x.steps : []).filter(st => st && typeof st.t === 'string' && st.t.trim()).slice(0, 3);
+// Stand eines Ziels: pct = Fortschritt 0..1, exp = erwarteter Stand nach verstrichener Zeit
+function goalProg(p, x, months){
+  const t = today(), ty = goalType(x);
+  const from = isDate(x.from) && x.from <= t ? x.from : isDate(x.due) ? addMonths(x.due, -months) : t;
+  const total = isDate(x.due) ? Math.max(1, daysBetween(from, x.due)) : 0, left = isDate(x.due) ? daysBetween(t, x.due) : null;
+  const exp = total ? Math.min(1, Math.max(0, daysBetween(from, t) / total)) : null;
+  const r = {pct:null, exp, left, total, el:total ? Math.min(total, Math.max(1, daysBetween(from, t) + 1)) : 0, txt:'', on:null};
+  if (ty === 'metric'){
+    const m = metricOf(x.m), s0 = num(x.startV), tg = num(x.target), cur = m ? metricNow(p, m.k) : null;
+    if (!m || tg == null) return r;
+    if (s0 == null || cur == null){ r.txt = `Ziel ${fmt(tg)} ${m.u} · noch kein Messwert`; return r; }
+    r.pct = s0 === tg ? (cur === tg ? 1 : 0) : Math.min(1, Math.max(0, (s0 - cur) / (s0 - tg)));
+    r.txt = `Start ${fmt(s0)} · jetzt ${fmt(cur)} · Ziel ${fmt(tg)} ${m.u}`;
+  } else if (ty === 'points'){
+    const tg = num(x.target); if (tg == null || tg <= 0) return r;
+    const ws = closedWeeks().filter(w => w >= monday(from)).map(w => evalWeek(p, w)).filter(ev => ev.o !== 'pause');
+    if (!ws.length){ r.txt = `Ziel Ø ${fmt(tg)} Punkte pro Woche · die erste Woche läuft`; return r; }
+    const avg = Math.round(ws.reduce((a, ev) => a + ev.pts, 0) / ws.length * 10) / 10;
+    r.pct = Math.min(1, avg / tg); r.on = avg >= tg;
+    r.txt = `Ø ${fmt(avg)} von ${fmt(tg)} Punkten pro Woche · ${ws.length} ${ws.length === 1 ? 'Woche' : 'Wochen'}`;
+    return r;
+  } else {
+    const st = goalSteps(x); if (!st.length) return r;
+    const n = st.filter(z => z.done).length;
+    r.pct = n / st.length; r.txt = `${n} von ${st.length} Etappen`;
+  }
+  if (r.pct != null && exp != null) r.on = r.pct >= 1 || r.pct >= exp - 0.03;
+  return r;
+}
+function goalBar(p, x, months, key){
+  const r = goalProg(p, x, months), own = p === S.me && canWrite();
+  if (!isDate(x.due) && r.pct == null) return '';
+  const st = goalType(x) === 'text' ? goalSteps(x) : [];
+  const steps = st.length ? `<ul class="gsteps">${st.map((z, i) => `<li><button data-a="gstep" data-v="${key}:${i}" aria-pressed="${!!z.done}" ${own ? '' : 'disabled'}><span class="bx" aria-hidden="true">${I.ck}</span><span>${esc(z.t)}</span></button></li>`).join('')}</ul>` : '';
+  if (r.pct == null){
+    if (!isDate(x.due)) return steps + (r.txt ? `<div class="gfoot"><span>${esc(r.txt)}</span></div>` : '');
+    const w = x.done ? 100 : Math.min(100, r.el / r.total * 100);
+    const foot = x.done ? '<span>Erreicht</span>' : r.left < 0 ? '<span>Zieldatum ist vorbei</span>' : `<span>${r.txt ? esc(r.txt) : `Tag ${r.el} von ${r.total}`}</span><span>noch ${tageN(r.left)}</span>`;
+    return `${steps}<div class="gbar" role="img" aria-label="${x.done ? 'Erreicht' : `Tag ${r.el} von ${r.total}`}"><i style="width:${w.toFixed(1)}%"></i></div><div class="gfoot">${foot}</div>`;
+  }
+  const done = x.done || r.pct >= 1, w = done ? 100 : r.pct * 100;
+  const stat = done ? 'Erreicht' : r.left != null && r.left < 0 ? 'Zieldatum ist vorbei' : r.on ? 'im Plan' : 'hinter dem Plan';
+  const right = done || (r.left != null && r.left < 0) ? '' : r.left != null ? `noch ${tageN(r.left)}` : '';
+  const mark = !done && r.exp != null && goalType(x) !== 'points' ? `<b style="left:${(r.exp * 100).toFixed(1)}%"></b>` : '';
+  return `${steps}<div class="gbar" role="img" aria-label="${esc(`${Math.round(r.pct * 100)} Prozent erreicht, ${stat}`)}"><i style="width:${w.toFixed(1)}%"></i>${mark}</div>
+    <div class="gfoot"><span>${esc(r.txt)}</span></div><div class="gfoot"><span class="gst${done || r.on ? ' on' : ''}">${stat}</span>${right ? `<span>${right}</span>` : ''}</div>`;
 }
 function heroZiele(){
   const p = S.zp, own = p === S.me, g = S.c.goals.get(p) || {};
   const goal = (key, label, cls, months) => {
-    const x = g[key] && typeof g[key] === 'object' ? g[key] : {};
-    const txt = typeof x.text === 'string' ? x.text.trim() : '';
-    return `<div class="goal ${cls}${x.done ? ' done' : ''}"><span class="gl"><span>${label}</span>${isDate(x.due) ? `<span>bis ${fmtDate(x.due)}</span>` : ''}</span>${txt ? `<p>${esc(txt)}</p>${goalBar(x, months)}` : '<p class="ph">Noch nicht festgelegt</p>'}</div>`;
+    const x = goalObj(g, key), txt = goalText(x);
+    return `<div class="goal ${cls}${x.done ? ' done' : ''}"><span class="gl"><span>${label}</span>${isDate(x.due) ? `<span>bis ${fmtDate(x.due)}</span>` : ''}</span>${txt ? `<p>${esc(txt)}</p>${goalBar(p, x, months, key)}` : '<p class="ph">Noch nicht festgelegt</p>'}</div>`;
   };
   return `<div class="th"><h1>Ziele</h1></div><div class="goals" data-st>${goal('year', 'Jahresziel', 'y', 12)}${goal('half', 'Halbjahresziel', 'h', 6)}</div>
   ${own && canWrite() ? '<button class="btn out wide" data-a="goal">Ziele bearbeiten</button>' : ''}`;
+}
+function toggleStep(v){
+  const p = S.me, [key, i] = String(v).split(':'), g = S.c.goals.get(p);
+  if (!g || !canWrite() || !['year', 'half'].includes(key)) return;
+  const x = goalObj(g, key), st = goalSteps(x).map(z => ({t:z.t, done:!!z.done})), n = Number(i);
+  if (!st[n]) return;
+  st[n].done = !st[n].done;
+  write(`goals/${p}`, {...g, [key]:{...x, steps:st}, at:Date.now()});
 }
 function photoStrip(ids){
   const ok = (Array.isArray(ids) ? ids : []).filter(okId);
@@ -1771,24 +2110,26 @@ function photoStrip(ids){
 function mainZiele(){
   if (!ready()) return loading();
   const p = S.zp, own = p === S.me, who = esc(P[p].n), {base, months} = measures(p), can = own && canWrite();
-  const vals = d => { const v = d?.v || {}; const f = METRICS.filter(m => num(v[m.k]) != null); return f.length ? `<div class="vals">${f.map(m => `<div><span>${m.n}</span><b>${fmt(v[m.k])} <small>${m.u}</small></b></div>`).join('')}</div>` : ''; };
+  const vals = d => { const v = d?.v || {}; const f = MMET.filter(m => num(v[m.k]) != null); return f.length ? `<div class="vals">${f.map(m => `<div><span>${m.n}</span><b>${fmt(v[m.k])} <small>${m.u}</small></b></div>`).join('')}</div>` : ''; };
   const noteP = d => typeof d?.note === 'string' && d.note.trim() ? `<p class="hint" style="margin:12px 0 0;white-space:pre-line">${esc(d.note.trim())}</p>` : '';
 
   const baseSec = base ? `<div class="card" style="margin-top:10px"><p class="meta">Erfasst am ${fmtDate(base.date, true)}</p>${vals(base)}${photoStrip(base.photos)}${noteP(base)}</div>`
-    : own ? `<div class="card stack" style="margin-top:10px"><p>Halte fest, wo du startest: Gewicht, Umfänge und Fotos. Daran misst sich später dein Fortschritt.</p>${can ? '<button class="btn pri wide" data-a="meas" data-v="base">Ausgangslage erfassen</button>' : ''}</div>`
+    : own ? `<div class="card stack" style="margin-top:10px"><p>Halte fest, wo du startest: Umfänge und Fotos. Daran misst sich später dein Fortschritt. Dein Gewicht trägst du oben so oft ein, wie du magst.</p>${can ? '<button class="btn pri wide" data-a="meas" data-v="base">Ausgangslage erfassen</button>' : ''}</div>`
     : emptyBox('Noch keine Ausgangslage.', `${who} hat sie noch nicht erfasst.`);
 
   let prog = '';
   if (!base && !months.length) prog = emptyBox('Noch kein Fortschritt.', 'Er erscheint, sobald die Ausgangslage erfasst ist.');
   else {
-    const curM = today().slice(0, 7), mo = new Date().getMonth(), hasCur = months.some(m => m.month === curM) || (base && base.date.slice(0, 7) === curM);
+    const t = today(), curM = t.slice(0, 7), mo = parse(t).getMonth(), hasCur = months.some(m => m.month === curM) || (base && base.date.slice(0, 7) === curM);
+    const fs = firstSunday(parse(t).getFullYear(), mo), due = t >= fs;
     if (own){
       prog += hasCur
-        ? `<div class="note" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24" style="color:var(--grtext)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${MOL[mo]} ist erfasst. Nächstes Update im ${MOL[(mo + 1) % 12]}.</span>${can && months.some(m => m.month === curM) ? `<button class="lk" data-a="meas" data-v="${p}_${curM}">Bearbeiten</button>` : ''}</div>`
-        : `<div class="note or" style="margin-top:10px"><span>Dein Update für ${MOL[mo]} fehlt noch.</span>${can ? '<button class="lk" data-a="meas" data-v="new">Jetzt eintragen</button>' : ''}</div>`;
+        ? `<div class="note" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24" style="color:var(--grtext)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${MOL[mo]} ist erfasst. Nächstes Update am ${fmtDate(firstSunday(mo === 11 ? parse(t).getFullYear() + 1 : parse(t).getFullYear(), (mo + 1) % 12))}.</span>${can && months.some(m => m.month === curM) ? `<button class="lk" data-a="meas" data-v="${p}_${curM}">Bearbeiten</button>` : ''}</div>`
+        : due ? `<div class="note or" style="margin-top:10px"><span>Dein Update für ${MOL[mo]} ist fällig${t === fs ? ': heute ist der erste Sonntag' : ''}.</span>${can ? '<button class="lk" data-a="meas" data-v="new">Jetzt eintragen</button>' : ''}</div>`
+        : `<div class="note" style="margin-top:10px"><span>Nächstes Monats-Update am ${fmtDate(fs)}, dem ersten Sonntag im ${MOL[mo]}.</span>${can ? '<button class="lk" data-a="meas" data-v="new">Schon jetzt</button>' : ''}</div>`;
     }
     const latest = [...months].reverse();
-    const tiles = METRICS.map(m => {
+    const tiles = MMET.map(m => {
       const cur = latest.find(x => num(x.v?.[m.k]) != null), b = num(base?.v?.[m.k]);
       if (!cur && b == null) return '';
       const v = cur ? cur.v[m.k] : b, dv = cur && b != null ? v - b : null;
@@ -1796,11 +2137,11 @@ function mainZiele(){
       return `<div class="kpi"><span class="k">${m.n}</span><span class="v">${fmt(v)} <small>${m.u}</small></span>${d}</div>`;
     }).filter(Boolean);
     if (tiles.length) prog += `<div class="kpis">${tiles.join('')}</div>`;
-    const avail = METRICS.filter(m => series(p, m.k).length);
+    const avail = MMET.filter(m => series(p, m.k).length);
     if (avail.length){
       if (!avail.some(m => m.k === S.metric)) S.metric = avail[0].k;
       prog += `<div class="card" style="margin-top:12px"><div class="chips" role="group" aria-label="Messwert">${avail.map(m => `<button class="chip" data-a="metric" data-v="${m.k}" aria-pressed="${m.k === S.metric}">${m.n}</button>`).join('')}</div>
-        <div class="chart" data-chart data-p="${p}" data-k="${S.metric}"></div><p class="cap" id="cap"></p></div>`;
+        <div class="chart" data-chart data-p="${p}" data-k="${S.metric}" data-c="m"></div><p class="cap" id="cap-m"></p></div>`;
     }
     const withPh = months.filter(m => Array.isArray(m.photos) && m.photos.some(okId));
     const bph = (base?.photos || []).filter(okId);
@@ -1815,7 +2156,7 @@ function mainZiele(){
         ${withPh.length > 1 ? `<div class="chips" role="group" aria-label="Monat">${withPh.map(m => `<button class="chip" data-a="cmp" data-v="${m.id}" aria-pressed="${m === sel}">${monthLabel(m.month)}</button>`).join('')}</div>` : ''}
         <div class="cmp">${pairs}</div></div>`;
     }
-    const cols = METRICS.filter(m => series(p, m.k).length);
+    const cols = MMET.filter(m => series(p, m.k).length);
     const rowsArr = [...(base ? [{...base, lbl:'Start'}] : []), ...months.map(m => ({...m, lbl:monthLabel(m.month)}))];
     if (rowsArr.length){
       prog += `<h3>Alle Einträge</h3><div class="card scroll"><table><thead><tr><th>Eintrag</th>${cols.map(m => `<th>${m.n}</th>`).join('')}<th>Fotos</th>${can ? '<th></th>' : ''}</tr></thead><tbody>
@@ -1823,18 +2164,72 @@ function mainZiele(){
       </tbody></table></div>`;
     }
   }
-  return `<section class="sec" data-st><div class="sh2"><h2>Ausgangslage</h2>${can && base ? '<button class="lk" data-a="meas" data-v="base">Bearbeiten</button>' : ''}</div>${baseSec}</section>
+  return `${weightSec(p, can)}<section class="sec" data-st><div class="sh2"><h2>Ausgangslage</h2>${can && base ? '<button class="lk" data-a="meas" data-v="base">Bearbeiten</button>' : ''}</div>${baseSec}</section>
   <section class="sec" data-st><div class="sh2"><h2>Fortschritt</h2>${can && base ? '<button class="lk" data-a="meas" data-v="new">Neues Update</button>' : ''}</div>${prog}</section>`;
 }
+/* ---------- Gewicht ---------- */
+function weightSec(p, can){
+  const all = weightsOf(p), av = weekAvgs(p), t = today(), cw = monday(t);
+  const form = can ? `<form id="wf" class="card wq" novalidate>
+      <div class="wrow"><label class="fld"><span class="fl">Gewicht</span><span class="inp"><input id="w-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${all.length ? fmt(all.at(-1).v) : 'z. B. 72,5'}"><em>kg</em></span></label>
+      <label class="fld"><span class="fl">Datum</span><input type="date" id="w-d" value="${t}" max="${t}"></label></div>
+      <p class="warn" id="w-warn" role="alert" hidden></p>
+      <button class="btn pri wide" type="submit">${I.plus}Eintragen</button>
+      <p class="hint" style="margin:0">Am besten morgens nach dem Aufstehen, so oft du magst. Gezählt wird der Wochenschnitt, der schwankt weniger als einzelne Tage.</p></form>` : '';
+  if (!all.length) return `<section class="sec" data-st><h2>Gewicht</h2>${form || emptyBox('Noch kein Gewicht.', 'Es erscheint, sobald etwas eingetragen ist.')}</section>`;
+  const cur = av.at(-1), prev = av.at(-2), first = av[0];
+  const dv = (a, b) => `<span class="d${a > b ? ' up' : a === b ? ' nil' : ''}">${signed(Math.round((a - b) * 10) / 10)} kg</span>`;
+  const kp = `<div class="kpis">
+    <div class="kpi"><span class="k">${cur.w === cw ? 'Diese Woche' : `Woche ab ${fmtDate(cur.w)}`} Ø</span><span class="v">${fmt(cur.v)} <small>kg</small></span>${prev ? `${dv(cur.v, prev.v)}<span class="k" style="display:inline;margin-left:6px">zur Vorwoche</span>` : `<span class="d nil">${cur.n} ${cur.n === 1 ? 'Wert' : 'Werte'}</span>`}</div>
+    <div class="kpi"><span class="k">Seit dem Start</span><span class="v">${fmt(Math.abs(Math.round((cur.v - first.v) * 10) / 10))} <small>kg ${cur.v > first.v ? 'mehr' : cur.v < first.v ? 'weniger' : ''}</small></span><span class="d nil">Start Ø ${fmt(first.v)} kg</span></div></div>`;
+  const chart = `<div class="card" style="margin-top:12px"><div class="chart" data-chart data-p="${p}" data-k="weight" data-c="w"></div><p class="cap" id="cap-w"></p></div>`;
+  const last = [...all].reverse().slice(0, 4);
+  const list = `<div class="card list" style="margin-top:12px">${last.map(x => `<div class="li"><span class="lt">${fmt(x.v)} kg</span><span class="meta">${fmtDate(x.date)}${x.old ? ' · aus Monats-Update' : ''}</span></div>`).join('')}
+    ${all.length > 4 || can ? `<button class="lk" data-a="wall" style="margin-top:6px">Alle ${all.length} Einträge${can ? ' bearbeiten' : ''}</button>` : ''}</div>`;
+  return `<section class="sec" data-st><h2>Gewicht</h2>${form}${kp}${chart}${list}</section>`;
+}
+function saveWeight(){
+  const p = S.me, w = $('#w-warn'), say = m => { if (w){ w.textContent = m; w.hidden = false; } };
+  if (!p || !canWrite()) return;
+  const n = numIn($('#w-v')?.value), d = $('#w-d')?.value;
+  if (n == null || isNaN(n) || n < 20 || n > 400) return say('Bitte ein gültiges Gewicht eingeben.');
+  if (!isDate(d)) return say('Bitte ein Datum wählen.');
+  if (d > today()) return say('Das Datum liegt in der Zukunft.');
+  $('#w-v').value = ''; if (w) w.hidden = true;
+  write(`weights/${p}_${d}`, {p, d, v:Math.round(n * 10) / 10, at:Date.now()});
+  S.ptw = null;
+  toast(S.c.weights.size === 1 ? 'Eingetragen. Ab jetzt siehst du hier deinen Trend.' : 'Gewicht eingetragen');
+}
+function sheetWeight(){
+  const p = S.me, all = [...weightsOf(p)].reverse(), sh = S.sheet;
+  return `<div class="sh-h"><h2 id="sh-t">Gewicht</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <div class="card list">${all.map(x => `<div class="li"><span class="lt">${fmt(x.v)} kg</span><span class="meta">${fmtDate(x.date, true)}${x.old ? '<br>aus Monats-Update' : canWrite() ? `<br><button class="lk" data-a="wdel" data-v="${esc(x.id)}">${sh.arm === x.id ? 'Wirklich löschen?' : 'Löschen'}</button>` : ''}</span></div>`).join('') || '<p class="hint">Noch kein Eintrag.</p>'}</div>
+  <p class="hint">Werte aus älteren Monats-Updates änderst du im jeweiligen Update unter „Alle Einträge“.</p>
+  <div class="sh-f"><span class="sp"></span><button class="btn pri" data-a="close">Fertig</button></div>`;
+}
+function delWeight(id){
+  const sh = S.sheet; if (sh?.kind !== 'weight' || !canWrite() || !S.c.weights.has(id) || S.c.weights.get(id)?.p !== S.me) return;
+  if (sh.arm !== id){ sh.arm = id; $('#panel').innerHTML = sheetWeight(); return; }
+  sh.arm = null;
+  write(`weights/${id}`, null);
+  S.ptw = null;
+  $('#panel').innerHTML = sheetWeight();
+  toast('Eintrag gelöscht');
+}
+
 function nice(x){ const e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
 function drawCharts(){
   for (const el of document.querySelectorAll('[data-chart]')){
-    const p = el.dataset.p, k = el.dataset.k, m = METRICS.find(x => x.k === k), pts = series(p, k), W = el.clientWidth, H = 210;
+    const p = el.dataset.p, k = el.dataset.k, ck = el.dataset.c || 'm', m = METRICS.find(x => x.k === k), pts = series(p, k), W = el.clientWidth, H = 210;
     if (!W || !pts.length || !m) { el.innerHTML = ''; continue; }
-    const L = 36, R = 12, T = 22, B = 28;
-    const xs = pts.map(q => parse(q.date).getTime()), x0 = Math.min(...xs), x1 = Math.max(...xs);
+    const L = 36, R = 12, T = 22, B = 28, wk = k === 'weight';
+    // Gewicht: Wochenschnitt in der Wochenmitte, einzelne Werte als kleine Punkte
+    const raw = wk ? weightsOf(p) : [];
+    const at = q => parse(wk ? addDays(q.date, 3) : q.date).getTime();
+    const xs = pts.map(at), rx = raw.map(q => parse(q.date).getTime());
+    const x0 = Math.min(...xs, ...rx), x1 = Math.max(...xs, ...rx);
     const X = t => x1 === x0 ? L + (W - L - R) / 2 : L + 8 + (t - x0) / (x1 - x0) * (W - L - R - 16);
-    let y0 = Math.min(...pts.map(q => q.v)), y1 = Math.max(...pts.map(q => q.v));
+    let y0 = Math.min(...pts.map(q => q.v), ...raw.map(q => q.v)), y1 = Math.max(...pts.map(q => q.v), ...raw.map(q => q.v));
     const span = (y1 - y0) || Math.max(1, Math.abs(y1) * 0.04);
     y0 -= span * 0.3; y1 += span * 0.3;
     const step = nice((y1 - y0) / 3), g0 = Math.ceil(y0 / step);
@@ -1845,7 +2240,8 @@ function drawCharts(){
       const v = +(g * step).toFixed(4), y = Y(v).toFixed(1);
       s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-width="1"/><text x="${L - 8}" y="${y}" dy="4" text-anchor="end" style="fill:var(--mute);font-size:12px">${fmt(v)}</text>`;
     }
-    const n = pts.length, sel = S.pt != null && S.pt < n ? S.pt : n - 1;
+    const cur = ck === 'w' ? S.ptw : S.pt, n = pts.length, sel = cur != null && cur < n ? cur : n - 1;
+    for (const q of raw) s += `<circle cx="${X(parse(q.date).getTime()).toFixed(1)}" cy="${Y(q.v).toFixed(1)}" r="2.5" style="fill:${c}" opacity=".35"/>`;
     if (pts[0].l === 'Start' && n > 1){ const y = Y(pts[0].v).toFixed(1); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`; }
     if (n > 1){
       const d = pts.map((q, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(q.v).toFixed(1)}`).join('');
@@ -1862,39 +2258,111 @@ function drawCharts(){
       s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 6 : 4.5}" style="fill:${on ? c : 'var(--card)'};stroke:${c}" stroke-width="2.5"/>`;
       const below = [pts[i-1], pts[i+1]].some(o => o && o.v > q.v);
       if (on) s += `<text x="${(n > 1 && i === n - 1 ? x - 10 : n > 1 && i === 0 ? x + 10 : x).toFixed(1)}" y="${(below ? y + 24 : y - 13).toFixed(1)}" text-anchor="${n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle'}" style="fill:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500">${fmt(q.v)} ${m.u}</text>`;
-      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent" data-a="pt" data-v="${i}" style="cursor:pointer"><title>${esc(q.long)}: ${fmt(q.v)} ${m.u}</title></circle>`;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent" data-a="pt" data-v="${i}" data-c="${ck}" style="cursor:pointer"><title>${esc(q.long)}: ${fmt(q.v)} ${m.u}</title></circle>`;
     });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf">${s}</svg>`;
-    const cap = $('#cap');
-    if (cap){ const q = pts[sel], b = pts[0]; cap.innerHTML = `<b>${esc(q.long)}:</b> ${fmt(q.v)} ${m.u}` + (sel > 0 && b.l === 'Start' ? `, ${signed(q.v - b.v)} ${m.u} seit Start` : ''); }
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf${wk ? ', Wochenschnitt' : ''}">${s}</svg>`;
+    const cap = $(`#cap-${ck}`);
+    if (cap){ const q = pts[sel], b = pts[0]; cap.innerHTML = `<b>${esc(q.long)}:</b> ${wk ? 'Ø ' : ''}${fmt(q.v)} ${m.u}` + (sel > 0 && (b.l === 'Start' || wk) ? `, ${signed(Math.round((q.v - b.v) * 10) / 10)} ${m.u} seit ${wk ? 'der ersten Woche' : 'Start'}` : ''); }
   }
 }
 
 /* ---------- Formulare ---------- */
 function openGoal(){
   const p = S.zp; if (p !== S.me || !canWrite()) return;
-  openSheet({kind:'goal', p});
+  const g = S.c.goals.get(p) || {}, t = today();
+  const draft = (key, months) => {
+    const x = goalObj(g, key), ty = goalType(x), m = metricOf(x.m) ? x.m : 'weight';
+    const st = goalSteps(x).map(z => ({t:z.t, done:!!z.done}));
+    while (st.length < 3) st.push({t:'', done:false});
+    return {type:ty, text:typeof x.text === 'string' ? x.text : '', due:isDate(x.due) ? x.due : addMonths(t, months), done:!!x.done, m,
+      target:num(x.target) != null ? String(x.target).replace('.', ',') : '', startV:num(x.startV) != null ? String(x.startV).replace('.', ',') : '', steps:st};
+  };
+  openSheet({kind:'goal', p, d:{year:draft('year', 12), half:draft('half', 6)}, msg:''});
 }
+const numIn = v => { const r = String(v ?? '').trim().replace(/\s/g, '').replace(',', '.'); if (!r) return null; const n = Number(r); return isFinite(n) ? n : NaN; };
 function sheetGoal(){
-  const p = S.sheet.p, g = S.c.goals.get(p) || {}, t = today();
-  const blk = (key, label, def, ph) => {
-    const x = g[key] && typeof g[key] === 'object' ? g[key] : {};
-    return `<fieldset><legend>${label}</legend><textarea id="g-${key}" maxlength="300" placeholder="${ph}" aria-label="${label}">${esc(typeof x.text === 'string' ? x.text : '')}</textarea>
-      <div class="row2"><label class="fld"><span class="fl">Zieldatum</span><input type="date" id="g-${key}-due" value="${esc(isDate(x.due) ? x.due : def)}"></label><label class="chk"><input type="checkbox" id="g-${key}-done" ${x.done ? 'checked' : ''}>Erreicht</label></div></fieldset>`;
+  const sh = S.sheet, p = sh.p;
+  const blk = (key, label, ph) => {
+    const x = sh.d[key], ty = x.type, m = metricOf(x.m), now = m ? metricNow(p, m.k) : null;
+    let body = '';
+    if (ty === 'metric'){
+      body = `<div class="chips" role="group" aria-label="Messwert">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${key}:${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div>
+        <div class="fields"><label class="fld"><span class="fl">Startwert</span><span class="inp"><input id="g-${key}-start" inputmode="decimal" autocomplete="off" value="${esc(x.startV)}" placeholder="${now != null ? fmt(now) : '–'}"><em>${m.u}</em></span></label>
+        <label class="fld"><span class="fl">Zielwert</span><span class="inp"><input id="g-${key}-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="–"><em>${m.u}</em></span></label></div>
+        <p class="hint" style="margin:0">${now != null ? `Aktuell: ${fmt(now)} ${m.u}${m.k === 'weight' ? ' (Schnitt der letzten Woche mit Einträgen)' : ''}. Leer gelassen nimmt der Startwert diesen Wert.` : `Für ${m.n} gibt es noch keinen Eintrag. Trag den Startwert hier ein.`}</p>
+        <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-${key}" maxlength="300" placeholder="Leer lassen für „${esc(m.n)} auf … ${m.u}“">${esc(x.text)}</textarea></label>`;
+    } else if (ty === 'points'){
+      body = `<label class="fld"><span class="fl">Punkte pro Woche im Schnitt</span><span class="inp"><input id="g-${key}-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="${baseTh(monday(today())).win}"><em>Punkte</em></span></label>
+        <p class="hint" style="margin:0">Gezählt werden alle fertigen Wochen ab dem Speichern. Ganze Pausenwochen zählen nicht mit.</p>
+        <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-${key}" maxlength="300" placeholder="Leer lassen für „Im Schnitt … Punkte pro Woche“">${esc(x.text)}</textarea></label>`;
+    } else {
+      body = `<label class="fld"><span class="fl">Ziel</span><textarea id="g-${key}" maxlength="300" placeholder="${ph}">${esc(x.text)}</textarea></label>
+        <div class="fld"><span class="fl">Etappen zum Abhaken (optional)</span>${x.steps.map((z, i) => `<span class="inp"><input id="g-${key}-s${i}" maxlength="80" autocomplete="off" value="${esc(z.t)}" placeholder="Etappe ${i + 1}"></span>`).join('')}</div>`;
+    }
+    return `<fieldset><legend>${label}</legend>
+      <div class="seg s3" role="group" aria-label="Art des ${label}s">${Object.entries(GT).map(([k, n]) => `<button type="button" data-a="gtype" data-v="${key}:${k}" aria-pressed="${ty === k}">${n}</button>`).join('')}</div>
+      ${body}
+      <div class="row2"><label class="fld"><span class="fl">Zieldatum</span><input type="date" id="g-${key}-due" value="${esc(x.due)}"></label><label class="chk"><input type="checkbox" id="g-${key}-done" ${x.done ? 'checked' : ''}>Erreicht</label></div></fieldset>`;
   };
   return `<div class="sh-h"><h2 id="sh-t">Ziele von ${esc(P[p].n)}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
-  <div class="form">${blk('year', 'Jahresziel', addMonths(t, 12), 'z. B. 8 kg leichter und einen Halbmarathon laufen')}${blk('half', 'Halbjahresziel', addMonths(t, 6), 'z. B. dreimal pro Woche trainieren')}</div>
+  <div class="form">${blk('year', 'Jahresziel', 'z. B. einen Halbmarathon laufen')}${blk('half', 'Halbjahresziel', 'z. B. sauber 10 Liegestütze schaffen')}
+  <p class="warn" id="g-warn" role="alert"${sh.msg ? '' : ' hidden'}>${esc(sh.msg)}</p></div>
   <div class="sh-f"><span class="sp"></span><button class="btn ghost" data-a="close">Abbrechen</button><button class="btn pri" data-a="gsave">Speichern</button></div>`;
 }
+function goalForm(){
+  const sh = S.sheet; if (sh?.kind !== 'goal') return;
+  for (const key of ['year', 'half']){
+    const x = sh.d[key], v = id => { const el = $(`#g-${key}${id}`); return el ? el.value : null; };
+    const t = v(''); if (t != null) x.text = t;
+    const due = v('-due'); if (due != null) x.due = due;
+    const dn = $(`#g-${key}-done`); if (dn) x.done = dn.checked;
+    const tg = v('-target'); if (tg != null) x.target = tg;
+    const s0 = v('-start'); if (s0 != null) x.startV = s0;
+    x.steps.forEach((z, i) => { const sv = v(`-s${i}`); if (sv != null) z.t = sv; });
+  }
+}
+function goalPaint(){ const y = $('#panel').scrollTop; $('#panel').innerHTML = sheetGoal(); $('#panel').scrollTop = y; }
+function goalSet(v, field){
+  const sh = S.sheet; if (sh?.kind !== 'goal') return;
+  const [key, val] = String(v).split(':'); if (!sh.d[key]) return;
+  goalForm();
+  if (field === 'type' && GT[val]){ sh.d[key].type = val; sh.d[key].target = ''; }
+  if (field === 'm' && metricOf(val)){ sh.d[key].m = val; sh.d[key].target = ''; sh.d[key].startV = ''; }
+  sh.msg = ''; goalPaint();
+}
 function saveGoal(){
-  const p = S.sheet.p, g = S.c.goals.get(p) || {}, t = today();
-  const get = k => {
-    const prev = g[k] && typeof g[k] === 'object' ? g[k] : {};
-    const text = $(`#g-${k}`).value.trim().slice(0, 300), due = $(`#g-${k}-due`).value;
-    const from = isDate(prev.from) && prev.text === text ? prev.from : t;
-    return {text, due:isDate(due) ? due : '', done:$(`#g-${k}-done`).checked, from};
-  };
-  write(`goals/${p}`, {p, year:get('year'), half:get('half'), at:Date.now()});
+  goalForm();
+  const sh = S.sheet, p = sh.p, g = S.c.goals.get(p) || {}, t = today(), out = {};
+  const fail = m => { sh.msg = m; goalPaint(); const w = $('#g-warn'); w?.scrollIntoView({block:'nearest'}); };
+  for (const [key, label] of [['year', 'Jahresziel'], ['half', 'Halbjahresziel']]){
+    const x = sh.d[key], prev = goalObj(g, key), ty = x.type;
+    const o = {type:ty, text:x.text.trim().slice(0, 300), due:isDate(x.due) ? x.due : '', done:x.done};
+    let same;
+    if (ty === 'metric'){
+      const m = metricOf(x.m), tg = numIn(x.target);
+      let s0 = numIn(x.startV);
+      if (tg == null && !o.text){ out[key] = {...o, type:'text', text:''}; continue; }
+      if (tg == null || isNaN(tg) || tg <= 0 || tg > 500) return fail(`${label}: Bitte einen gültigen Zielwert eintragen.`);
+      if (s0 == null) s0 = metricNow(p, m.k);
+      if (s0 == null) return fail(`${label}: Bitte einen Startwert eintragen. Für ${m.n} gibt es noch keinen Eintrag.`);
+      if (isNaN(s0) || s0 <= 0 || s0 > 500) return fail(`${label}: Bitte einen gültigen Startwert eintragen.`);
+      Object.assign(o, {m:m.k, target:Math.round(tg * 10) / 10, startV:Math.round(s0 * 10) / 10});
+      same = goalType(prev) === 'metric' && prev.m === m.k;
+    } else if (ty === 'points'){
+      const tg = numIn(x.target);
+      if (tg == null && !o.text){ out[key] = {...o, type:'text', text:''}; continue; }
+      if (tg == null || isNaN(tg) || tg <= 0 || tg > 60) return fail(`${label}: Bitte eintragen, wie viele Punkte du im Schnitt pro Woche schaffen willst.`);
+      o.target = Math.round(tg * 10) / 10;
+      same = goalType(prev) === 'points';
+    } else {
+      const old = goalSteps(prev);
+      o.steps = x.steps.map(z => z.t.trim().slice(0, 80)).filter(Boolean).map(st => ({t:st, done:!!old.find(z => z.t === st)?.done}));
+      same = goalType(prev) === 'text' && (typeof prev.text === 'string' ? prev.text.trim() : '') === o.text;
+    }
+    o.from = same && isDate(prev.from) ? prev.from : t;
+    out[key] = o;
+  }
+  write(`goals/${p}`, {p, year:out.year, half:out.half, at:Date.now()});
   closeSheet(true); toast('Ziele gespeichert');
 }
 function openMeas(v){
@@ -1912,8 +2380,9 @@ function sheetMeas(){
   const sh = S.sheet;
   return `<div class="sh-h"><h2 id="sh-t">${sh.isBase ? 'Ausgangslage' : sh.exists ? 'Update bearbeiten' : 'Monats-Update'}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <div class="form">
+    ${sh.isBase ? '' : '<p class="hint" style="margin:0">Einmal im Monat, am besten am ersten Sonntag: Umfänge, Fotos und eine kurze Notiz. Am besten morgens nüchtern messen.</p>'}
     <label class="fld"><span class="fl">Datum</span><input type="date" id="f-date" value="${sh.date}" max="${today()}"></label>
-    <div class="fields">${METRICS.map(m => { const v = num(sh.v?.[m.k]); return `<label class="fld"><span class="fl">${m.n}</span><span class="inp"><input id="f-${m.k}" data-f="${m.k}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${v != null ? String(v).replace('.', ',') : ''}" placeholder="–"><em>${m.u}</em></span></label>`; }).join('')}</div>
+    <div class="fields">${MMET.map(m => { const v = num(sh.v?.[m.k]); return `<label class="fld"><span class="fl">${m.n}</span><span class="inp"><input id="f-${m.k}" data-f="${m.k}" inputmode="decimal" autocomplete="off" enterkeyhint="next" value="${v != null ? String(v).replace('.', ',') : ''}" placeholder="–"><em>${m.u}</em></span></label>`; }).join('')}</div>
     <label class="fld"><span class="fl">Notiz</span><textarea id="f-note" maxlength="1000" placeholder="Wie fühlst du dich? Was hat sich verändert?">${esc(sh.note)}</textarea></label>
     <div class="fld"><span class="fl">Fotos</span><div id="f-ph"></div></div>
     <p class="warn" id="f-warn" role="alert" hidden></p>
@@ -1926,7 +2395,7 @@ function renderPh(){
   el.innerHTML = `<div class="phs" style="margin-top:0">${sh.photos.map((id, i) => `<span class="tb"><img src="${blob(id)}" alt="Foto ${i+1}"><button type="button" class="rm" data-a="phrm" data-v="${i}" aria-label="Foto ${i+1} entfernen">${I.x}</button></span>`).join('')}
     ${sh.uploading ? '<span class="tb up">Lädt …</span>' : ''}
     ${can ? `<label class="add">${I.cam}Foto<input type="file" accept="image/*" multiple id="f-file" class="vh"></label>` : ''}</div>
-    <p class="hint" style="margin:8px 0 0">${can ? 'Deine Fotos sieht nur du. Tipp: immer gleiche Posen und gleiches Licht, zum Beispiel vorne, seitlich, hinten. Die Reihenfolge bestimmt den Vergleich.' : 'Fotos hochladen geht nur mit Verbindung.'}</p>`;
+    <p class="hint" style="margin:8px 0 0">${can ? 'Deine Fotos sieht nur du. Tipp: morgens nüchtern, immer gleiche Posen und gleiches Licht, zum Beispiel vorne, seitlich, hinten. Die Reihenfolge bestimmt den Vergleich.' : 'Fotos hochladen geht nur mit Verbindung.'}</p>`;
 }
 async function shrink(file){
   const url = URL.createObjectURL(file);
@@ -1966,15 +2435,16 @@ function saveMeas(){
   const date = $('#f-date').value;
   if (!isDate(date)) return warn('Bitte ein Datum wählen.');
   if (date > today()) return warn('Das Datum liegt in der Zukunft.');
-  const v = {};
-  for (const inp of document.querySelectorAll('[data-f]')){
+  // Ältere Gewichtswerte bleiben erhalten, eingetragen wird es jetzt oben unter „Gewicht“
+  const v = num(sh.v?.weight) != null ? {weight:sh.v.weight} : {};
+  for (const inp of document.querySelectorAll('#panel [data-f]')){
     const raw = inp.value.trim().replace(/\s/g, '').replace(',', '.');
     if (!raw) continue;
-    const n = Number(raw), m = METRICS.find(x => x.k === inp.dataset.f);
+    const n = Number(raw), m = MMET.find(x => x.k === inp.dataset.f);
     if (!isFinite(n) || n <= 0 || n > 500) return warn(`${m.n}: Bitte eine gültige Zahl eingeben.`);
     v[m.k] = Math.round(n * 10) / 10;
   }
-  if (!Object.keys(v).length && !sh.photos.length) return warn('Bitte mindestens einen Wert oder ein Foto eintragen.');
+  if (!Object.keys(v).length && !sh.photos.length && !$('#f-note').value.trim()) return warn('Bitte mindestens einen Wert, ein Foto oder eine Notiz eintragen.');
   let id = sh.id;
   if (!sh.isBase){
     const nid = `${sh.p}_${date.slice(0, 7)}`;
@@ -2013,7 +2483,7 @@ function sheetAcct(){
     <button class="btn out wide" type="submit" id="p-go">Passwort speichern</button></fieldset></form>
   <div class="sh-f"><button class="btn ghost" type="button" data-a="logout">Abmelden</button><span class="sp"></span><button class="btn pri" type="button" data-a="close">Fertig</button></div>`;
 }
-const SHEETS = {day:sheetDay, goal:sheetGoal, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer};
+const SHEETS = {day:sheetDay, goal:sheetGoal, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer, pause:sheetPause, weight:sheetWeight};
 function openSheet(sh){
   lastFocus = document.activeElement;
   S.sheet = sh;
@@ -2025,6 +2495,7 @@ function openSheet(sh){
 function closeSheet(saved, keepFocus){
   const sh = S.sheet; if (!sh) return;
   if (!saved && sh.kind === 'meas') delPhotos([...sh.fresh]);
+  if (sh.kind === 'day'){ const dn = $('#d-note'); if (dn) saveDayNote(dn.value); }
   S.sheet = null; $('#sheet').hidden = true; $('#panel').innerHTML = ''; document.body.style.overflow = '';
   if (!keepFocus && lastFocus && document.contains(lastFocus)) lastFocus.focus({preventScroll:true});
 }
@@ -2043,7 +2514,7 @@ function notes(){
   const out = [];
   if (S.slow) out.push(['', S.synced ? 'Die Daten können gerade nicht aktualisiert werden. Was du siehst, ist vielleicht nicht aktuell.' : 'Verbindung wird hergestellt …']);
   if (S.tab === 'aktivitaet' && S.me && ready()){
-    const pen = openPen(S.me).length, rew = openRew(S.me).length;
+    const pen = openPen(S.me).filter(x => !x.pend).length, rew = openRew(S.me).length;
     if (pen) out.push(['dk', `${pen === 1 ? 'Eine offene Strafe wartet' : pen + ' offene Strafen warten'} auf dich.`, 'konto', I.flag]);
     else if (rew) out.push(['or', `${rew === 1 ? 'Eine Überraschungskiste wartet' : rew + ' Überraschungskisten warten'} auf dich.`, 'konto', I.gift]);
   }
@@ -2095,8 +2566,13 @@ function draw(){
   if (S.me && S.auth === 'in'){ w.hidden = false; w.innerHTML = `${av(S.me)}${P[S.me].n}`; } else w.hidden = true;
   for (const b of document.querySelectorAll('nav button')){ if (b.dataset.v === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
   const [h, m] = VIEWS[S.tab];
+  // Eingaben (Gewicht, Notiz am Tag) überstehen ein Neuzeichnen, auch wenn gerade Daten der anderen Person kommen
+  const kin = [...document.querySelectorAll('#main input[id], #panel #d-note')].map(x => [x.id, x.value]);
+  const fid = f?.id && f.matches?.('#main input[id], #d-note') ? f.id : null, fsel = fid ? [f.selectionStart, f.selectionEnd] : null;
   $('#hero').innerHTML = h(); $('#main').innerHTML = m(); $('#note').innerHTML = notes();
   if (S.sheet?.kind === 'day') $('#panel').innerHTML = sheetDay();
+  for (const [id, v] of kin){ const x = document.getElementById(id); if (x && !x.disabled) x.value = v; }
+  if (fid){ const x = document.getElementById(fid); if (x){ x.focus({preventScroll:true}); try { if (fsel[0] != null) x.setSelectionRange(fsel[0], fsel[1]); } catch {} } }
   if (S.sheet?.kind === 'item'){ const el = $('#thr'); if (el){ const k = el.childElementCount; el.innerHTML = thrInner(S.sheet.id); if (el.childElementCount !== k) el.scrollTop = el.scrollHeight; } }
   drawCharts();
   if (fk && !document.contains(f)){
@@ -2233,12 +2709,21 @@ document.addEventListener('click', e => {
     case 'done': markDone(v); break;
     case 'goal': openGoal(); break;
     case 'gsave': saveGoal(); break;
+    case 'gtype': goalSet(v, 'type'); break;
+    case 'gmet': goalSet(v, 'm'); break;
+    case 'gstep': toggleStep(v); break;
+    case 'pause': openPause(); break;
+    case 'pzk': if (S.sheet?.kind === 'pause'){ pzForm(); S.sheet.k = v; S.sheet.msg = ''; if (v === 'krank' && S.sheet.to > today()) S.sheet.to = today(); if (v === 'krank' && S.sheet.from > today()) S.sheet.from = today(); pzRender(); } break;
+    case 'pzdel': delPause(v); break;
+    case 'pzok': confirmPause(v); break;
     case 'meas': openMeas(v); break;
     case 'msave': saveMeas(); break;
     case 'mdel': deleteMeas(b); break;
     case 'phrm': removePhoto(Number(v)); break;
     case 'metric': S.metric = v; S.pt = null; render(); break;
-    case 'pt': S.pt = Number(v); drawCharts(); break;
+    case 'pt': if (b.dataset.c === 'w') S.ptw = Number(v); else S.pt = Number(v); drawCharts(); break;
+    case 'wall': if (S.me && S.zp === S.me) openSheet({kind:'weight', arm:null}); break;
+    case 'wdel': delWeight(v); break;
     case 'cmp': S.cmp = v; render(); break;
     case 'lb': openLb(v); break;
     case 'lbx': $('#lbx').hidden = true; $('#lbx').innerHTML = ''; break;
@@ -2266,6 +2751,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   if (e.target.id === 'f-file'){ setTimeout(() => { picking = 0; }, 2000); if (e.target.files?.length){ addPhotos([...e.target.files]); e.target.value = ''; } }
   else if (e.target.id === 'k-bio') setBio(e.target.checked);
+  else if (e.target.id === 'd-note') saveDayNote(e.target.value);
   else if (e.target.dataset?.pk) pushPref(e.target.dataset.pk, e.target.checked);
 });
 document.addEventListener('cancel', e => { if (e.target.id === 'f-file') setTimeout(() => { picking = 0; }, 2000); }, true);
@@ -2303,6 +2789,8 @@ document.addEventListener('submit', e => {
   else if (e.target.id === 'pwf') savePw();
   else if (e.target.id === 'kf') savePin();
   else if (e.target.id === 'cf') sendNote();
+  else if (e.target.id === 'pzf') savePause();
+  else if (e.target.id === 'wf') saveWeight();
   else if (e.target.id === 'rf'){ const ta = $('#r-txt'); if (ta && S.sheet?.kind === 'item' && sendReply(S.sheet.id, ta.value)){ ta.value = ''; const l = $('#r-len'); if (l) l.textContent = '0/300'; } }
 });
 let lastW = 0;
