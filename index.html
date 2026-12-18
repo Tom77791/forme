@@ -126,11 +126,15 @@ h3{font-size:12px;font-weight:600;line-height:1;letter-spacing:.12em;text-transf
 .btn.arm{background:var(--or);color:var(--on);box-shadow:none}
 
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px 6px 8px}
-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)}
-nav .i{width:24px;height:24px;stroke-width:1.5;box-sizing:content-box;padding:4px 18px;border-radius:99px}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px 8px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mute);white-space:nowrap}
+nav .i{width:24px;height:24px;stroke-width:1.5;box-sizing:content-box;padding:4px 15px;border-radius:99px}
 nav [aria-current=page]{color:var(--ortext)}
 nav [aria-current=page] .i{background:var(--orsoft);stroke-width:1.8;color:var(--or)}
+/* Punkt am Reiter: dort gibt es etwas zu tun */
+nav button{position:relative}
+nav button.dot::after{content:"";position:absolute;top:2px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 2.5px var(--nav);animation:ndot .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes ndot{from{transform:scale(0)}}
 
 /* Tabelle */
 .lb{display:grid;gap:10px;margin-top:20px}
@@ -206,14 +210,10 @@ nav [aria-current=page] .i{background:var(--orsoft);stroke-width:1.8;color:var(-
 .goal{border-radius:22px;padding:18px 18px 20px;background:var(--card);border:1px solid var(--line)}
 .goal.y{background:var(--goal);border-color:transparent;color:#F4EFE6}
 .gl{font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;opacity:.8;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.goal p{font-family:var(--serif);font-size:25px;line-height:1.2;overflow-wrap:anywhere;white-space:pre-line}
+.goal p{font-family:var(--serif);font-size:23px;line-height:1.2;overflow-wrap:anywhere;white-space:pre-line}
 .goal.h p{font-size:21px}
+.goal.done p{text-decoration:line-through;text-decoration-thickness:1.5px}
 .goal p.ph{opacity:.6;font-size:19px}
-.goal.multi p{font-size:21px}
-.goal.h.multi p{font-size:19px}
-.gi.done p{text-decoration:line-through;text-decoration-thickness:1.5px}
-.gi+.gi{border-top:1px solid rgba(244,239,230,.18);margin-top:18px;padding-top:14px}
-.goal.h .gi+.gi{border-top-color:var(--line)}
 .gih{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;min-height:30px}
 .gtag{font-size:12px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:rgba(244,239,230,.14);white-space:nowrap}
 .goal.h .gtag{background:var(--sand);color:var(--mute)}
@@ -334,7 +334,8 @@ td:last-child,th:last-child{padding-right:0}
 .inp input{flex:1;width:100%;height:48px;border:0;background:none;padding:0 12px;font-size:16px;outline:none}
 .inp em{font-style:normal;color:var(--mute);font-size:15px}
 input[type=date],textarea{width:100%;border:0;border-radius:14px;background:var(--sand);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--ink)}
-input[type=date]{height:48px;padding:0 12px}
+input[type=date]{height:48px;padding:0 12px;line-height:48px;display:block;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 textarea{min-height:88px;padding:12px;resize:vertical;line-height:1.4}
 input[type=date]:focus,textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--or)}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
@@ -534,8 +535,74 @@ legend{font-family:var(--serif);font-size:21px;margin-bottom:8px;padding:0}
 .gsteps [aria-pressed=true] .bx .ck{display:block}
 .gsteps [aria-pressed=true] .bx+span{text-decoration:line-through;opacity:.7}
 .wq{display:grid;gap:12px;margin-top:12px}
-.wrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:end}
+.wrow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;align-items:end}
 .wq .warn{margin:0}
+/* Ziele: Zeitraum, Zusammenfassung */
+.gpseg .cnt{font-size:12px;font-weight:700;min-width:22px;height:22px;padding:0 7px;border-radius:99px;display:inline-grid;place-items:center;background:light-dark(var(--sand2),#2B231C);color:var(--mute)}
+.gpseg [aria-pressed=true] .cnt{background:var(--orsoft);color:var(--ortext)}
+.gsum{display:flex;align-items:center;gap:16px;border-radius:22px;padding:16px 18px;background:var(--goal);color:#F4EFE6}
+.gsum.h{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.gsum h2{font-size:25px;margin:0}
+.gsum p{font-size:13.5px;line-height:1.35;opacity:.82;margin-top:3px}
+.gsum.gnone{display:block}
+.gsum.gnone p{font-size:15px;line-height:1.45;margin-top:6px}
+.gsw{min-width:0;flex:1}
+.gsw .nw{white-space:nowrap}
+.gring{width:78px;height:78px;flex:none;overflow:visible}
+.gring .rt{fill:none;stroke:rgba(244,239,230,.2);stroke-width:5}
+.gring .rf{fill:none;stroke:#F4EFE6;stroke-width:5;stroke-linecap:round}
+.gsum.h .gring .rt{stroke:var(--sand2)}
+.gsum.h .gring .rf{stroke:var(--or)}
+.gring .rn{font-size:16px;font-weight:700;fill:currentColor;text-anchor:middle}
+.gring .rl{font-size:9px;font-weight:600;fill:currentColor;opacity:.75;text-anchor:middle}
+.gring .rck{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gpls{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gpl{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(244,239,230,.14);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.gpl::before{content:'';width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box}
+.gpl.on::before,.gpl.ok::before{background:currentColor}
+.gsum.h .gpl{background:var(--sand)}
+.gsum.h .gpl.off,.gsum.h .gpl.past{color:var(--ortext)}
+.gadd.pg{margin-top:0;border-color:var(--line2);color:var(--ink)}
+.gsrc{display:inline-flex;align-items:center;gap:2px;margin-top:6px;font-size:12.5px;font-weight:600;color:inherit;opacity:.78;min-height:30px;text-align:left}
+.gsrc .i{width:14px;height:14px;flex:none}
+.gnote{font-size:14px;font-weight:400;margin:0}
+.gnote .i{color:var(--grtext);flex:none}
+/* Körper */
+.kacts{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px;margin-top:18px}
+.kacts .btn{width:100%;padding:0 14px;white-space:nowrap}
+.kdot{width:8px;height:8px;border-radius:50%;background:var(--or);flex:none}
+.kok .i{width:18px;height:18px;color:var(--grtext);display:block}
+.ksub{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ksub.or{color:var(--ortext);font-weight:600}
+.ktiles{display:flex;gap:10px;overflow-x:auto;contain:paint;scrollbar-width:none;margin:0 -20px;padding:2px 20px 4px;scroll-snap-type:x proximity;scroll-padding-inline:20px}
+.ktiles::-webkit-scrollbar{display:none}
+.kt{flex:none;width:146px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 13px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;scroll-snap-align:start;color:inherit;position:relative}
+.kt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.kt .k{font-size:13px;font-weight:600}
+.kt .v{font-family:var(--serif);font-size:28px;line-height:1.15}
+.kt .v small{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--mute)}
+.kt .kd{font-size:12px;color:var(--mute)}
+.kt .d{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--grsoft);color:var(--grtext);margin-top:6px}
+.kt .d.up{background:var(--orsoft);color:var(--ortext)}
+.kt .d.nil{background:var(--sand2);color:var(--mute)}
+.kt .kg{font-size:12px;font-weight:600;color:var(--ink2);margin-top:5px}
+.kchart{margin-top:12px;margin-bottom:34px}
+.kch{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:2px}
+.kht{font-family:var(--serif);font-weight:400;font-size:21px}
+.kch span{font-size:12.5px;color:var(--mute)}
+.kvl{padding-top:2px;padding-bottom:8px}
+.kv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 0;border-top:1px solid var(--line);color:inherit;min-height:58px}
+.kv:first-child{border-top:0}
+.kv .i{width:18px;height:18px;color:var(--mute);margin-left:auto;flex:none}
+.kvt{display:flex;flex-direction:column;min-width:0}
+.kvt b{font-weight:600}
+.kvt small{font-size:13px;color:var(--mute)}
+.klk{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--line);padding-top:6px}
+.kwel h2{margin:0}
+.inp.big input{font-size:26px;height:58px;font-family:var(--serif)}
+input[type=date].big{height:58px;line-height:58px}
+@media (max-width:370px){.ktiles{margin:0 -14px;padding:2px 14px 4px;scroll-padding-inline:14px}}
+@media (max-width:360px){nav .i{padding:4px 11px}nav button{font-size:11.5px}.kacts .btn{font-size:15px;padding:0 10px}}
 /* Serie, Kalender, Rückblick, Export */
 .mi .h>span:not(.av){font-size:14px;color:var(--mute)}
 .stk{display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:0 9px 0 6px;border-radius:99px;background:var(--sand);color:var(--mute);font-family:var(--sans);font-weight:700;font-size:14px;line-height:1}
@@ -703,10 +770,11 @@ legend{font-family:var(--serif);font-size:21px;margin-bottom:8px;padding:0}
   <div class="wrap" id="note"></div>
   <main class="wrap" id="main"></main>
   <nav aria-label="Bereiche"><div class="wrap">
-    <button data-a="tab" data-v="aktivitaet"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Aktivität</button>
-    <button data-a="tab" data-v="tabelle"><svg class="i" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-7h4.5v7M9.5 20.5V7h5v13.5M14.5 20.5v-5H19v5"/></svg>Tabelle</button>
-    <button data-a="tab" data-v="konto"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13.5" rx="3"/><path d="M3.5 10.5h17M15 15h2.5"/></svg>Konto</button>
-    <button data-a="tab" data-v="ziele"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>Ziele</button>
+    <button data-a="tab" data-v="aktivitaet"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Aktivität<span class="vh nd"></span></button>
+    <button data-a="tab" data-v="tabelle"><svg class="i" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-7h4.5v7M9.5 20.5V7h5v13.5M14.5 20.5v-5H19v5"/></svg>Tabelle<span class="vh nd"></span></button>
+    <button data-a="tab" data-v="konto"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13.5" rx="3"/><path d="M3.5 10.5h17M15 15h2.5"/></svg>Konto<span class="vh nd"></span></button>
+    <button data-a="tab" data-v="koerper"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M5 9.2l7 1.6 7-1.6M12 10.8v4.4M8.6 20.6l3.4-5.4 3.4 5.4"/></svg>Körper<span class="vh nd"></span></button>
+    <button data-a="tab" data-v="ziele"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>Ziele<span class="vh nd"></span></button>
   </div></nav>
 </div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-a="close"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1" id="panel"></div></div>
@@ -747,7 +815,7 @@ const METRICS = [
 ];
 // Gewicht wird schnell und häufig eingetragen, alles andere im Monats-Update
 const MMET = METRICS.filter(m => m.k !== 'weight');
-const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', ziele:'Ziele'};
+const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', koerper:'Körper', ziele:'Ziele'};
 const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights'];
 const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const WDL = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
@@ -2606,8 +2674,9 @@ function goalProg(p, x, months){
   const exp = total ? Math.min(1, Math.max(0, daysBetween(from, t) / total)) : null;
   const r = {ty, pct:null, exp, left, total, el:total ? Math.min(total, Math.max(1, daysBetween(from, t) + 1)) : 0, on:null, reached:false};
   if (ty === 'metric'){
-    const m = metricOf(x.m), s0 = num(x.startV), tg = num(x.target), cur = m ? metricNow(p, m.k) : null;
-    Object.assign(r, {m, s0, tg, cur});
+    const m = metricOf(x.m), s0 = num(x.startV), tg = num(x.target), last = m ? series(p, m.k).at(-1) : null, cur = last ? last.v : null;
+    const src = !last ? '' : m.k === 'weight' ? `Wochenschnitt ab ${fmtDate(last.date)}` : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
+    Object.assign(r, {m, s0, tg, cur, src});
     if (!m || tg == null || s0 == null || cur == null) return r;
     r.pct = s0 === tg ? (cur === tg ? 1 : 0) : Math.min(1, Math.max(0, (s0 - cur) / (s0 - tg)));
     r.reached = r.pct >= 1;
@@ -2649,12 +2718,14 @@ function goalViz(p, x, r, key, i){
   if (r.ty === 'metric'){
     const {m, s0, tg, cur} = r; if (!m || tg == null) return '';
     const u = ` ${m.u}`;
-    if (s0 == null || cur == null) return `<div class="gbar"></div><div class="gends"><span>${s0 != null ? fmt(s0) + u : 'Start offen'}</span><span>Ziel ${fmt(tg)}${u}</span></div>${foot('noch kein Messwert')}`;
+    // Herkunft des Werts: führt zum Reiter Körper
+    const src = `<button class="gsrc" data-a="tab" data-v="koerper">${r.src ? `aus Körper · ${esc(r.src)}` : m.k === 'weight' ? 'Noch kein Gewicht · in Körper eintragen' : `Noch kein Wert für ${esc(m.n)} · im Monats-Update eintragen`}${I.r}</button>`;
+    if (s0 == null || cur == null) return `<div class="gbar"></div><div class="gends"><span>${s0 != null ? fmt(s0) + u : 'Start offen'}</span><span>Ziel ${fmt(tg)}${u}</span></div>${src}`;
     const rest = Math.round(Math.abs(tg - cur) * 10) / 10, w = done ? 1 : r.pct;
     const lbl = `${m.n}: Start ${fmt(s0)}, jetzt ${fmt(cur)}, Ziel ${fmt(tg)}${u}. ${Math.round(r.pct * 100)} Prozent geschafft${st ? ', ' + st.t : ''}`;
     return `<div class="gbar" role="img" aria-label="${esc(lbl)}"><i style="width:${pc(w)}"></i>${mark}</div>
       <div class="gends" aria-hidden="true"><span>${fmt(s0)}${u}</span><span>${fmt(tg)}${u}</span></div>
-      ${foot(`jetzt <b>${fmt(cur)}${u}</b>${r.reached ? '' : ` · noch ${fmt(rest)}${u}`}`)}`;
+      ${foot(`jetzt <b>${fmt(cur)}${u}</b>${r.reached ? '' : ` · noch ${fmt(rest)}${u}`}`)}${src}`;
   }
 
   if (r.ty === 'points'){
@@ -2680,27 +2751,50 @@ function goalViz(p, x, r, key, i){
   const tl = r.left < 0 ? '' : `Tag ${r.el} von ${r.total}`;
   return `<div class="gbar gtime" role="img" aria-label="${esc(r.left < 0 ? 'Zieldatum ist vorbei' : `Tag ${r.el} von ${r.total}`)}"><i style="width:${pc(r.el / r.total)}"></i></div>${foot(tl)}`;
 }
-function goalCard(p, key){
-  const per = GPER[key], list = goalList(S.c.goals.get(p) || {}, key), own = p === S.me && canWrite();
-  const dues = [...new Set(list.map(x => isDate(x.due) ? x.due : ''))], same = list.length && dues.length === 1 && dues[0] ? dues[0] : '';
-  const allDone = list.length && list.every(x => x.done), left = same ? daysBetween(today(), same) : null;
-  const head = same ? `bis ${fmtDate(same)}${left >= 0 && !allDone ? `<span class="gleft"> · noch ${tageN(left)}</span>` : ''}` : '';
-  const items = list.map((x, i) => {
-    const ty = goalType(x), m = metricOf(x.m), txt = goalText(x);
-    const tag = ty === 'metric' && m ? m.n : ty === 'points' ? 'Punkte' : goalSteps(x).length ? 'Etappen' : 'Freitext';
-    const r = goalProg(p, x, per.months), st = goalStat(x, r), dl = isDate(x.due) ? daysBetween(today(), x.due) : null;
-    const dueLine = !same && isDate(x.due) ? `<span class="gdue">bis ${fmtDate(x.due)}${dl >= 0 && !x.done && !r.reached ? ` · noch ${tageN(dl)}` : ''}</span>` : '';
-    const stat = st ? `<span class="gst${st.on ? ' on' : ''}">${st.t}</span>` : '';
-    return `<div class="gi${x.done ? ' done' : ''}"><div class="gih"><span class="gtag">${esc(tag)}</span>${stat}${own ? `<button class="ged" data-a="goal" data-v="${key}:${i}" aria-label="${esc(`${per.n} bearbeiten: ${txt}`)}">${I.pen}</button>` : ''}</div>
-      <p>${esc(txt)}</p>${goalViz(p, x, r, key, i)}${dueLine ? `<div class="gfoot">${dueLine}</div>` : ''}</div>`;
-  }).join('');
-  const add = own && list.length < GMAX ? `<button class="gadd" data-a="goal" data-v="${key}:new">${I.plus}<span>${list.length ? `Weiteres ${per.n} <small>${list.length} von ${GMAX}</small>` : `${per.n} festlegen`}</span></button>` : '';
-  return `<div class="goal ${per.cls}${list.length > 1 ? ' multi' : ''}"><span class="gl"><span>${list.length > 1 ? per.pl : per.n}</span>${head ? `<span>${head}</span>` : ''}</span>
-    ${items || `<p class="ph">Noch nicht festgelegt</p>`}${add}</div>`;
+// Gewählter Zeitraum: zuletzt gewählt, sonst der erste mit Zielen
+function goalPer(p){
+  if (GPER[S.gp]) return S.gp;
+  const g = S.c.goals.get(p) || {};
+  return !goalList(g, 'year').length && goalList(g, 'half').length ? 'half' : 'year';
+}
+function goalItem(p, x, r, st, key, i, pdue){
+  const per = GPER[key], own = p === S.me && canWrite(), ty = goalType(x), m = metricOf(x.m), txt = goalText(x);
+  const tag = ty === 'metric' && m ? m.n : ty === 'points' ? 'Punkte' : goalSteps(x).length ? 'Etappen' : 'Freitext';
+  const dl = isDate(x.due) ? daysBetween(today(), x.due) : null;
+  const dueLine = isDate(x.due) && x.due !== pdue ? `<div class="gfoot"><span class="gdue">Eigenes Zieldatum: ${fmtDate(x.due)}${dl >= 0 && !x.done && !r.reached ? ` · noch ${tageN(dl)}` : ''}</span></div>` : '';
+  const stat = st ? `<span class="gst${st.on ? ' on' : ''}">${st.t}</span>` : '';
+  return `<article class="goal ${per.cls}${x.done ? ' done' : ''}" data-st><div class="gih"><span class="gtag">${esc(tag)}</span>${stat}${own ? `<button class="ged" data-a="goal" data-v="${key}:${i}" aria-label="${esc(`${per.n} bearbeiten: ${txt}`)}">${I.pen}</button>` : ''}</div>
+    <p>${esc(txt)}</p>${goalViz(p, x, r, key, i)}${dueLine}</article>`;
 }
 function heroZiele(){
-  const p = S.zp;
-  return `<div class="th"><h1>Ziele</h1></div><div class="goals" data-st>${goalCard(p, 'year')}${goalCard(p, 'half')}</div>`;
+  const p = S.zp, g = S.c.goals.get(p) || {}, per = goalPer(p);
+  return `<div class="th"><h1>Ziele</h1></div>
+  <div class="seg gpseg" role="group" aria-label="Zeitraum">${Object.keys(GPER).map(k => { const n = goalList(g, k).length; return `<button data-a="gp" data-v="${k}" aria-pressed="${k === per}">${k === 'year' ? 'Jahr' : 'Halbjahr'}${n ? `<span class="cnt"><span class="vh">, </span>${n}<span class="vh"> ${n === 1 ? 'Ziel' : 'Ziele'}</span></span>` : ''}</button>`; }).join('')}</div>`;
+}
+function mainZiele(){
+  if (!ready()) return loading();
+  const p = S.zp, key = goalPer(p), per = GPER[key], list = goalList(S.c.goals.get(p) || {}, key), own = p === S.me && canWrite(), t = today();
+  const rs = list.map(x => { const r = goalProg(p, x, per.months); return {x, r, st:goalStat(x, r)}; });
+  const pdue = list.map(x => x.due).filter(isDate).sort().at(-1) || '';
+  let sum;
+  if (!list.length) sum = `<div class="gsum ${per.cls} gnone" data-st><h2>Noch keine ${per.pl}</h2><p>Leg bis zu ${GMAX} Ziele fest: einen Wert aus „Körper“ wie Gewicht oder Oberschenkel, einen Punkteschnitt pro Woche oder ein Ziel mit Etappen.</p></div>`;
+  else {
+    const from = list.map(x => goalFrom(x, per.months)).sort()[0];
+    const total = pdue ? Math.max(1, daysBetween(from, pdue)) : 0, left = pdue ? daysBetween(t, pdue) : null;
+    const f = total ? Math.min(1, Math.max(0, daysBetween(from, t) / total)) : 0;
+    const allDone = rs.every(o => o.x.done || o.r.reached);
+    const c = {ok:0, on:0, off:0, past:0};
+    for (const {st} of rs) if (st) c[st.t === 'Erreicht' ? 'ok' : st.t === 'im Plan' ? 'on' : st.t === 'hinter dem Plan' ? 'off' : 'past']++;
+    const pills = [['ok', 'erreicht'], ['on', 'im Plan'], ['off', 'hinter dem Plan'], ['past', 'abgelaufen']].filter(([k]) => c[k]).map(([k, l]) => `<span class="gpl ${k}">${c[k]} ${l}</span>`).join('');
+    const R = 25, C = 2 * Math.PI * R, fill = allDone ? C : f * C;
+    const mid = allDone ? '<path class="rck" d="M20 30.5l6.5 6.5 13.5-14"/>' : left >= 0 ? `<text x="30" y="31" class="rn">${left}</text><text x="30" y="42" class="rl">${left === 1 ? 'Tag' : 'Tage'}</text>` : '<text x="30" y="35" class="rn">0</text>';
+    const ring = pdue ? `<svg class="gring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${R}" class="rt"/>${fill > 0.5 ? `<circle cx="30" cy="30" r="${R}" class="rf" stroke-dasharray="${fill.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 30 30)"/>` : ''}${mid}</svg>` : '';
+    const sub = !pdue ? '' : allDone ? `Alles erreicht · bis ${fmtDate(pdue, true)}` : left < 0 ? `Zieldatum ${fmtDate(pdue, true)} ist vorbei` : `<span class="nw">bis ${fmtDate(pdue, true)}</span><span class="vh">, noch ${tageN(left)}</span> · <span class="nw">${Math.round(f * 100)} % der Zeit um</span>`;
+    sum = `<div class="gsum ${per.cls}" data-st>${ring}<div class="gsw"><h2>${list.length === 1 ? per.n : per.pl}</h2>${sub ? `<p>${sub}</p>` : ''}${pills ? `<div class="gpls">${pills}</div>` : ''}</div></div>`;
+  }
+  const cards = rs.map(({x, r, st}, i) => goalItem(p, x, r, st, key, i, pdue)).join('');
+  const add = own && list.length < GMAX ? `<button class="gadd pg" data-a="goal" data-v="${key}:new" data-st>${I.plus}<span>${list.length ? `Weiteres ${per.n} <small>${list.length} von ${GMAX}</small>` : `${per.n} festlegen`}</span></button>` : '';
+  return `<div class="goals">${sum}${cards}${add}</div>`;
 }
 // Speichert beide Zeiträume als Listen (wandelt die alte Form dabei um)
 function goalWrite(p, key, list){
@@ -2722,86 +2816,96 @@ function photoStrip(ids){
   const ok = (Array.isArray(ids) ? ids : []).filter(okId);
   return ok.length ? `<div class="phs">${ok.map((id, i) => `<button data-a="lb" data-v="${id}" aria-label="Foto ${i+1} groß anzeigen"><img src="${blob(id)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
 }
-function mainZiele(){
-  if (!ready()) return loading();
-  const p = S.zp, own = p === S.me, who = esc(P[p].n), {base, months} = measures(p), can = own && canWrite();
-  const vals = d => { const v = d?.v || {}; const f = MMET.filter(m => num(v[m.k]) != null); return f.length ? `<div class="vals">${f.map(m => `<div><span>${m.n}</span><b>${fmt(v[m.k])} <small>${m.u}</small></b></div>`).join('')}</div>` : ''; };
-  const noteP = d => typeof d?.note === 'string' && d.note.trim() ? `<p class="hint" style="margin:12px 0 0;white-space:pre-line">${esc(d.note.trim())}</p>` : '';
-
-  const baseSec = base ? `<div class="card" style="margin-top:10px"><p class="meta">Erfasst am ${fmtDate(base.date, true)}</p>${vals(base)}${photoStrip(base.photos)}${noteP(base)}</div>`
-    : own ? `<div class="card stack" style="margin-top:10px"><p>Halte fest, wo du startest: Umfänge und Fotos. Daran misst sich später dein Fortschritt. Dein Gewicht trägst du oben so oft ein, wie du magst.</p>${can ? '<button class="btn pri wide" data-a="meas" data-v="base">Ausgangslage erfassen</button>' : ''}</div>`
-    : emptyBox('Noch keine Ausgangslage.', `${who} hat sie noch nicht erfasst.`);
-
-  let prog = '';
-  if (!base && !months.length) prog = emptyBox('Noch kein Fortschritt.', 'Er erscheint, sobald die Ausgangslage erfasst ist.');
-  else {
-    const t = today(), curM = t.slice(0, 7), mo = parse(t).getMonth(), hasCur = months.some(m => m.month === curM) || (base && base.date.slice(0, 7) === curM);
-    const fs = firstSunday(parse(t).getFullYear(), mo), due = t >= fs;
-    if (own){
-      prog += hasCur
-        ? `<div class="note" style="margin-top:10px"><svg class="i" viewBox="0 0 24 24" style="color:var(--grtext)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>${MOL[mo]} ist erfasst. Nächstes Update am ${fmtDate(firstSunday(mo === 11 ? parse(t).getFullYear() + 1 : parse(t).getFullYear(), (mo + 1) % 12))}.</span>${can && months.some(m => m.month === curM) ? `<button class="lk" data-a="meas" data-v="${p}_${curM}">Bearbeiten</button>` : ''}</div>`
-        : due ? `<div class="note or" style="margin-top:10px"><span>Dein Update für ${MOL[mo]} ist fällig${t === fs ? ': heute ist der erste Sonntag' : ''}.</span>${can ? '<button class="lk" data-a="meas" data-v="new">Jetzt eintragen</button>' : ''}</div>`
-        : `<div class="note" style="margin-top:10px"><span>Nächstes Monats-Update am ${fmtDate(fs)}, dem ersten Sonntag im ${MOL[mo]}.</span>${can ? '<button class="lk" data-a="meas" data-v="new">Schon jetzt</button>' : ''}</div>`;
-    }
-    const latest = [...months].reverse();
-    const tiles = MMET.map(m => {
-      const cur = latest.find(x => num(x.v?.[m.k]) != null), b = num(base?.v?.[m.k]);
-      if (!cur && b == null) return '';
-      const v = cur ? cur.v[m.k] : b, dv = cur && b != null ? v - b : null;
-      const d = dv != null ? `<span class="d${dv > 0 ? ' up' : dv === 0 ? ' nil' : ''}">${signed(dv)} ${m.u} seit Start</span>` : `<span class="d nil">Startwert</span>`;
-      return `<div class="kpi"><span class="k">${m.n}</span><span class="v">${fmt(v)} <small>${m.u}</small></span>${d}</div>`;
-    }).filter(Boolean);
-    if (tiles.length) prog += `<div class="kpis">${tiles.join('')}</div>`;
-    const avail = MMET.filter(m => series(p, m.k).length);
-    if (avail.length){
-      if (!avail.some(m => m.k === S.metric)) S.metric = avail[0].k;
-      prog += `<div class="card" style="margin-top:12px"><div class="chips" role="group" aria-label="Messwert">${avail.map(m => `<button class="chip" data-a="metric" data-v="${m.k}" aria-pressed="${m.k === S.metric}">${m.n}</button>`).join('')}</div>
-        <div class="chart" data-chart data-p="${p}" data-k="${S.metric}" data-c="m"></div><p class="cap" id="cap-m"></p></div>`;
-    }
-    const withPh = months.filter(m => Array.isArray(m.photos) && m.photos.some(okId));
-    const bph = (base?.photos || []).filter(okId);
-    if (withPh.length || bph.length){
-      const sel = withPh.find(m => m.id === S.cmp) || withPh[withPh.length - 1];
-      const sph = (sel?.photos || []).filter(okId);
-      const n = Math.max(bph.length, sph.length, 1);
-      const fig = (id, b, s, none) => `<figure>${id ? `<button data-a="lb" data-v="${id}" aria-label="${esc(b)} groß anzeigen"><img src="${blob(id)}" alt="${esc(b)}" loading="lazy"></button>` : `<div class="noimg">${none}</div>`}<figcaption><b>${esc(b)}</b>${esc(s)}</figcaption></figure>`;
-      let pairs = '';
-      for (let i = 0; i < n; i++) pairs += fig(bph[i], 'Start', base ? fmtDate(base.date) : '', 'Kein Startfoto') + fig(sph[i], sel ? MOL[parse(sel.date).getMonth()] : 'Neuestes Update', sel ? fmtDate(sel.date) : '', 'Noch kein Foto');
-      prog += `<div class="card" style="margin-top:12px"><h3 style="margin-top:2px">Vorher und nachher</h3>
-        ${withPh.length > 1 ? `<div class="chips" role="group" aria-label="Monat">${withPh.map(m => `<button class="chip" data-a="cmp" data-v="${m.id}" aria-pressed="${m === sel}">${monthLabel(m.month)}</button>`).join('')}</div>` : ''}
-        <div class="cmp">${pairs}</div></div>`;
-    }
-    const cols = MMET.filter(m => series(p, m.k).length);
-    const rowsArr = [...(base ? [{...base, lbl:'Start'}] : []), ...months.map(m => ({...m, lbl:monthLabel(m.month)}))];
-    if (rowsArr.length){
-      prog += `<h3>Alle Einträge</h3><div class="card scroll"><table><thead><tr><th>Eintrag</th>${cols.map(m => `<th>${m.n}</th>`).join('')}<th>Fotos</th>${can ? '<th></th>' : ''}</tr></thead><tbody>
-        ${rowsArr.map(r => `<tr><td><b>${esc(r.lbl)}</b></td>${cols.map(m => `<td>${num(r.v?.[m.k]) != null ? fmt(r.v[m.k]) : '–'}</td>`).join('')}<td>${(r.photos || []).filter(okId).length || '–'}</td>${can ? `<td><button class="lk" data-a="meas" data-v="${r.kind === 'base' ? 'base' : esc(r.id)}">Bearbeiten</button></td>` : ''}</tr>`).join('')}
-      </tbody></table></div>`;
-    }
-  }
-  return `${weightSec(p, can)}<section class="sec" data-st><div class="sh2"><h2>Ausgangslage</h2>${can && base ? '<button class="lk" data-a="meas" data-v="base">Bearbeiten</button>' : ''}</div>${baseSec}</section>
-  <section class="sec" data-st><div class="sh2"><h2>Fortschritt</h2>${can && base ? '<button class="lk" data-a="meas" data-v="new">Neues Update</button>' : ''}</div>${prog}</section>`;
+/* ---------- Körper ---------- */
+// Stand des Monats-Updates
+function updState(p){
+  const {base, months} = measures(p), t = today(), curM = t.slice(0, 7), d = parse(t), mo = d.getMonth(), y = d.getFullYear();
+  const cur = months.find(m => m.month === curM) || null, hasCur = !!cur || !!(base && base.date.slice(0, 7) === curM), fs = firstSunday(y, mo);
+  return {base, months, cur, hasCur, mo, fs, due:!hasCur && t >= fs, next:hasCur ? firstSunday(mo === 11 ? y + 1 : y, (mo + 1) % 12) : fs};
 }
-/* ---------- Gewicht ---------- */
-function weightSec(p, can){
-  const all = weightsOf(p), av = weekAvgs(p), t = today(), cw = monday(t);
-  const form = can ? `<form id="wf" class="card wq" novalidate>
-      <div class="wrow"><label class="fld"><span class="fl">Gewicht</span><span class="inp"><input id="w-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${all.length ? fmt(all.at(-1).v) : 'z. B. 72,5'}"><em>kg</em></span></label>
-      <label class="fld"><span class="fl">Datum</span><input type="date" id="w-d" value="${t}" max="${t}"></label></div>
-      <p class="warn" id="w-warn" role="alert" hidden></p>
-      <button class="btn pri wide" type="submit">${I.plus}Eintragen</button>
-      <p class="hint" style="margin:0">Am besten morgens nach dem Aufstehen, so oft du magst. Gezählt wird der Wochenschnitt, der schwankt weniger als einzelne Tage.</p></form>` : '';
-  if (!all.length) return `<section class="sec" data-st><h2>Gewicht</h2>${form || emptyBox('Noch kein Gewicht.', 'Es erscheint, sobald etwas eingetragen ist.')}</section>`;
-  const cur = av.at(-1), prev = av.at(-2), first = av[0];
-  const dv = (a, b) => `<span class="d${a > b ? ' up' : a === b ? ' nil' : ''}">${signed(Math.round((a - b) * 10) / 10)} kg</span>`;
-  const kp = `<div class="kpis">
-    <div class="kpi"><span class="k">${cur.w === cw ? 'Diese Woche' : `Woche ab ${fmtDate(cur.w)}`} Ø</span><span class="v">${fmt(cur.v)} <small>kg</small></span>${prev ? `${dv(cur.v, prev.v)}<span class="k" style="display:inline;margin-left:6px">zur Vorwoche</span>` : `<span class="d nil">${cur.n} ${cur.n === 1 ? 'Wert' : 'Werte'}</span>`}</div>
-    <div class="kpi"><span class="k">Seit dem Start</span><span class="v">${fmt(Math.abs(Math.round((cur.v - first.v) * 10) / 10))} <small>kg ${cur.v > first.v ? 'mehr' : cur.v < first.v ? 'weniger' : ''}</small></span><span class="d nil">Start Ø ${fmt(first.v)} kg</span></div></div>`;
-  const chart = `<div class="card" style="margin-top:12px"><div class="chart" data-chart data-p="${p}" data-k="weight" data-c="w"></div><p class="cap" id="cap-w"></p></div>`;
-  const last = [...all].reverse().slice(0, 4);
-  const list = `<div class="card list" style="margin-top:12px">${last.map(x => `<div class="li"><span class="lt">${fmt(x.v)} kg</span><span class="meta">${fmtDate(x.date)}${x.old ? ' · aus Monats-Update' : ''}</span></div>`).join('')}
-    ${all.length > 4 || can ? `<button class="lk" data-a="wall" style="margin-top:6px">Alle ${all.length} Einträge${can ? ' bearbeiten' : ''}</button>` : ''}</div>`;
-  return `<section class="sec" data-st><h2>Gewicht</h2>${form}${kp}${chart}${list}</section>`;
+// Offene Messwert-Ziele für einen Wert (Kacheln und Diagramm in Körper)
+function metricGoals(p, k){
+  if (p !== S.me) return [];
+  const g = S.c.goals.get(p) || {}, out = [];
+  for (const key of Object.keys(GPER)) for (const x of goalList(g, key))
+    if (goalType(x) === 'metric' && x.m === k && !x.done && num(x.target) != null) out.push({key, v:x.target, s0:num(x.startV)});
+  return out;
+}
+function heroKoerper(){
+  const p = S.zp, can = p === S.me && canWrite(), head = '<div class="th"><h1>Körper</h1></div>';
+  if (!ready() || !can) return head;
+  const u = updState(p);
+  const upd = !u.base ? '<button class="btn out" data-a="meas" data-v="base">Start festhalten<span class="kdot" aria-hidden="true"></span></button>'
+    : `<button class="btn out" data-a="meas" data-v="${u.cur ? esc(u.cur.id) : 'new'}">Monats-Update${u.due ? '<span class="kdot" aria-hidden="true"></span>' : u.hasCur ? `<span class="kok" aria-hidden="true">${I.ok}</span>` : ''}</button>`;
+  const line = !u.base ? 'Halte einmal fest, wo du startest: Umfänge und Fotos.'
+    : u.hasCur ? `${MOL[u.mo]} ist erfasst. Nächstes Update am ${fmtDate(u.next)}.`
+    : u.due ? `Dein Monats-Update für ${MOL[u.mo]} ist fällig.` : `Nächstes Monats-Update am ${fmtDate(u.fs)}, dem ersten Sonntag.`;
+  return `${head}<div class="kacts"><button class="btn pri" data-a="wadd">${I.plus}Gewicht</button>${upd}</div><p class="ksub${u.due || !u.base ? ' or' : ''}">${line}</p>`;
+}
+function mainKoerper(){
+  if (!ready()) return loading();
+  const p = S.zp, can = p === S.me && canWrite(), {base, months} = measures(p), wa = weekAvgs(p), wn = weightsOf(p).length;
+  if (!base && !months.length && !wa.length) return `<div class="card stack kwel" data-st><h2>Dein Körper im Blick</h2><p>Hier sammelst du dein Gewicht, so oft du willst, und einmal im Monat Umfänge und Fotos. Deine Ziele holen sich ihre Werte von hier.</p><p class="hint" style="margin:0">Nur du siehst diese Daten.</p></div>`;
+
+  // Kacheln: aktueller Stand jedes Werts, zugleich Auswahl fürs Diagramm
+  const tiles = [];
+  if (wa.length){ const c = wa.at(-1), f = wa[0]; tiles.push({k:'weight', n:'Gewicht', u:'kg', v:c.v, d:wa.length > 1 ? c.v - f.v : null, dl:'seit Start', sub:c.w === monday(today()) ? 'Ø diese Woche' : `Ø Woche ab ${fmtDate(c.w)}`}); }
+  for (const m of MMET){ const s = series(p, m.k); if (!s.length) continue; const c = s.at(-1), b = s[0]; tiles.push({k:m.k, n:m.n, u:m.u, v:c.v, d:s.length > 1 ? c.v - b.v : null, dl:b.l === 'Start' ? 'seit Start' : 'seit dem 1. Wert', sub:fmtDate(c.date)}); }
+  if (tiles.length && !tiles.some(x => x.k === S.metric)) S.metric = tiles[0].k;
+  const sel = S.metric;
+  const tile = x => {
+    const g = metricGoals(p, x.k)[0], d = x.d == null ? null : Math.round(x.d * 10) / 10;
+    // Mit Ziel: grün, wenn es in Richtung Ziel geht, sonst orange. Ohne Ziel: neutral
+    const cls = d && g && g.s0 != null && g.v !== g.s0 ? (Math.sign(d) === Math.sign(g.v - g.s0) ? '' : ' up') : ' nil';
+    return `<button class="kt" data-a="metric" data-v="${x.k}" aria-pressed="${x.k === sel}"><span class="k">${x.n}</span><span class="v">${fmt(x.v)} <small>${x.u}</small></span><span class="kd">${esc(x.sub)}</span><span class="d${cls}">${d == null ? 'erster Wert' : `${signed(d)} ${x.dl}`}</span>${g ? `<span class="kg">Ziel ${fmt(g.v)} ${x.u}</span>` : ''}</button>`;
+  };
+  const sm = metricOf(sel), gl = sm ? metricGoals(p, sel) : [];
+  const chart = sm ? `<div class="card kchart" data-st><div class="kch"><b class="kht">${esc(sm.n)}</b><span>${sel === 'weight' ? 'Wochenschnitt, Punkte sind einzelne Einträge' : 'Start und Monats-Updates'}${gl.length ? '. Gestrichelt: dein Ziel' : ''}</span></div><div class="chart" data-chart data-p="${p}" data-k="${sel}" data-c="m"></div><p class="cap" id="cap-m"></p></div>` : '';
+
+  // Vorher und nachher
+  let photos = '';
+  const withPh = months.filter(m => Array.isArray(m.photos) && m.photos.some(okId)), bph = (base?.photos || []).filter(okId);
+  if (withPh.length || bph.length){
+    const ps = withPh.find(m => m.id === S.cmp) || withPh[withPh.length - 1], sph = (ps?.photos || []).filter(okId), n = Math.max(bph.length, sph.length, 1);
+    const fig = (id, b, s, none) => `<figure>${id ? `<button data-a="lb" data-v="${id}" aria-label="${esc(b)} groß anzeigen"><img src="${blob(id)}" alt="${esc(b)}" loading="lazy"></button>` : `<div class="noimg">${none}</div>`}<figcaption><b>${esc(b)}</b>${esc(s)}</figcaption></figure>`;
+    let pairs = '';
+    for (let i = 0; i < n; i++) pairs += fig(bph[i], 'Start', base ? fmtDate(base.date) : '', 'Kein Startfoto') + fig(sph[i], ps ? MOL[parse(ps.date).getMonth()] : 'Neuestes Update', ps ? fmtDate(ps.date) : '', 'Noch kein Foto');
+    photos = `<section class="sec" data-st><h2>Vorher und nachher</h2><div class="card">${withPh.length > 1 ? `<div class="chips" role="group" aria-label="Monat">${withPh.map(m => `<button class="chip" data-a="cmp" data-v="${m.id}" aria-pressed="${m === ps}">${monthLabel(m.month)}</button>`).join('')}</div>` : ''}<div class="cmp">${pairs}</div></div></section>`;
+  }
+
+  // Verlauf: Monats-Updates und Start, neueste zuerst
+  const row = (m, lbl, v) => {
+    const vs = MMET.filter(z => num(m.v?.[z.k]) != null).map(z => z.n), ph = (m.photos || []).filter(okId).length;
+    const sub = [fmtDate(m.date, true), vs.length > 3 ? `${vs.length} Werte` : vs.join(', '), ph ? `${ph} ${ph === 1 ? 'Foto' : 'Fotos'}` : ''].filter(Boolean).join(' · ');
+    const inner = `<span class="kvt"><b>${esc(lbl)}</b><small>${esc(sub)}</small></span>`;
+    return can ? `<button class="kv" data-a="meas" data-v="${esc(v)}">${inner}${I.r}</button>` : `<div class="kv">${inner}</div>`;
+  };
+  const hist = [...[...months].reverse().map(m => row(m, `Monats-Update ${monthLabel(m.month, true)}`, m.id)), ...(base ? [row(base, 'Start', 'base')] : [])];
+  const links = [months.length + (base ? 1 : 0) > 1 ? '<button class="lk" data-a="mtab">Alle Werte als Tabelle</button>' : '', wn ? `<button class="lk" data-a="wall">Alle ${wn} Gewichtseinträge</button>` : ''].filter(Boolean).join('');
+  const verlauf = hist.length || links ? `<section class="sec" data-st><h2>Verlauf</h2><div class="card list kvl">${hist.join('')}${links ? `<div class="klk">${links}</div>` : ''}</div></section>` : '';
+
+  return `${tiles.length ? `<div class="ktiles" role="group" aria-label="Wert für das Diagramm wählen" data-st>${tiles.map(tile).join('')}</div>` : ''}${chart}${photos}${verlauf}`;
+}
+function sheetWadd(){
+  const all = weightsOf(S.me), last = all.at(-1), t = today();
+  return `<div class="sh-h"><h2 id="sh-t">Gewicht eintragen</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <form id="wf" class="form" novalidate>
+    <div class="wrow"><label class="fld"><span class="fl">Gewicht</span><span class="inp big"><input id="w-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${last ? fmt(last.v) : '72,5'}"><em>kg</em></span></label>
+    <label class="fld"><span class="fl">Datum</span><input type="date" class="big" id="w-d" value="${t}" max="${t}"></label></div>
+    <p class="hint" style="margin:0">${last ? `Zuletzt ${fmt(last.v)} kg am ${fmtDate(last.date)}. ` : ''}Am besten morgens nach dem Aufstehen. Gezählt wird der Wochenschnitt, der schwankt weniger als einzelne Tage.</p>
+    <p class="warn" id="w-warn" role="alert" hidden></p>
+    <div class="sh-f"><span class="sp"></span><button class="btn ghost" type="button" data-a="close">Abbrechen</button><button class="btn pri" type="submit">Eintragen</button></div>
+  </form>`;
+}
+function sheetMtab(){
+  const p = S.me, {base, months} = measures(p), cols = MMET.filter(m => series(p, m.k).length);
+  const rows = [...(base ? [{...base, lbl:'Start'}] : []), ...months.map(m => ({...m, lbl:monthLabel(m.month)}))];
+  return `<div class="sh-h"><h2 id="sh-t">Alle Werte</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <div class="card scroll"><table><thead><tr><th>Eintrag</th>${cols.map(m => `<th>${m.n}</th>`).join('')}<th>Fotos</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td><b>${esc(r.lbl)}</b></td>${cols.map(m => `<td>${num(r.v?.[m.k]) != null ? fmt(r.v[m.k]) : '–'}</td>`).join('')}<td>${(r.photos || []).filter(okId).length || '–'}</td></tr>`).join('')}
+  </tbody></table></div>
+  <p class="hint">Einträge änderst du in „Körper“ unter „Verlauf“.</p>
+  <div class="sh-f"><span class="sp"></span><button class="btn pri" data-a="close">Fertig</button></div>`;
 }
 function saveWeight(){
   const p = S.me, w = $('#w-warn'), say = m => { if (w){ w.textContent = m; w.hidden = false; } };
@@ -2812,7 +2916,8 @@ function saveWeight(){
   if (d > today()) return say('Das Datum liegt in der Zukunft.');
   $('#w-v').value = ''; if (w) w.hidden = true;
   write(`weights/${p}_${d}`, {p, d, v:Math.round(n * 10) / 10, at:Date.now()});
-  S.ptw = null;
+  S.ptw = null; S.pt = null;
+  if (S.sheet?.kind === 'wadd') closeSheet(true);
   toast(S.c.weights.size === 1 ? 'Eingetragen. Ab jetzt siehst du hier deinen Trend.' : 'Gewicht eingetragen');
 }
 function sheetWeight(){
@@ -2844,7 +2949,8 @@ function drawCharts(){
     const xs = pts.map(at), rx = raw.map(q => parse(q.date).getTime());
     const x0 = Math.min(...xs, ...rx), x1 = Math.max(...xs, ...rx);
     const X = t => x1 === x0 ? L + (W - L - R) / 2 : L + 8 + (t - x0) / (x1 - x0) * (W - L - R - 16);
-    let y0 = Math.min(...pts.map(q => q.v), ...raw.map(q => q.v)), y1 = Math.max(...pts.map(q => q.v), ...raw.map(q => q.v));
+    const gl = metricGoals(p, k);
+    let y0 = Math.min(...pts.map(q => q.v), ...raw.map(q => q.v), ...gl.map(g => g.v)), y1 = Math.max(...pts.map(q => q.v), ...raw.map(q => q.v), ...gl.map(g => g.v));
     const span = (y1 - y0) || Math.max(1, Math.abs(y1) * 0.04);
     y0 -= span * 0.3; y1 += span * 0.3;
     const step = nice((y1 - y0) / 3), g0 = Math.ceil(y0 / step);
@@ -2855,6 +2961,7 @@ function drawCharts(){
       const v = +(g * step).toFixed(4), y = Y(v).toFixed(1);
       s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--line)" stroke-width="1"/><text x="${L - 8}" y="${y}" dy="4" text-anchor="end" style="fill:var(--mute);font-size:12px">${fmt(v)}</text>`;
     }
+    for (const g of gl){ const y = Y(g.v); s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/><text x="${W - R}" y="${(y - 6).toFixed(1)}" text-anchor="end" style="fill:var(--ink2);font-size:12px;font-weight:700">${gl.length > 1 ? GPER[g.key].n : 'Ziel'} ${fmt(g.v)}</text>`; }
     const cur = ck === 'w' ? S.ptw : S.pt, n = pts.length, sel = cur != null && cur < n ? cur : n - 1;
     for (const q of raw) s += `<circle cx="${X(parse(q.date).getTime()).toFixed(1)}" cy="${Y(q.v).toFixed(1)}" r="2.5" style="fill:${c}" opacity=".35"/>`;
     if (pts[0].l === 'Start' && n > 1){ const y = Y(pts[0].v).toFixed(1); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`; }
@@ -2875,7 +2982,7 @@ function drawCharts(){
       if (on) s += `<text x="${(n > 1 && i === n - 1 ? x - 10 : n > 1 && i === 0 ? x + 10 : x).toFixed(1)}" y="${(below ? y + 24 : y - 13).toFixed(1)}" text-anchor="${n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle'}" style="fill:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500">${fmt(q.v)} ${m.u}</text>`;
       s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent" data-a="pt" data-v="${i}" data-c="${ck}" style="cursor:pointer"><title>${esc(q.long)}: ${fmt(q.v)} ${m.u}</title></circle>`;
     });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf${wk ? ', Wochenschnitt' : ''}">${s}</svg>`;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf${wk ? ', Wochenschnitt' : ''}${gl.length ? `, Ziel ${gl.map(g => fmt(g.v)).join(' und ')} ${m.u}` : ''}">${s}</svg>`;
     const cap = $(`#cap-${ck}`);
     if (cap){ const q = pts[sel], b = pts[0]; cap.innerHTML = `<b>${esc(q.long)}:</b> ${wk ? 'Ø ' : ''}${fmt(q.v)} ${m.u}` + (sel > 0 && (b.l === 'Start' || wk) ? `, ${signed(Math.round((q.v - b.v) * 10) / 10)} ${m.u} seit ${wk ? 'der ersten Woche' : 'Start'}` : ''); }
   }
@@ -2898,17 +3005,24 @@ function openGoal(v){
   const d = {type:ty, text:typeof x.text === 'string' ? x.text : '', due, done:!!x.done, m,
     target:num(x.target) != null ? String(x.target).replace('.', ',') : '', startV:num(x.startV) != null ? String(x.startV).replace('.', ',') : '', steps:st};
   openSheet({kind:'goal', p, key, i, d, msg:'', delArm:false});
+  chipIntoView();
+}
+// Gewählten Messwert in der Auswahlleiste sichtbar machen
+function chipIntoView(){
+  const c = $('#panel [data-a=gmet][aria-pressed=true]'), row = c?.parentElement; if (!row) return;
+  row.scrollLeft += c.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - c.offsetWidth) / 2;
 }
 const numIn = v => { const r = String(v ?? '').trim().replace(/\s/g, '').replace(',', '.'); if (!r) return null; const n = Number(r); return isFinite(n) ? n : NaN; };
 function sheetGoal(){
   const sh = S.sheet, p = sh.p, per = GPER[sh.key], x = sh.d, ty = x.type, m = metricOf(x.m), now = m ? metricNow(p, m.k) : null;
   let body = '';
   if (ty === 'metric'){
-    body = `<div class="chips" role="group" aria-label="Messwert">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div>
+    const last = series(p, m.k).at(-1), src = !last ? '' : m.k === 'weight' ? 'Wochenschnitt deiner Einträge' : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
+    body = `<label class="fld"><span class="fl">Ziel in deinen Worten (optional)</span><textarea id="g-text" maxlength="300" placeholder="${m.k === 'weight' ? 'z. B. Fitter in den Sommer' : 'z. B. Beinmuskulatur stärken'}">${esc(x.text)}</textarea></label>
+      <div class="fld"><span class="fl">Gemessen an</span><div class="chips" role="group" aria-label="Gemessen an">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div></div>
       <div class="fields"><label class="fld"><span class="fl">Startwert</span><span class="inp"><input id="g-start" inputmode="decimal" autocomplete="off" value="${esc(x.startV)}" placeholder="${now != null ? fmt(now) : '–'}"><em>${m.u}</em></span></label>
       <label class="fld"><span class="fl">Zielwert</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="–"><em>${m.u}</em></span></label></div>
-      <p class="hint" style="margin:0">${now != null ? `Aktuell: ${fmt(now)} ${m.u}${m.k === 'weight' ? ' (Schnitt der letzten Woche mit Einträgen)' : ''}. Leer gelassen nimmt der Startwert diesen Wert.` : `Für ${m.n} gibt es noch keinen Eintrag. Trag den Startwert hier ein.`} Der Balken läuft vom Start- zum Zielwert.</p>
-      <label class="fld"><span class="fl">Beschreibung (optional)</span><textarea id="g-text" maxlength="300" placeholder="Leer lassen für „${esc(m.n)} auf … ${m.u}“">${esc(x.text)}</textarea></label>`;
+      <p class="note gnote">${I.leaf}<span>Der Balken füllt sich von selbst mit deinen Werten aus „Körper“: ${m.k === 'weight' ? 'beim Gewicht mit dem Wochenschnitt deiner Einträge' : `${esc(m.n)} aus deinen Monats-Updates`}. ${now != null ? `Aktuell ${fmt(now)} ${m.u} (${esc(src)}). Lässt du den Startwert leer, gilt dieser Wert.` : `Für ${esc(m.n)} gibt es noch keinen Wert. Trag den Startwert hier ein und miss ${esc(m.n)} beim nächsten Monats-Update.`}${x.text.trim() ? '' : ` Ohne eigenen Text heißt das Ziel „${esc(m.n)} auf … ${m.u}“.`}</span></p>`;
   } else if (ty === 'points'){
     body = `<label class="fld"><span class="fl">Punkte pro Woche im Schnitt</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="${baseTh(monday(today())).win}"><em>Punkte</em></span></label>
       <p class="hint" style="margin:0">Die Säulen zeigen deine Wochen ab dem Speichern, die Linie dein Ziel. Ganze Pausenwochen zählen nicht mit.</p>
@@ -2937,7 +3051,7 @@ function goalForm(){
   const s0 = v('start'); if (s0 != null) x.startV = s0;
   x.steps.forEach((z, j) => { const sv = v(`s${j}`); if (sv != null) z.t = sv; });
 }
-function goalPaint(){ const y = $('#panel').scrollTop; $('#panel').innerHTML = sheetGoal(); $('#panel').scrollTop = y; }
+function goalPaint(){ const y = $('#panel').scrollTop; $('#panel').innerHTML = sheetGoal(); $('#panel').scrollTop = y; chipIntoView(); }
 function goalSet(v, field){
   const sh = S.sheet; if (sh?.kind !== 'goal') return;
   goalForm();
@@ -3169,7 +3283,7 @@ function sheetAcct(){
     <button class="btn out wide" type="submit" id="p-go">Passwort speichern</button></fieldset></form>
   <div class="sh-f"><button class="btn ghost" type="button" data-a="logout">Abmelden</button><span class="sp"></span><button class="btn pri" type="button" data-a="close">Fertig</button></div>`;
 }
-const SHEETS = {day:sheetDay, goal:sheetGoal, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp};
+const SHEETS = {day:sheetDay, goal:sheetGoal, wadd:sheetWadd, mtab:sheetMtab, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp};
 const LIVE = {stk:sheetStk, cal:sheetCal};
 function openSheet(sh){
   lastFocus = document.activeElement;
@@ -3199,7 +3313,7 @@ let toastT;
 function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2800); }
 
 /* ---------- Zeichnen ---------- */
-const VIEWS = {aktivitaet:[heroAkt, mainAkt], tabelle:[heroTab, mainTab], konto:[heroKonto, mainKonto], ziele:[heroZiele, mainZiele]};
+const VIEWS = {aktivitaet:[heroAkt, mainAkt], tabelle:[heroTab, mainTab], konto:[heroKonto, mainKonto], koerper:[heroKoerper, mainKoerper], ziele:[heroZiele, mainZiele]};
 function notes(){
   const out = [];
   if (S.slow) out.push(['', S.synced ? 'Die Daten können gerade nicht aktualisiert werden. Was du siehst, ist vielleicht nicht aktuell.' : 'Verbindung wird hergestellt …']);
@@ -3245,6 +3359,19 @@ function render(){
   const go = () => { if (!rq) return; cancelAnimationFrame(rq); clearTimeout(rqT); rq = 0; if (S.intro !== 'run') draw(); };
   rq = requestAnimationFrame(go); rqT = setTimeout(go, 80);
 }
+// Punkte an den Reitern: Pause der anderen Person bestätigen, Kiste öffnen oder Strafe erledigen, Monats-Update
+function tabDots(){
+  const me = S.me, out = {};
+  if (!me || !P[me] || !canWrite()) return out;
+  const other = partnerOf(me);
+  if (pausesOf(other).some(x => !x.ok)) out.aktivitaet = `Pause von ${P[other].n} wartet auf dich`;
+  const acc = accountItems(me), rew = acc.filter(x => x.kind === 'reward' && !x.item).length, pen = acc.filter(x => x.kind === 'penalty' && !x.doneAt && !x.pend).length;
+  const ka = [rew && (rew === 1 ? 'eine Überraschungskiste wartet' : `${rew} Überraschungskisten warten`), pen && (pen === 1 ? 'eine offene Strafe' : `${pen} offene Strafen`)].filter(Boolean);
+  if (ka.length) out.konto = ka.join(', ');
+  const u = updState(me);
+  if (!u.base) out.koerper = 'Start festhalten'; else if (u.due) out.koerper = 'Monats-Update fällig';
+  return out;
+}
 function draw(){
   const cur = monday(today()), sw = startWeek();
   if (S.week > cur) S.week = cur;
@@ -3254,7 +3381,13 @@ function draw(){
   const f = document.activeElement, fk = f?.dataset?.a ? [f.dataset.a, f.dataset.v] : null;
   const w = $('#who');
   if (S.me && S.auth === 'in'){ w.hidden = false; w.innerHTML = `${av(S.me)}${P[S.me].n}`; } else w.hidden = true;
-  for (const b of document.querySelectorAll('nav button')){ if (b.dataset.v === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }
+  const dots = tabDots();
+  for (const b of document.querySelectorAll('nav button')){
+    if (b.dataset.v === S.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    const d = dots[b.dataset.v] || '', t = d ? `, ${d}` : '', sp = b.querySelector('.nd');
+    b.classList.toggle('dot', !!d);
+    if (sp && sp.textContent !== t) sp.textContent = t;
+  }
   const [h, m] = VIEWS[S.tab];
   // Eingaben (Gewicht, Notiz am Tag) überstehen ein Neuzeichnen, auch wenn gerade Daten der anderen Person kommen
   const kin = [...document.querySelectorAll('#main input[id], #panel #d-note')].map(x => [x.id, x.value]);
@@ -3403,6 +3536,9 @@ document.addEventListener('click', e => {
     case 'done': markDone(v); break;
     case 'goal': openGoal(v); break;
     case 'gdel': deleteGoal(); break;
+    case 'gp': if (GPER[v]){ S.gp = v; render(); } break;
+    case 'wadd': if (S.me && S.zp === S.me && canWrite()){ openSheet({kind:'wadd'}); $('#w-v')?.focus(); } break;
+    case 'mtab': if (S.me && S.zp === S.me) openSheet({kind:'mtab'}); break;
     case 'gsave': saveGoal(); break;
     case 'gtype': goalSet(v, 'type'); break;
     case 'gmet': goalSet(v, 'm'); break;
