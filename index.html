@@ -1655,14 +1655,14 @@ function weekAvgs(p){
   for (const x of weightsOf(p)){ const w = monday(x.date), o = by.get(w) || {w, sum:0, n:0}; o.sum += x.v; o.n++; by.set(w, o); }
   return [...by.values()].sort((a, b) => a.w.localeCompare(b.w)).map(o => ({w:o.w, v:Math.round(o.sum / o.n * 10) / 10, n:o.n}));
 }
-// Aktueller Stand eines Messwerts: Gewicht als letzter Wochenschnitt, sonst der neueste Eintrag
+// Aktueller Stand eines Messwerts: immer der neueste Eintrag (auch beim Gewicht)
 function metricNow(p, k){
-  if (k === 'weight'){ const a = weekAvgs(p).at(-1); return a ? a.v : null; }
   const s = series(p, k).at(-1);
   return s ? s.v : null;
 }
+const dayLbl = s => { const d = parse(s); return `${d.getDate()}. ${MO[d.getMonth()]}`; };
 function series(p, k){
-  if (k === 'weight') return weekAvgs(p).map(a => ({date:a.w, v:a.v, n:a.n, l:`KW ${isoWeek(a.w)}`, long:`Woche ab ${fmtDate(a.w)}${a.n > 1 ? `, Schnitt aus ${a.n} Werten` : ''}`}));
+  if (k === 'weight') return weightsOf(p).map(x => ({date:x.date, v:x.v, l:dayLbl(x.date), long:fmtDate(x.date, true)}));
   const {base, months} = measures(p), out = [];
   if (base && num(base.v?.[k]) != null) out.push({date:base.date, v:base.v[k], l:'Start', long:`Start, ${fmtDate(base.date)}`});
   for (const m of months) if (num(m.v?.[k]) != null) out.push({date:m.date, v:m.v[k], l:MO[parse(m.date).getMonth()], long:monthLabel(m.month, true)});
@@ -3369,7 +3369,7 @@ function goalProg(p, x, months){
   const r = {ty, pct:null, exp, left, total, el:total ? Math.min(total, Math.max(1, daysBetween(from, t) + 1)) : 0, on:null, reached:false};
   if (ty === 'metric'){
     const m = metricOf(x.m), s0 = num(x.startV), tg = num(x.target), last = m ? series(p, m.k).at(-1) : null, cur = last ? last.v : null;
-    const src = !last ? '' : m.k === 'weight' ? `Wochenschnitt ab ${fmtDate(last.date)}` : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
+    const src = !last ? '' : m.k === 'weight' ? `Eintrag vom ${fmtDate(last.date)}` : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
     Object.assign(r, {m, s0, tg, cur, src});
     if (!m || tg == null || s0 == null || cur == null) return r;
     r.pct = s0 === tg ? (cur === tg ? 1 : 0) : Math.min(1, Math.max(0, (s0 - cur) / (s0 - tg)));
@@ -3535,7 +3535,7 @@ function heroKoerper(){
 }
 function mainKoerper(){
   if (!ready()) return loading();
-  const p = S.zp, can = p === S.me && canWrite(), {base, months} = measures(p), wa = weekAvgs(p);
+  const p = S.zp, can = p === S.me && canWrite(), {base, months} = measures(p), wa = weightsOf(p);
   if (!base && !months.length && !wa.length) return `<div class="card stack kwel" data-st><h2>Dein Körper im Blick</h2><p>Trag dein Gewicht ein, so oft du willst, und einmal im Monat Umfänge und drei Fotos. Beides geht oben über das Plus.</p></div>`;
 
   // Kacheln: aktueller Stand jedes Werts, zugleich Auswahl fürs Diagramm. Drei pro Reihe, die erste füllt Lücken
@@ -3551,7 +3551,7 @@ function mainKoerper(){
     return `<button class="kt2${i === 0 && wide ? ' w' + wide : ''}" data-a="metric" data-v="${x.k}" aria-pressed="${x.k === sel}" aria-label="${x.n} ${fmt(x.v)} ${x.u}${d == null ? '' : `, ${signed(d)} seit Start`}"><span class="k">${x.n}</span><span class="v">${fmt(x.v)}<small>${x.u}</small></span><span class="d${cls}">${d == null ? 'erster Wert' : `${signed(d)} ${x.u}`}</span></button>`;
   };
   const sm = metricOf(sel), fc = sm ? chartFc(p, sel) : null;
-  const chart = sm ? `<div class="card kchart" data-st><div class="kch"><b class="kht">${esc(sm.n)}</b><span>${sel === 'weight' ? 'Wochenschnitt' : 'Start und Monats-Updates'}${fc ? ' · gestrichelt: Prognose' : metricGoals(p, sel).length ? ' · gestrichelt: Ziel' : ''}</span></div><div class="chart" data-chart data-p="${p}" data-k="${sel}" data-c="m"></div><p class="cap" id="cap-m"></p></div>` : '';
+  const chart = sm ? `<div class="card kchart" data-st><div class="kch"><b class="kht">${esc(sm.n)}</b><span>${sel === 'weight' ? 'Jeder Eintrag' : 'Start und Monats-Updates'}${fc ? ' · gestrichelt: Prognose' : metricGoals(p, sel).length ? ' · gestrichelt: Ziel' : ''}</span></div><div class="chart" data-chart data-p="${p}" data-k="${sel}" data-c="m"></div><p class="cap" id="cap-m"></p></div>` : '';
 
   // Vorher und nachher: je Perspektive das erste und das neueste Foto
   const photos = PV.some(v => pvSeries(p, v.k).length) ? `<section class="sec" data-st><div class="kh"><h2>Vorher · Nachher</h2><span>erstes und neuestes</span></div><div class="vns" role="group" aria-label="Fotovergleich">${PV.map(v => cmpCard(p, v)).join('')}</div></section>` : '';
@@ -3609,7 +3609,8 @@ function kGoals(p){
   return out;
 }
 const kgName = (g, gs) => metricOf(g.m).n + (gs.filter(x => x.m === g.m).length > 1 ? ` · ${GPER[g.key].n}` : '');
-// Trend: lineare Regression. Gewicht über die letzten 8 Wochenschnitte, sonst über alle Messungen
+// Trend: lineare Regression. Gewicht über die Wochenschnitte der letzten 8 Wochen (einzelne Tage
+// schwanken um 1–2 kg, das würde das Tempo verfälschen), sonst über alle Messungen
 function trendOf(p, k){
   const wk = k === 'weight', from = addDays(monday(today()), -7 * 8);
   const pts = wk ? weekAvgs(p).filter(a => a.w >= from).map(a => ({t:parse(addDays(a.w, 3)).getTime(), v:a.v})) : series(p, k).map(q => ({t:parse(q.date).getTime(), v:q.v}));
@@ -3701,7 +3702,7 @@ function kPrev(p){
   return map;
 }
 function kMonthHTML(grp, edit, dl){
-  const sh = S.sheet, avg = grp.w.length ? Math.round(grp.w.reduce((s, v) => s + v, 0) / grp.w.length * 10) / 10 : null;
+  const sh = S.sheet, wl = grp.w.length ? grp.w.at(-1) : null;
   const ents = grp.ms.map(m => {
     const vals = MMET.filter(z => num(m.v?.[z.k]) != null).map(z => { const d = dl.get(`${m.id}|${z.k}`); return `<span class="kvv"><small>${z.n}</small><b>${fmt(m.v[z.k])}<i>${z.u}</i></b>${d != null ? `<em>${signed(d)}</em>` : ''}</span>`; }).join('');
     const pv = pvOf(m), used = Object.values(pv), all = (Array.isArray(m.photos) ? m.photos : []).filter(okId);
@@ -3711,7 +3712,7 @@ function kMonthHTML(grp, edit, dl){
     const cf = arm ? `<div class="kcf" role="alert"><p>Dieses Foto endgültig löschen? Das lässt sich nicht rückgängig machen.</p><div><button class="btn ghost" data-a="phno">Abbrechen</button><button class="btn arm" data-a="phyes">${I.trash}Löschen</button></div></div>` : '';
     return `<div class="kme"><p class="kmt"><b>${m.kind === 'base' ? 'Start' : 'Monats-Update'}</b>${fmtDate(m.date, true)}${edit ? `<button class="lk" data-a="kmeas" data-v="${esc(m.id)}">Werte ändern</button>` : ''}</p>${vals ? `<div class="kvs">${vals}</div>` : ''}${thumbs}${cf}${m.note ? `<p class="knote">„${esc(m.note)}“</p>` : ''}</div>`;
   }).join('');
-  return `<div class="card kmo"><div class="kmh"><h3>${monthLabel(grp.mo, true)}</h3>${avg != null ? `<span>Gewicht Ø <b>${fmt(avg)} kg</b> · ${grp.w.length}×</span>` : ''}</div>${ents}</div>`;
+  return `<div class="card kmo"><div class="kmh"><h3>${monthLabel(grp.mo, true)}</h3>${wl != null ? `<span>Gewicht zuletzt <b>${fmt(wl)} kg</b> · ${grp.w.length}×</span>` : ''}</div>${ents}</div>`;
 }
 function sheetKhist(){
   const p = S.me, gr = kMonths(p), dl = kPrev(p);
@@ -3863,7 +3864,7 @@ function sheetWadd(){
   <form id="wf" class="form" novalidate>
     <div class="wrow"><label class="fld"><span class="fl">Gewicht</span><span class="inp big"><input id="w-v" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="${last ? fmt(last.v) : '72,5'}"><em>kg</em></span></label>
     <label class="fld"><span class="fl">Datum</span><input type="date" class="big" id="w-d" value="${t}" max="${t}"></label></div>
-    <p class="hint" style="margin:0">${last ? `Zuletzt ${fmt(last.v)} kg am ${fmtDate(last.date)}. ` : ''}Am besten morgens nach dem Aufstehen. Gezählt wird der Wochenschnitt, der schwankt weniger als einzelne Tage.</p>
+    <p class="hint" style="margin:0">${last ? `Zuletzt ${fmt(last.v)} kg am ${fmtDate(last.date)}. ` : ''}Am besten morgens nach dem Aufstehen, dann sind die Werte gut vergleichbar.</p>
     <p class="warn" id="w-warn" role="alert" hidden></p>
     <div class="sh-f"><span class="sp"></span><button class="btn ghost" type="button" data-a="close">Abbrechen</button><button class="btn pri" type="submit">Eintragen</button></div>
   </form>`;
@@ -3908,20 +3909,36 @@ function delWeight(id){
   toast('Eintrag gelöscht');
 }
 
+// Glatte Kurve durch alle Punkte (Fritsch-Carlson): geht genau durch jeden Wert und
+// erfindet keine Spitzen zwischen zwei Messungen
+function monoPath(P){
+  const n = P.length, f = v => v.toFixed(1);
+  if (n < 3) return P.map((q, i) => `${i ? 'L' : 'M'}${f(q[0])},${f(q[1])}`).join('');
+  const dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++){ dx[i] = P[i + 1][0] - P[i][0]; m[i] = dx[i] ? (P[i + 1][1] - P[i][1]) / dx[i] : 0; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+  for (let i = 0; i < n - 1; i++){
+    if (!m[i]){ t[i] = 0; t[i + 1] = 0; continue; }
+    const a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b;
+    if (h > 9){ const k = 3 / Math.sqrt(h); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+  }
+  let d = `M${f(P[0][0])},${f(P[0][1])}`;
+  for (let i = 0; i < n - 1; i++){ const h = dx[i] / 3; d += `C${f(P[i][0] + h)},${f(P[i][1] + t[i] * h)} ${f(P[i + 1][0] - h)},${f(P[i + 1][1] - t[i + 1] * h)} ${f(P[i + 1][0])},${f(P[i + 1][1])}`; }
+  return d;
+}
 function nice(x){ const e = Math.pow(10, Math.floor(Math.log10(x))), f = x / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
 function drawCharts(){
   for (const el of document.querySelectorAll('[data-chart]')){
     const p = el.dataset.p, k = el.dataset.k, ck = el.dataset.c || 'm', m = METRICS.find(x => x.k === k), pts = series(p, k), W = el.clientWidth, H = 210;
     if (!W || !pts.length || !m) { el.innerHTML = ''; continue; }
     const L = 36, R = 12, T = 22, B = 28, wk = k === 'weight';
-    // Gewicht: Wochenschnitt in der Wochenmitte, einzelne Werte als kleine Punkte
-    const raw = wk ? weightsOf(p) : [];
-    const at = q => parse(wk ? addDays(q.date, 3) : q.date).getTime();
-    const xs = pts.map(at), rx = raw.map(q => parse(q.date).getTime());
-    const fc = ck === 'm' ? chartFc(p, k) : null, x0 = Math.min(...xs, ...rx), x1 = Math.max(...xs, ...rx, fc ? fc.t : -Infinity);
+    // Jeder Eintrag ist ein Punkt auf der Zeitachse (beim Gewicht jeder Wiege-Tag)
+    const xs = pts.map(q => parse(q.date).getTime());
+    const fc = ck === 'm' ? chartFc(p, k) : null, x0 = Math.min(...xs), x1 = Math.max(...xs, fc ? fc.t : -Infinity);
     const X = t => x1 === x0 ? L + (W - L - R) / 2 : L + 8 + (t - x0) / (x1 - x0) * (W - L - R - 16);
     const gl = metricGoals(p, k);
-    let y0 = Math.min(...pts.map(q => q.v), ...raw.map(q => q.v), ...gl.map(g => g.v)), y1 = Math.max(...pts.map(q => q.v), ...raw.map(q => q.v), ...gl.map(g => g.v));
+    let y0 = Math.min(...pts.map(q => q.v), ...gl.map(g => g.v)), y1 = Math.max(...pts.map(q => q.v), ...gl.map(g => g.v));
     const span = (y1 - y0) || Math.max(1, Math.abs(y1) * 0.04);
     y0 -= span * 0.3; y1 += span * 0.3;
     const step = nice((y1 - y0) / 3), g0 = Math.ceil(y0 / step);
@@ -3934,10 +3951,9 @@ function drawCharts(){
     }
     for (const g of gl){ const y = Y(g.v); s += `<line x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" style="stroke:var(--ink)" stroke-width="1.5" stroke-dasharray="6 5" opacity=".55"/><text x="${fc ? L + 4 : W - R}" y="${(fc && fc.v > pts.at(-1).v ? y + 16 : y - 6).toFixed(1)}" text-anchor="${fc ? 'start' : 'end'}" style="fill:var(--ink2);font-size:12px;font-weight:700">${gl.length > 1 ? GPER[g.key].n : 'Ziel'} ${fmt(g.v)}</text>`; }
     const cur = ck === 'w' ? S.ptw : S.pt, n = pts.length, sel = cur != null && cur < n ? cur : n - 1;
-    for (const q of raw) s += `<circle cx="${X(parse(q.date).getTime()).toFixed(1)}" cy="${Y(q.v).toFixed(1)}" r="2.5" style="fill:${c}" opacity=".35"/>`;
     if (pts[0].l === 'Start' && n > 1){ const y = Y(pts[0].v).toFixed(1); s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" style="stroke:var(--mute)" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>`; }
     if (n > 1){
-      const d = pts.map((q, i) => `${i ? 'L' : 'M'}${X(xs[i]).toFixed(1)},${Y(q.v).toFixed(1)}`).join('');
+      const d = monoPath(pts.map((q, i) => [X(xs[i]), Y(q.v)]));
       s += `<path d="${d}L${X(xs[n - 1]).toFixed(1)},${H - B}L${X(xs[0]).toFixed(1)},${H - B}Z" fill="url(#${gid})"/>`;
       s += `<path d="${d}" style="stroke:${c}" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
     }
@@ -3950,20 +3966,30 @@ function drawCharts(){
     // Achsenbeschriftung: die letzte immer, davor nur so viele, dass sich nichts überlappt
     const lab = new Set(), lastX = n ? X(xs[n - 1]) : 0;
     for (let i = 0, px = -1e9; i < n; i++){ const x = X(xs[i]); if (i === n - 1 || (x - px >= 54 && lastX - x >= 54)){ lab.add(i); px = x; } }
+    // Viele Einträge dicht beieinander (z. B. tägliches Wiegen): kleinere Punkte, damit die Linie lesbar bleibt
+    const gap = n > 1 ? (X(xs[n - 1]) - X(xs[0])) / (n - 1) : 99, pr = gap >= 16 ? 4.5 : gap >= 7 ? 2.5 : 0;
+    let hit = '';
     pts.forEach((q, i) => {
       const x = X(xs[i]), y = Y(q.v), on = i === sel;
       if (lab.has(i)){
         const anc = n > 1 && i === 0 ? 'start' : n > 1 && i === n - 1 && !fc ? 'end' : 'middle';
         s += `<text x="${(anc === 'start' ? x - 6 : anc === 'end' ? x + 6 : x).toFixed(1)}" y="${H - 6}" text-anchor="${anc}" style="fill:var(--mute);font-size:12px">${esc(q.l)}</text>`;
       }
-      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 6 : 4.5}" style="fill:${on ? c : 'var(--card)'};stroke:${c}" stroke-width="2.5"/>`;
-      const below = [pts[i-1], pts[i+1]].some(o => o && o.v > q.v);
-      if (on) s += `<text x="${(n > 1 && i === n - 1 ? x - 10 : n > 1 && i === 0 ? x + 10 : x).toFixed(1)}" y="${(below ? y + 24 : y - 13).toFixed(1)}" text-anchor="${n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle'}" style="fill:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500">${fmt(q.v)} ${m.u}</text>`;
-      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent" data-a="pt" data-v="${i}" data-c="${ck}" style="cursor:pointer"><title>${esc(q.long)}: ${fmt(q.v)} ${m.u}</title></circle>`;
+      if (on || pr >= 4 || i === n - 1) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on ? 6 : 4.5}" style="fill:${on ? c : 'var(--card)'};stroke:${c}" stroke-width="2.5"/>`;
+      else if (pr) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr}" style="fill:${c}"/>`;
+      // Wert-Text dorthin, wo die Linie nicht verläuft: liegt die Linie unter dem Text höher, kommt er nach unten
+      const ax = n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle', lw = 70, lx0 = ax === 'end' ? x - 10 - lw : ax === 'start' ? x + 10 : x - lw / 2;
+      const near = pts.filter((o, j) => j !== i && X(xs[j]) >= lx0 - 6 && X(xs[j]) <= lx0 + lw + 6);
+      const below = near.length ? near.reduce((t, o) => t + o.v, 0) / near.length > q.v : false;
+      if (on) s += `<text x="${(n > 1 && i === n - 1 ? x - 10 : n > 1 && i === 0 ? x + 10 : x).toFixed(1)}" y="${(below ? Math.min(y + 24, H - B - 4) : y - 13).toFixed(1)}" text-anchor="${n > 1 && i === n - 1 ? 'end' : n > 1 && i === 0 ? 'start' : 'middle'}" style="fill:var(--ink);font-family:var(--serif);font-size:15px;font-weight:500">${fmt(q.v)} ${m.u}</text>`;
+      // Tippfläche: ein Streifen bis zur Mitte der Nachbarpunkte, so trifft man auch dichte Punkte
+      const xl = i ? (X(xs[i - 1]) + x) / 2 : L, xr = i < n - 1 ? (x + X(xs[i + 1])) / 2 : W - R;
+      hit += `<rect x="${xl.toFixed(1)}" y="${T}" width="${Math.max(1, xr - xl).toFixed(1)}" height="${H - T}" fill="transparent" data-a="pt" data-v="${i}" data-c="${ck}" style="cursor:pointer"><title>${esc(q.long)}: ${fmt(q.v)} ${m.u}</title></rect>`;
     });
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf${wk ? ', Wochenschnitt' : ''}${gl.length ? `, Ziel ${gl.map(g => fmt(g.v)).join(' und ')} ${m.u}` : ''}">${s}</svg>`;
+    s += hit;
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.n)} im Verlauf${gl.length ? `, Ziel ${gl.map(g => fmt(g.v)).join(' und ')} ${m.u}` : ''}">${s}</svg>`;
     const cap = $(`#cap-${ck}`);
-    if (cap){ const q = pts[sel], b = pts[0]; cap.innerHTML = `<b>${esc(q.long)}:</b> ${wk ? 'Ø ' : ''}${fmt(q.v)} ${m.u}` + (sel > 0 && (b.l === 'Start' || wk) ? `, ${signed(Math.round((q.v - b.v) * 10) / 10)} ${m.u} seit ${wk ? 'der ersten Woche' : 'Start'}` : ''); }
+    if (cap){ const q = pts[sel], b = pts[0]; cap.innerHTML = `<b>${esc(q.long)}:</b> ${fmt(q.v)} ${m.u}` + (sel > 0 && (b.l === 'Start' || wk) ? `, ${signed(Math.round((q.v - b.v) * 10) / 10)} ${m.u} seit ${wk ? 'dem ersten Eintrag' : 'Start'}` : ''); }
   }
 }
 
@@ -3996,12 +4022,12 @@ function sheetGoal(){
   const sh = S.sheet, p = sh.p, per = GPER[sh.key], x = sh.d, ty = x.type, m = metricOf(x.m), now = m ? metricNow(p, m.k) : null;
   let body = '';
   if (ty === 'metric'){
-    const last = series(p, m.k).at(-1), src = !last ? '' : m.k === 'weight' ? 'Wochenschnitt deiner Einträge' : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
+    const last = series(p, m.k).at(-1), src = !last ? '' : m.k === 'weight' ? `Eintrag vom ${fmtDate(last.date)}` : last.l === 'Start' ? `Start vom ${fmtDate(last.date)}` : `Monats-Update vom ${fmtDate(last.date)}`;
     body = `<label class="fld"><span class="fl">Ziel in deinen Worten (optional)</span><textarea id="g-text" maxlength="300" placeholder="${m.k === 'weight' ? 'z. B. Fitter in den Sommer' : 'z. B. Beinmuskulatur stärken'}">${esc(x.text)}</textarea></label>
       <div class="fld"><span class="fl">Gemessen an</span><div class="chips" role="group" aria-label="Gemessen an">${METRICS.map(mm => `<button type="button" class="chip" data-a="gmet" data-v="${mm.k}" aria-pressed="${mm.k === x.m}">${mm.n}</button>`).join('')}</div></div>
       <div class="fields"><label class="fld"><span class="fl">Startwert</span><span class="inp"><input id="g-start" inputmode="decimal" autocomplete="off" value="${esc(x.startV)}" placeholder="${now != null ? fmt(now) : '–'}"><em>${m.u}</em></span></label>
       <label class="fld"><span class="fl">Zielwert</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="–"><em>${m.u}</em></span></label></div>
-      <p class="note gnote">${I.leaf}<span>Der Balken füllt sich von selbst mit deinen Werten aus „Körper“: ${m.k === 'weight' ? 'beim Gewicht mit dem Wochenschnitt deiner Einträge' : `${esc(m.n)} aus deinen Monats-Updates`}. ${now != null ? `Aktuell ${fmt(now)} ${m.u} (${esc(src)}). Lässt du den Startwert leer, gilt dieser Wert.` : `Für ${esc(m.n)} gibt es noch keinen Wert. Trag den Startwert hier ein und miss ${esc(m.n)} beim nächsten Monats-Update.`}${x.text.trim() ? '' : ` Ohne eigenen Text heißt das Ziel „${esc(m.n)} auf … ${m.u}“.`}</span></p>`;
+      <p class="note gnote">${I.leaf}<span>Der Balken füllt sich von selbst mit deinen Werten aus „Körper“: ${m.k === 'weight' ? 'beim Gewicht mit deinem neuesten Eintrag' : `${esc(m.n)} aus deinen Monats-Updates`}. ${now != null ? `Aktuell ${fmt(now)} ${m.u} (${esc(src)}). Lässt du den Startwert leer, gilt dieser Wert.` : `Für ${esc(m.n)} gibt es noch keinen Wert. Trag den Startwert hier ein und miss ${esc(m.n)} beim nächsten Monats-Update.`}${x.text.trim() ? '' : ` Ohne eigenen Text heißt das Ziel „${esc(m.n)} auf … ${m.u}“.`}</span></p>`;
   } else if (ty === 'points'){
     body = `<label class="fld"><span class="fl">Punkte pro Woche im Schnitt</span><span class="inp"><input id="g-target" inputmode="decimal" autocomplete="off" value="${esc(x.target)}" placeholder="${baseTh(monday(today())).win}"><em>Punkte</em></span></label>
       <p class="hint" style="margin:0">Die Säulen zeigen deine Wochen ab dem Speichern, die Linie dein Ziel. Ganze Pausenwochen zählen nicht mit.</p>
