@@ -1159,6 +1159,21 @@ html.shon,html.shon body{background:#000}
 #qbar{padding:0 4px}
 .tag.gd{background:var(--goldbg);color:var(--goldt)}
 .qb .qh+button{margin-left:auto}
+/* Titelleiste hat dieselbe Farbe wie der Statusbereich von iOS, so wirken beide wie eine Leiste */
+#tbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 .5px 0 var(--line2)}
+/* Einklappbare Bereiche */
+.disc{display:flex;align-items:center;gap:10px;width:100%;padding:0;background:none;color:inherit;text-align:left;min-height:44px}
+.disc h3{margin:0;flex:1}
+.disc .ds{font-size:15px;color:var(--mute);white-space:nowrap}
+.disc .i{width:16px;height:16px;color:var(--mute);transition:transform 220ms var(--ease)}
+.disc[aria-expanded=true] .i{transform:rotate(90deg)}
+.disc-b{padding-top:4px}
+.trt{display:inline-flex;align-items:center;gap:4px}
+.trt .i{width:14px;height:14px;transform:rotate(90deg);transition:transform 220ms var(--ease)}
+.trt[aria-expanded=true] .i{transform:rotate(-90deg)}
+.troh{margin:-4px 0 10px}
+.note>.lk{flex:none}
+html.shon #tbar{visibility:hidden}
 /* Sheet-Kopf bleibt beim Scrollen stehen und ist die Griffzone zum Herunterziehen */
 .panel{padding-top:0}
 .panel::before{display:none}
@@ -2223,6 +2238,7 @@ async function pushForget(){
 async function pushPref(k, on){
   if (!sb || !S.uid) return;
   const prefs = {...S.push.prefs, [k]:on}; S.push.prefs = prefs;
+  const ds = $('#nts .ds'); if (ds) ds.textContent = ntsSum(pushState());
   let error = null;
   try { ({error} = await sb.from('push_prefs').upsert({user_id:S.uid, prefs, updated_at:new Date().toISOString()}, {onConflict:'user_id'})); } catch (e){ error = e; }
   if (error){ toast(isNet(error) ? 'Keine Verbindung. Die Einstellung wurde nicht gespeichert.' : 'Die Einstellung konnte nicht gespeichert werden.'); pushSync(); }
@@ -2261,10 +2277,19 @@ async function pushTest(){
   } catch (e){ txt = isNet(e) ? 'Keine Verbindung.' : 'Der Test hat nicht geklappt. Ist das Skript 3-push.sql in Supabase ausgeführt?'; }
   S.push.busy = false; S.push.ok = ok; S.push.msg = txt; paintNts();
 }
+// Mitteilungen sind eingeklappt, eine Zeile zeigt den Stand, Tippen klappt die Einstellungen auf
+function ntsSum(st){
+  const kinds = pushKinds(), on = kinds.filter(([k]) => k === 'wiegen' ? S.push.prefs[k] === true : S.push.prefs[k] !== false).length;
+  return {home:'Nur vom Home-Bildschirm', unsupported:'Nicht verfügbar', denied:'Blockiert', off:'Aus'}[st] || `Ein · ${on} von ${kinds.length}`;
+}
 function ntsSec(){
-  const st = pushState(), busy = S.push.busy ? ' disabled' : '';
+  const st = pushState(), open = !!S.ntsOpen || !!S.push.msg;
+  return `<button class="disc" type="button" data-a="ntsopen" aria-expanded="${open}" aria-controls="nts-b"><h3>Mitteilungen</h3><span class="ds">${ntsSum(st)}</span>${I.r}</button><div class="disc-b" id="nts-b"${open ? '' : ' hidden'}>${ntsBody(st)}</div>`;
+}
+function ntsBody(st){
+  const busy = S.push.busy ? ' disabled' : '';
   const msg = S.push.msg ? `<p class="warn${S.push.ok ? ' ok' : ''}" id="n-warn" role="status">${esc(S.push.msg)}</p>` : '';
-  const h = '<h3>Mitteilungen</h3>';
+  const h = '';
   if (st === 'home') return h + '<p class="hint">Mitteilungen gehen auf dem iPhone nur, wenn du forme vom Home-Bildschirm aus öffnest.</p>';
   if (st === 'unsupported') return h + '<p class="hint">Dieser Browser kann keine Mitteilungen empfangen.</p>';
   if (st === 'denied') return h + `<p class="hint">Mitteilungen sind für forme ausgeschaltet. ${IOS ? 'Erlauben kannst du sie in den iPhone-Einstellungen unter Mitteilungen → forme.' : 'Erlauben kannst du sie in den Website-Einstellungen deines Browsers.'}</p>`;
@@ -2823,9 +2848,13 @@ function mainTab(){
     ${row('Punkte', 'pts')}${row('Wochensiege', 'wins')}${row('Überraschungen', 'rew')}${row('Strafen', 'pen')}${row('Längste Serie', 'best')}</div>
     <button class="note duo" data-a="stk" data-v="${me}">${I.flame}<span>Gemeinsame Serie: <b>${wochenN(duo.n)}</b>${duo.best > duo.n ? ` · Rekord ${wochenN(duo.best)}` : ''}</span><span class="lk">Details</span></button></section>`;
   // Trophäen
-  const tr = trophies(me), fresh = troFresh(me, tr), done = tr.filter(x => x.done).length;
-  const tro = `<section class="sec" data-st><div class="sh2"><h2>Trophäen</h2><span class="meta">${done} von ${tr.length}</span></div>
-    <div class="tro">${tr.map(x => troCard(x, fresh.has(x.k))).join('')}</div>
+  const tr = trophies(me), fresh = troFresh(me, tr), done = tr.filter(x => x.done).length, open = ls.get('forme_tro_open') === '1';
+  // Eingeklappt: neue Trophäen zuerst, dann die, die am nächsten dran sind
+  const frac = x => x.cur / x.goal;
+  const shown = open ? tr : [...tr.filter(x => fresh.has(x.k)), ...tr.filter(x => !x.done && !fresh.has(x.k)).sort((a, b) => frac(b) - frac(a)), ...tr.filter(x => x.done && !fresh.has(x.k))].slice(0, 3);
+  const tro = `<section class="sec" data-st><div class="sh2"><h2>Trophäen</h2><button class="lk trt" data-a="troall" aria-expanded="${open}" aria-controls="tro-g">${open ? 'Weniger' : `Alle ${tr.length}`}${I.r}</button></div>
+    <p class="hint troh">${done} von ${tr.length} geschafft${open ? '' : fresh.size && done < tr.length ? ' · neu und als Nächstes' : fresh.size ? ' · neu' : done < tr.length ? ' · als Nächstes' : ''}</p>
+    <div class="tro" id="tro-g">${shown.map(x => troCard(x, fresh.has(x.k))).join('')}</div>
     <button class="btn out wide trob" data-a="tro" data-v="${other}">${av(other, 'sm')}${esc(gen(other))} Trophäen ansehen</button></section>`;
   return chart + bil + tro;
 }
@@ -4647,6 +4676,14 @@ document.addEventListener('click', e => {
     case 'info': openSheet({kind:'info', v}); break;
     case 'qlog': quickLog(v); break;
     case 'tro': if (P[v] && ready()) openSheet({kind:'tro', p:v}); break;
+    case 'troall': {
+      const open = ls.get('forme_tro_open') !== '1', y = scrollY;
+      ls.set('forme_tro_open', open ? '1' : '0'); render(); scrollTo(0, y);
+      if (open && !RM) [...document.querySelectorAll('#tro-g .tr')].slice(3).forEach((el, i) => el.animate([{opacity:0, transform:'translateY(6px)'}, {opacity:1, transform:'none'}], {duration:260, delay:i * 18, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'}));
+      if (!open){ const g = $('#tro-g'); if (g && g.getBoundingClientRect().top < 60) g.closest('.sec').scrollIntoView({block:'start', behavior:RM ? 'auto' : 'smooth'}); }
+      $('[data-a=troall]')?.focus({preventScroll:true});
+      break;
+    }
     case 'trinfo': { const x = trophies(S.me).find(z => z.k === v); if (x) toast(x.done ? `${x.n}: ${x.d}` : `${x.d} Stand: ${x.cur} von ${x.goal}`); break; }
     case 'weeks': if (ready()) openSheet({kind:'weeks'}); break;
     case 'kall': S.kAll = !S.kAll; render(); break;
@@ -4662,8 +4699,15 @@ document.addEventListener('click', e => {
     case 'day': if (v <= today() && S.me && S.auth === 'in') openSheet({kind:'day', d:v, p:S.me}); break;
     case 'tog': toggleSport(v); break;
     case 'close': closeSheet(); break;
-    case 'who': if (S.auth === 'in'){ S.push.msg = ''; openSheet({kind:'acct'}); pushSync(); } break;
+    case 'who': if (S.auth === 'in'){ S.push.msg = ''; S.ntsOpen = false; openSheet({kind:'acct'}); pushSync(); } break;
     case 'pushon': pushOn(); break;
+    case 'ntsopen': {
+      S.ntsOpen = !(S.ntsOpen || S.push.msg); if (!S.ntsOpen) S.push.msg = '';
+      paintNts();
+      const b = $('#nts-b'); if (S.ntsOpen && b && !RM) b.animate([{opacity:0, transform:'translateY(-4px)'}, {opacity:1, transform:'none'}], {duration:220, easing:'cubic-bezier(.22,1,.36,1)'});
+      $('[data-a=ntsopen]')?.focus({preventScroll:true});
+      break;
+    }
     case 'pushoff': pushOff(); break;
     case 'pushtest': pushTest(); break;
     case 'logout': logout(); break;
