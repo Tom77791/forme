@@ -1173,6 +1173,7 @@ html.shon,html.shon body{background:#000}
 .trt[aria-expanded=true] .i{transform:rotate(-90deg)}
 .troh{margin:-4px 0 10px}
 .note>.lk{flex:none}
+.spw{color:#D9581E}
 /* Ziele: Farbe kommt von der Person (Tom grün, Maria orange), der Rest bleibt ruhig */
 .goals.t{--pc:var(--grline);--pt:var(--grtext);--ps:var(--grsoft)}
 .goals.m{--pc:var(--or);--pt:var(--ortext);--ps:var(--orsoft)}
@@ -4712,7 +4713,8 @@ function introLogin(el){
   const a = sw.getBoundingClientRect(), b = target.getBoundingClientRect();
   const sc = b.width / a.width, dx = b.left - a.left, dy = b.top - a.top;
   for (const x of splash.querySelectorAll('.spl, .spm')) x.animate([{opacity:0}], {duration:220, fill:'forwards'});
-  sw.animate([{transform:'translate(0,0) scale(1)'}, {transform:`translate(${dx}px,${dy}px) scale(${sc})`}], {duration:760, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'});
+  const c0 = getComputedStyle(sw).color, c1 = getComputedStyle(target).color;
+  sw.animate([{transform:'translate(0,0) scale(1)', color:c0}, {transform:`translate(${dx}px,${dy}px) scale(${sc})`, color:c1}], {duration:760, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'});
   target.style.opacity = '0';
   const ease = 'cubic-bezier(.2,.8,.2,1)';
   const els = [...el.querySelectorAll('.pin > :not(.word):not(form), .pin form > *, .lkc > :not(.word)')];
