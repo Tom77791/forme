@@ -1173,6 +1173,69 @@ html.shon,html.shon body{background:#000}
 .trt[aria-expanded=true] .i{transform:rotate(-90deg)}
 .troh{margin:-4px 0 10px}
 .note>.lk{flex:none}
+/* Ziele: Farbe kommt von der Person (Tom grün, Maria orange), der Rest bleibt ruhig */
+.goals.t{--pc:var(--grline);--pt:var(--grtext);--ps:var(--grsoft)}
+.goals.m{--pc:var(--or);--pt:var(--ortext);--ps:var(--orsoft)}
+.goals{--pm:var(--ps);--ab:var(--well)}
+@supports (color:color-mix(in srgb,red 50%,blue)){.goals{--pm:color-mix(in srgb,var(--pc) 34%,transparent);--ab:color-mix(in srgb,var(--amber) 15%,transparent)}}
+.gsum2{border-radius:22px;padding:18px 16px 6px;background:var(--card)}
+.gs-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.gs-k{font-size:13px;line-height:18px;font-weight:400;color:var(--mute);margin:0}
+.gs-n{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.gs-n b{font-family:var(--round);font-size:44px;line-height:48px;font-weight:600;letter-spacing:-.02em}
+.gs-n b.gs-w{font-family:var(--sans);font-size:24px;line-height:30px;letter-spacing:-.01em}
+.gs-n span{font-size:17px;color:var(--ink2)}
+.gs-pc{font-family:var(--round);font-size:13px;color:var(--mute);padding-bottom:9px;white-space:nowrap}
+.gs-t{height:6px;border-radius:3px;background:var(--fill2);margin-top:10px;overflow:hidden}
+.gs-t i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.gs-rows{margin-top:16px;padding-top:4px;border-top:.5px solid var(--line)}
+.gs-r{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:56px;padding:4px 0;text-align:left;color:inherit;border-radius:12px}
+.gs-ic{width:32px;height:32px;border-radius:50%;background:var(--ps);color:var(--pt);display:grid;place-items:center}
+.gs-ic .i{width:16px;height:16px}
+.gs-m{display:flex;flex-direction:column;gap:7px;min-width:0}
+.gs-l{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.gs-l b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gs-l span{font-family:var(--round);font-size:13px;color:var(--ink2);white-space:nowrap}
+.gs-b{position:relative;display:block;height:6px;border-radius:3px;background:var(--fill2)}
+.gs-b i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--pc)}
+.gs-b.tm i{background:var(--mute)}
+.gs-b b{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.gs-s{font-size:13px;font-weight:600;min-width:76px;text-align:right;white-space:nowrap}
+.gs-s.on{color:var(--ink)}.gs-s.off{color:var(--amber)}.gs-s.n{color:var(--mute)}
+.gs-hint{font-size:12px;line-height:16px;color:var(--mute);margin:4px 0 10px}
+.goals .gtag2{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:15px;font-weight:600;color:var(--pt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goals .gtag2 .i{width:17px;height:17px;flex:none}
+.goals .gst2{margin-left:auto;height:28px;padding:0 10px;border-radius:14px;background:var(--well);display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;flex:none}
+.goals .gst2 .i{width:14px;height:14px;flex:none}
+.goals .gst2.on .i{color:var(--pc)}
+.goals .gst2.off{background:var(--ab);color:var(--amber)}
+.goals .gih .gst2+.ged{margin-left:0}
+.goals .gbig{display:flex;align-items:baseline;gap:6px;margin-top:10px}
+.goals .gbig b{font-family:var(--round);font-size:40px;line-height:44px;font-weight:600;letter-spacing:-.02em}
+.goals .gbig span{font-size:15px;color:var(--ink2)}
+.goals .gbig .gnow{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.goals .gbig .gnow b{font-size:13px;line-height:inherit;letter-spacing:0;color:var(--ink)}
+.goals .goal .gbar{height:8px;margin-top:12px;background:var(--fill2)}
+.goals .goal .gbar i{background:var(--pc)}
+.goals .goal .gbar b{top:-5px;bottom:-5px;background:var(--ink);opacity:1}
+.goals .goal .gbar.gtime{height:6px}
+.goals .goal .gbar.gtime i{background:var(--mute)}
+.goals .goal p.gplan{font-size:15px;line-height:21px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-top:12px;white-space:normal}
+.goals .gplan b{font-weight:600}
+.goals .gplan .gp{color:var(--pt)}
+.goals .gplan .ga{color:var(--amber)}
+.goals .goal .gcols{height:72px;margin-top:14px;border-bottom:0}
+.goals .goal .gcols i{background:var(--pm)}
+.goals .goal .gcols i.ok{background:var(--pc)}
+.goals .goal .gcols i.cur{background:transparent;border-color:var(--pc)}
+.goals .gcl{display:flex;gap:4px;padding-right:30px;margin-top:6px}
+.goals .gcl span{flex:1;max-width:24px;text-align:center;font-family:var(--round);font-size:10px;line-height:14px;color:var(--mute);white-space:nowrap}
+.goals .gcl span.cur{color:var(--ink);font-weight:600}
+.goals .goal .gseg i.on{background:var(--pc)}
+.goals .goal .gsteps [aria-pressed=true] .bx{background:var(--pc);border-color:var(--pc)}
+.goals .goal .gsteps .bx .ck{stroke:light-dark(#fff,#000)}
+@media (hover:hover) and (pointer:fine){.gs-r:hover{background:var(--sel)}}
+.gs-r:active{background:var(--sel)}
 html.shon #tbar{visibility:hidden}
 /* Sheet-Kopf bleibt beim Scrollen stehen und ist die Griffzone zum Herunterziehen */
 .panel{padding-top:0}
@@ -3427,6 +3490,27 @@ function goalStat(x, r){
   if (r.on == null) return null;
   return {t:r.on ? 'im Plan' : 'hinter dem Plan', on:r.on};
 }
+const gpc = v => `${(Math.min(1, Math.max(0, v)) * 100).toFixed(1)}%`;
+// Symbol je Zielart: Waage fürs Gewicht, Maßband für andere Messwerte, Stern für Punkte, Fahne für eigene Ziele
+const goalIc = (x, r) => r.ty === 'metric' ? (r.m?.k === 'weight' ? I.scale : I.ruler) : r.ty === 'points' ? I.star : I.flag;
+function goalChip(st){
+  if (!st) return '';
+  const ok = st.on, t = st.t === 'Erreicht' ? 'Erreicht' : st.t === 'im Plan' ? 'Im Plan' : st.t === 'hinter dem Plan' ? 'Hinter dem Plan' : 'Zieldatum vorbei';
+  return `<span class="gst2 ${ok ? 'on' : 'off'}">${ok ? I.ok : I.timer}${t}</span>`;
+}
+// Eine Zeile im Überblick: Fortschritt in der Farbe der Person, Strich = Stand laut Plan
+function goalRow(x, r, st, i){
+  const done = !!x.done || r.reached, name = r.ty === 'metric' && r.m ? r.m.n : r.ty === 'points' ? 'Punkte' : goalText(x);
+  let val = '', w = null, tm = false;
+  if (r.ty === 'points'){ if (r.avg != null){ val = `Ø ${fmt(r.avg)} von ${fmt(r.tg)}`; w = r.pct; } else val = 'erste Woche'; }
+  else if (r.ty === 'metric'){ if (r.pct != null){ val = `${Math.round(r.pct * 100)} %`; w = r.pct; } else val = 'noch kein Wert'; }
+  else if (r.steps?.length){ val = `${r.n} von ${r.steps.length}`; w = r.pct; }
+  else if (isDate(x.due) && r.total){ val = r.left < 0 ? 'vorbei' : `Tag ${r.el}`; w = r.el / r.total; tm = true; }
+  if (done) w = 1;
+  const tick = !done && !tm && w != null && r.exp != null && r.ty !== 'points' ? `<b style="left:${gpc(r.exp)}"></b>` : '';
+  const sv = !st ? ['n', 'Offen'] : st.t === 'Erreicht' ? ['on', 'Erreicht'] : st.t === 'im Plan' ? ['on', 'Im Plan'] : st.t === 'hinter dem Plan' ? ['off', 'Hinter Plan'] : ['off', 'Vorbei'];
+  return `<button class="gs-r" data-a="gjump" data-v="${i}" aria-label="${esc(`${name}: ${val}, ${sv[1]}`)}"><span class="gs-ic" aria-hidden="true">${goalIc(x, r)}</span><span class="gs-m" aria-hidden="true"><span class="gs-l"><b>${esc(name)}</b><span>${val}</span></span><span class="gs-b${tm ? ' tm' : ''}">${w != null ? `<i style="width:${gpc(w)}"></i>` : ''}${tick}</span></span><span class="gs-s ${sv[0]}" aria-hidden="true">${sv[1]}</span></button>`;
+}
 function goalViz(p, x, r, key, i){
   const own = p === S.me && canWrite(), done = !!x.done || r.reached;
   const st = goalStat(x, r), pc = v => `${(Math.min(1, Math.max(0, v)) * 100).toFixed(1)}%`;
@@ -3441,9 +3525,18 @@ function goalViz(p, x, r, key, i){
     if (s0 == null || cur == null) return `<div class="gbar"></div><div class="gends"><span>${s0 != null ? fmt(s0) + u : 'Start offen'}</span><span>Ziel ${fmt(tg)}${u}</span></div>${src}`;
     const rest = Math.round(Math.abs(tg - cur) * 10) / 10, w = done ? 1 : r.pct;
     const lbl = `${m.n}: Start ${fmt(s0)}, jetzt ${fmt(cur)}, Ziel ${fmt(tg)}${u}. ${Math.round(r.pct * 100)} Prozent geschafft${st ? ', ' + st.t : ''}`;
-    return `<div class="gbar" role="img" aria-label="${esc(lbl)}"><i style="width:${pc(w)}"></i>${mark}</div>
-      <div class="gends" aria-hidden="true"><span>${fmt(s0)}${u}</span><span>${fmt(tg)}${u}</span></div>
-      ${foot(`jetzt <b>${fmt(cur)}${u}</b>${r.reached ? '' : ` · noch ${fmt(rest)}${u}`}`)}${src}`;
+    const big = r.reached ? `<div class="gbig"><b>${fmt(cur)}</b><span>${esc(m.u)} erreicht</span></div>`
+      : `<div class="gbig"><b>${fmt(rest)}</b><span>${esc(m.u)} noch</span><span class="gnow">jetzt <b>${fmt(cur)}${u}</b></span></div>`;
+    // Wo du laut Plan heute wärst, und wie weit du davor oder dahinter liegst
+    let plan = '';
+    if (!done && r.exp != null && s0 !== tg){
+      const pv = Math.round((s0 + (tg - s0) * r.exp) * 10) / 10, ahead = Math.round((cur - pv) * Math.sign(tg - s0) * 10) / 10;
+      const tail = ahead >= 0.1 ? `Du bist <b class="gp">${fmt(ahead)}${u} voraus</b>.` : ahead <= -0.1 && !r.on ? `Du liegst <b class="ga">${fmt(-ahead)}${u} zurück</b>.` : 'Du liegst im Plan.';
+      plan = `<p class="gplan">Laut Plan wärst du heute bei ${fmt(pv)}${u}. ${tail}</p>`;
+    }
+    return `${big}<div class="gbar" role="img" aria-label="${esc(lbl)}"><i style="width:${pc(w)}"></i>${mark}</div>
+      <div class="gends" aria-hidden="true"><span>Start ${fmt(s0)}${u}</span><span>Ziel ${fmt(tg)}${u}</span></div>
+      ${plan}${src}`;
   }
 
   if (r.ty === 'points'){
@@ -3451,10 +3544,15 @@ function goalViz(p, x, r, key, i){
     const cols = [...(r.weeks || []).slice(r.cur ? -9 : -10), ...(r.cur ? [r.cur] : [])];
     const max = Math.max(tg * 1.35, ...cols.map(z => z.pts), 1);
     const bars = cols.map(z => `<i class="${z.cur ? 'cur' : z.ok ? 'ok' : ''}" style="height:${Math.max(z.pts ? 7 : 3, z.pts / max * 100).toFixed(1)}%"></i>`).join('');
-    const n = r.weeks?.length || 0;
+    const labs = cols.map(z => `<span${z.cur ? ' class="cur"' : ''}>${z.cur ? 'jetzt' : isoWeek(z.w)}</span>`).join('');
+    const n = r.weeks?.length || 0, pw = v => v === 1 ? 'Punkt' : 'Punkte';
     const lbl = n ? `Im Schnitt ${fmt(r.avg)} von ${fmt(tg)} Punkten pro Woche, ${r.hit} von ${n} ${n === 1 ? 'Woche' : 'Wochen'} geschafft${st ? ', ' + st.t : ''}` : `Ziel ${fmt(tg)} Punkte pro Woche, die erste Woche läuft`;
-    return `<div class="gcols" role="img" aria-label="${esc(lbl)}"><span class="gtl" style="bottom:${pc(tg / max)}"><em>${fmt(tg)}</em></span>${bars || '<i class="cur" style="height:3%"></i>'}</div>
-      ${foot(n ? `Ø <b>${fmt(r.avg)}</b> von ${fmt(tg)} · ${r.hit} von ${n} ${n === 1 ? 'Woche' : 'Wochen'} geschafft` : r.cur ? `Die erste Woche läuft · bisher <b>${fmt(r.cur.pts)}</b> ${r.cur.pts === 1 ? 'Punkt' : 'Punkte'}` : 'Die erste Woche läuft')}`;
+    const big = n ? `<div class="gbig"><b>${fmt(r.avg)}</b><span>Ø pro Woche</span><span class="gnow">Ziel <b>${fmt(tg)}</b></span></div>`
+      : `<div class="gbig"><b>${fmt(r.cur?.pts || 0)}</b><span>bisher diese Woche</span><span class="gnow">Ziel <b>${fmt(tg)}</b></span></div>`;
+    const gap = n ? Math.round(Math.abs(tg - r.avg) * 10) / 10 : 0;
+    const plan = !n ? 'Die erste Woche läuft.' : `${r.hit} von ${n} ${n === 1 ? 'Woche' : 'Wochen'} geschafft. ${r.avg < tg ? `Im Schnitt fehlen dir <b class="ga">${fmt(gap)} ${pw(gap)}</b> pro Woche.` : r.avg > tg ? `Du liegst im Schnitt <b class="gp">${fmt(gap)} ${pw(gap)}</b> über dem Ziel.` : 'Du triffst das Ziel genau.'}`;
+    return `${big}<div class="gcols" role="img" aria-label="${esc(lbl)}"><span class="gtl" style="bottom:${pc(tg / max)}"><em>${fmt(tg)}</em></span>${bars || '<i class="cur" style="height:3%"></i>'}</div>
+      ${labs ? `<div class="gcl" aria-hidden="true">${labs}</div>` : ''}<p class="gplan">${plan}</p>`;
   }
 
   const steps = r.steps || [];
@@ -3466,8 +3564,8 @@ function goalViz(p, x, r, key, i){
   // Freitext ohne Etappen: Zeit bis zum Zieldatum
   if (!isDate(x.due)) return '';
   if (done) return `<div class="gbar gtime"><i style="width:100%"></i></div>`;
-  const tl = r.left < 0 ? '' : `Tag ${r.el} von ${r.total}`;
-  return `<div class="gbar gtime" role="img" aria-label="${esc(r.left < 0 ? 'Zieldatum ist vorbei' : `Tag ${r.el} von ${r.total}`)}"><i style="width:${pc(r.el / r.total)}"></i></div>${foot(tl)}`;
+  return `<div class="gbar gtime" role="img" aria-label="${esc(r.left < 0 ? 'Zieldatum ist vorbei' : `Tag ${r.el} von ${r.total}`)}"><i style="width:${pc(r.el / r.total)}"></i></div>
+    <div class="gends" aria-hidden="true"><span>${r.left < 0 ? 'Zieldatum ist vorbei' : `Tag ${r.el} von ${r.total}`}</span><span>${fmtDate(x.due, true)}</span></div>`;
 }
 // Gewählter Zeitraum: zuletzt gewählt, sonst der erste mit Zielen
 function goalPer(p){
@@ -3477,11 +3575,11 @@ function goalPer(p){
 }
 function goalItem(p, x, r, st, key, i, pdue){
   const per = GPER[key], own = p === S.me && canWrite(), ty = goalType(x), m = metricOf(x.m), txt = goalText(x);
-  const tag = ty === 'metric' && m ? m.n : ty === 'points' ? 'Punkte' : goalSteps(x).length ? 'Etappen' : 'Freitext';
+  const tag = ty === 'metric' && m ? m.n : ty === 'points' ? 'Punkte' : goalSteps(x).length ? 'Etappen' : 'Eigenes Ziel';
   const dl = isDate(x.due) ? daysBetween(today(), x.due) : null;
   const dueLine = isDate(x.due) && x.due !== pdue ? `<div class="gfoot"><span class="gdue">Eigenes Zieldatum: ${fmtDate(x.due)}${dl >= 0 && !x.done && !r.reached ? ` · noch ${tageN(dl)}` : ''}</span></div>` : '';
-  const stat = st ? `<span class="gst${st.on ? ' on' : ''}">${st.t}</span>` : '';
-  return `<article class="goal ${per.cls}${x.done ? ' done' : ''}" data-st><div class="gih"><span class="gtag">${esc(tag)}</span>${stat}${own ? `<button class="ged" data-a="goal" data-v="${key}:${i}" aria-label="${esc(`${per.n} bearbeiten: ${txt}`)}">${I.pen}</button>` : ''}</div>
+  const stat = goalChip(st);
+  return `<article class="goal ${per.cls}${x.done ? ' done' : ''}" data-st><div class="gih"><span class="gtag2">${goalIc(x, r)}${esc(tag)}</span>${stat}${own ? `<button class="ged" data-a="goal" data-v="${key}:${i}" aria-label="${esc(`${per.n} bearbeiten: ${txt}`)}">${I.pen}</button>` : ''}</div>
     <p>${esc(txt)}</p>${goalViz(p, x, r, key, i)}${dueLine}</article>`;
 }
 function heroZiele(){
@@ -3503,16 +3601,20 @@ function mainZiele(){
     const allDone = rs.every(o => o.x.done || o.r.reached);
     const c = {ok:0, on:0, off:0, past:0};
     for (const {st} of rs) if (st) c[st.t === 'Erreicht' ? 'ok' : st.t === 'im Plan' ? 'on' : st.t === 'hinter dem Plan' ? 'off' : 'past']++;
-    const pills = [['ok', 'erreicht'], ['on', 'im Plan'], ['off', 'hinter dem Plan'], ['past', 'abgelaufen']].filter(([k]) => c[k]).map(([k, l]) => `<span class="gpl ${k}">${c[k]} ${l}</span>`).join('');
-    const R = 25, C = 2 * Math.PI * R, fill = allDone ? C : f * C;
-    const mid = allDone ? '<path class="rck" d="M20 30.5l6.5 6.5 13.5-14"/>' : left >= 0 ? `<text x="30" y="31" class="rn">${left}</text><text x="30" y="42" class="rl">${left === 1 ? 'Tag' : 'Tage'}</text>` : '<text x="30" y="35" class="rn">0</text>';
-    const ring = pdue ? `<svg class="gring" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="${R}" class="rt"/>${fill > 0.5 ? `<circle cx="30" cy="30" r="${R}" class="rf" stroke-dasharray="${fill.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 30 30)"/>` : ''}${mid}</svg>` : '';
-    const sub = !pdue ? '' : allDone ? `Alles erreicht · bis ${fmtDate(pdue, true)}` : left < 0 ? `Zieldatum ${fmtDate(pdue, true)} ist vorbei` : `<span class="nw">bis ${fmtDate(pdue, true)}</span><span class="vh">, noch ${tageN(left)}</span> · <span class="nw">${Math.round(f * 100)} % der Zeit um</span>`;
-    sum = `<div class="gsum ${per.cls}" data-st>${ring}<div class="gsw"><h2>${list.length === 1 ? per.n : per.pl}</h2>${sub ? `<p>${sub}</p>` : ''}${pills ? `<div class="gpls">${pills}</div>` : ''}</div></div>`;
+    const nm = list.length === 1 ? per.n : per.pl, pct = Math.round(f * 100);
+    let top;
+    const hk = `<h2 class="gs-k">${nm}${pdue ? ` bis ${fmtDate(pdue, true)}` : ''}</h2>`;
+    if (!pdue) top = `${hk}<p class="gs-n"><b class="gs-w">Ohne Zieldatum</b></p>`;
+    else if (allDone) top = `${hk}<p class="gs-n"><b class="gs-w">Alles erreicht</b></p>`;
+    else if (left < 0) top = `${hk}<p class="gs-n"><b class="gs-w">Zieldatum ist vorbei</b></p>`;
+    else top = `${hk}<div class="gs-top"><p class="gs-n"><b>${left}</b><span>${left === 1 ? 'Tag' : 'Tage'} übrig</span></p><span class="gs-pc">${pct} % der Zeit um</span></div>
+      <div class="gs-t" role="img" aria-label="${pct} Prozent der Zeit um"><i style="width:${gpc(f)}"></i></div>`;
+    const ticks = rs.some(({x, r}) => !(x.done || r.reached) && r.exp != null && r.pct != null && r.ty !== 'points');
+    sum = `<section class="gsum2" data-st aria-label="Überblick">${top}<div class="gs-rows">${rs.map(({x, r, st}, i) => goalRow(x, r, st, i)).join('')}</div>${ticks ? '<p class="gs-hint">Der Strich zeigt, wo du laut Plan heute sein solltest</p>' : ''}</section>`;
   }
   const cards = rs.map(({x, r, st}, i) => goalItem(p, x, r, st, key, i, pdue)).join('');
   const add = own && list.length < GMAX ? `<button class="gadd pg" data-a="goal" data-v="${key}:new" data-st>${I.plus}<span>${list.length ? `Weiteres ${per.n} <small>${list.length} von ${GMAX}</small>` : `${per.n} festlegen`}</span></button>` : '';
-  return `<div class="goals">${sum}${cards}${add}</div>`;
+  return `<div class="goals ${P[p]?.c || 't'}">${sum}${cards}${add}</div>`;
 }
 // Speichert beide Zeiträume als Listen (wandelt die alte Form dabei um)
 function goalWrite(p, key, list){
@@ -4676,6 +4778,7 @@ document.addEventListener('click', e => {
     case 'info': openSheet({kind:'info', v}); break;
     case 'qlog': quickLog(v); break;
     case 'tro': if (P[v] && ready()) openSheet({kind:'tro', p:v}); break;
+    case 'gjump': { const el = document.querySelectorAll('#main .goal')[Number(v)]; if (el){ el.scrollIntoView({block:'center', behavior:RM ? 'auto' : 'smooth'}); if (!RM) el.animate([{transform:'scale(1)'}, {transform:'scale(1.015)'}, {transform:'scale(1)'}], {duration:420, delay:RM ? 0 : 280, easing:'cubic-bezier(.22,1,.36,1)'}); } break; }
     case 'troall': {
       const open = ls.get('forme_tro_open') !== '1', y = scrollY;
       ls.set('forme_tro_open', open ? '1' : '0'); render(); scrollTo(0, y);
