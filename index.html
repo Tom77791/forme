@@ -100,7 +100,7 @@ h1{font-family:var(--sans);font-weight:700;font-size:calc(34px*var(--tsd));line-
 .slot::after{content:"";position:absolute;left:10px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--fill2)}
 .day.today .wd{color:var(--ink);font-weight:600}
 .day.today .dn{background:var(--ink);color:var(--inv);font-weight:600}
-.day.fut{opacity:.4}
+.day.fut .wd,.day.fut .dn,.day.fut .slot:not(.ofd),.day.fut .av{opacity:.4}
 .day.ro .dn{color:var(--ink2)}
 .mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
 .mi{background:var(--card);border-radius:18px;padding:12px 14px 8px}
@@ -537,10 +537,6 @@ legend{font-weight:600;font-size:calc(20px*var(--ts));letter-spacing:-.01em;marg
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Pausen, Notizen, Ziele, Gewicht */
-.slot.pz{display:grid;place-items:center;border:1.5px solid;font-size:calc(11px*var(--ts));font-weight:600;line-height:1}
-.slot.pz::after{display:none}
-.slot.pz.m{border-color:var(--or);color:var(--ortext)}.slot.pz.t{border-color:var(--grline);color:var(--grtext)}
-.slot.pz.wait{border-style:dashed}
 .meter.pz i{opacity:.22}
 .pzn{font-size:calc(12px*var(--ts));color:var(--mute);margin:2px 0 6px;line-height:1.3}
 .mw .pzn{margin-top:6px}
@@ -714,9 +710,6 @@ input[type=date].big{height:58px;line-height:calc(58px*var(--ts))}
 .cd.fut{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
 .cd.today{border-color:var(--ink)}
 .cd[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
-.cd.pz{background:transparent;border-color:var(--pc)}
-.cd.pz.wait{border-style:dashed}
-.cd em{position:absolute;right:4px;bottom:2px;font-style:normal;font-size:calc(9px*var(--ts));font-weight:600;color:var(--mute)}
 .cw{display:grid;place-items:center;align-content:center;border-radius:10px;gap:2px;min-width:0}
 .cw b{font-family:var(--round);font-weight:600;font-size:calc(15px*var(--ts));line-height:1}
 .cw small{font-size:calc(9px*var(--ts));opacity:.75;white-space:nowrap}
@@ -729,7 +722,6 @@ input[type=date].big{height:58px;line-height:calc(58px*var(--ts))}
 .clg span{display:inline-flex;align-items:center;gap:6px}
 .clg i{width:14px;height:14px;border-radius:4px;background:var(--pc);font-style:normal}
 .clg i.l1{opacity:.3}.clg i.l2{opacity:.62}
-.clg i.pz{background:transparent;border:1.5px solid var(--pc);font-size:calc(8px*var(--ts));font-weight:600;display:grid;place-items:center;color:var(--mute)}
 .cdet{margin-bottom:14px;display:grid;gap:6px;justify-items:start}
 .cdh{display:flex;gap:10px;align-items:baseline;width:100%}
 .cdh span{margin-left:auto;font-family:var(--round);font-weight:600;color:var(--ink)}
@@ -1173,6 +1165,30 @@ html.shon,html.shon body{background:#000}
 .trt[aria-expanded=true] .i{transform:rotate(-90deg)}
 .troh{margin:-4px 0 10px}
 .note>.lk{flex:none}
+/* Statt Sport eingetragen: Ruhetag (Mond, zarte Personenfarbe), Urlaub (Palme auf Gelb), krank (Apothekenkelch auf Dunkelrot).
+   --ofb Kreis, --ofi Symbol, --ofs zarter Grund und --oft Schrift für Schilder */
+.k-ruhe.t{--ofb:color-mix(in srgb,var(--grline) 24%,transparent);--ofi:var(--grtext)}
+.k-ruhe.m{--ofb:color-mix(in srgb,var(--or) 24%,transparent);--ofi:var(--ortext)}
+.k-urlaub{--ofb:#FFCB2E;--ofi:#4A3600;--ofs:light-dark(#FFF1C2,#3B2F0C);--oft:light-dark(#6B4E00,#FFD766)}
+.k-krank{--ofb:light-dark(#941F25,#A3262D);--ofi:#fff;--ofs:light-dark(#F7E1E2,#3E1618);--oft:light-dark(#8A1C22,#FF9C9F)}
+.slot.ofd{display:grid;place-items:center;flex:none;background:var(--ofb);color:var(--ofi)}
+.slot.ofd::after{display:none}
+.slot.ofd .i{width:17px;height:17px;stroke-width:1.9;color:inherit}
+/* Noch nicht bestätigt: gestrichelter Rand um den Kreis */
+.slot.ofd.wait{outline:1.5px dashed var(--ofb);outline-offset:1.5px}
+.ln .slot.ofd{align-self:center}
+.pill.pz{background:var(--ofs,var(--fill));color:var(--oft,var(--ink2))}
+.cd.ofc{background:transparent;color:var(--ofi)}
+.cd.ofc::before{inset:1px;border-radius:50%;background:var(--ofb);opacity:1}
+.cd.ofc.fut{border-color:transparent}
+.cd.ofc.wait::before{inset:3px;outline:1.5px dashed var(--ofb);outline-offset:1.5px}
+.cd em{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--sheet-bg,var(--card));color:var(--ink2)}
+.cd em .i{width:13px;height:13px;stroke-width:2}
+.clg i.ofl{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--ofb);color:var(--ofi)}
+.clg i.ofl .i{width:12px;height:12px;stroke-width:2.1}
+.pzseg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pzseg .slot.ofd{width:20px;height:20px}.pzseg .slot.ofd .i{width:13px;height:13px;stroke-width:2.1}
+.li.pzi{align-items:center}.li.pzi .lt{flex:1;min-width:0}
 /* Review Dez 2026: ruhigere Kopfzeile, Ring mit Zahlen, Pausen, Farben, Meldung */
 :root,.u-t{--uc:var(--grline);--ub:var(--tf);--us:var(--grsoft);--ut:var(--grtext)}
 .u-m{--uc:var(--or);--ub:var(--mf);--us:var(--orsoft);--ut:var(--ortext)}
@@ -1189,23 +1205,6 @@ html.shon,html.shon body{background:#000}
 .rg .rg-w text{text-anchor:start}
 .rg .rg-w path{fill:var(--gold);stroke:none}
 .rg-pz{opacity:.42}
-.pill.pz.t{background:var(--grsoft);color:var(--grtext)}.pill.pz.m{background:var(--orsoft);color:var(--ortext)}
-.pill.pz.wait{background:transparent;border:1px dashed;padding:4px 7px}
-.ln .pill.pz{flex:none;align-self:center}
-.slot.pz:not(.wait){border-color:transparent}
-.slot.pz.t:not(.wait){background:var(--grsoft)}.slot.pz.m:not(.wait){background:var(--orsoft)}
-.slot.pz .i{width:13px;height:13px;stroke-width:1.9}
-.cd.pz:not(.wait){background:color-mix(in srgb,var(--pc) 15%,var(--card));border-color:transparent}
-.clg i.pz{border-color:transparent;background:color-mix(in srgb,var(--pc) 18%,transparent);color:var(--pc)}
-.clg i.pz .i{width:10px;height:10px;stroke-width:2.4}
-/* Ruhetag: ruhiger, leerer Kreis in der Farbe der Person. Mit Eintrag füllt er sich, mit Pause bekommt er einen Mond. */
-.slot.rt,.slot.pz.t:not(.wait){background:color-mix(in srgb,var(--grline) 24%,transparent)}
-.slot.rt.m,.slot.pz.m:not(.wait){background:color-mix(in srgb,var(--or) 24%,transparent)}
-.slot.rt::after{display:none}
-.cd.rt{background:transparent}
-.cd.rt::before{inset:2px;border-radius:50%;background:color-mix(in srgb,var(--pl) 18%,transparent);opacity:1}
-.clg i.rt{border-radius:50%;background:color-mix(in srgb,var(--pl) 30%,transparent)}
-.cgrid,.clg{--pl:var(--grline)}.cgrid.m,.clg.m{--pl:var(--or)}
 .tr .tb i{background:var(--uc)}
 .tr em{background:var(--ub)}
 .kgb i{background:var(--uc)}
@@ -1214,6 +1213,15 @@ html.shon,html.shon body{background:#000}
 .btn.dark{background:light-dark(var(--dk),#F5F5F7);color:light-dark(var(--dkt),#000)}
 .qb{transition:transform 380ms var(--ease),opacity 240ms var(--ease),visibility 0s}
 body.qmin .qb{transform:translateY(28px) scale(.92);opacity:0;visibility:hidden;pointer-events:none;transition:transform 380ms var(--ease),opacity 200ms var(--ease),visibility 0s 380ms}
+/* Leiste „Heute“ als klares Glas: heller Rand wie eine Lichtkante, kräftigerer Schatten, dahinter blendet der Inhalt weich aus */
+.qb{height:56px;border-radius:28px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.62),rgba(255,255,255,.24)),light-dark(rgba(255,255,255,.3),rgba(255,255,255,.1)));-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.06);backdrop-filter:blur(10px) saturate(200%) brightness(1.06);box-shadow:inset 0 1.5px 1px -.5px light-dark(#fff,rgba(255,255,255,.65)),inset 0 -1.5px 1.5px -.5px light-dark(rgba(255,255,255,.85),rgba(255,255,255,.3)),inset 8px 0 12px -10px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2)),inset -8px 0 12px -10px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2)),0 0 0 .5px light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18)),0 12px 28px light-dark(rgba(0,0,0,.2),rgba(0,0,0,.6)),0 2px 6px light-dark(rgba(0,0,0,.1),rgba(0,0,0,.3))}
+@media(prefers-color-scheme:dark){.qb{-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.15);backdrop-filter:blur(10px) saturate(200%) brightness(1.15)}}
+.qh{font-size:calc(14px*var(--ts));color:var(--ink)}
+.qb .i{width:23px;height:23px;stroke-width:1.8}
+.qb button[aria-pressed=true]{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.18)}
+#qbar::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:calc(-1*(max(env(safe-area-inset-bottom),18px) + 64px));height:calc(max(env(safe-area-inset-bottom),18px) + 158px);background:linear-gradient(to top,var(--bg) 38%,transparent);opacity:.72;pointer-events:none;transition:opacity 280ms var(--ease)}
+body.qmin #qbar::before{opacity:0}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.qb{background:var(--raised);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--line2),0 8px 24px rgba(0,0,0,.2)}}
 #toast{display:flex;align-items:center;gap:16px;width:max-content;max-width:min(440px,calc(100% - 40px));text-align:left;line-height:1.3;padding:13px 20px;border-radius:22px;background:light-dark(#1C1C1E,#3A3A3C);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.22),0 0 0 .5px rgba(255,255,255,.06)}
 #toast.on.act{pointer-events:auto}
 #toast .tu{position:relative;flex:none;color:#6BD1A0;font-weight:600}
@@ -1343,7 +1351,10 @@ const SPORTS0 = [
   {k:'home', n:'Hometraining', p:1},
 ];
 const MIN0 = 9, WIN0 = 12, URLAUB0 = 14;
-const PZ = {krank:{n:'Krank', s:'K'}, urlaub:{n:'Urlaub', s:'U'}};
+// Pausen, die nach Bestätigung die Grenzen senken
+const PZ = {krank:{n:'Krank'}, urlaub:{n:'Urlaub'}};
+// Alles, was man statt Sport eintragen kann. Der Ruhetag ändert nichts an Punkten und Grenzen.
+const OFF = {ruhe:{n:'Ruhetag', i:'moon'}, urlaub:{n:'Urlaub', i:'palm'}, krank:{n:'Krank', i:'apo'}};
 const METRICS = [
   {k:'weight', n:'Gewicht', u:'kg'},
   {k:'fat', n:'Körperfett', u:'%'},
@@ -1357,7 +1368,7 @@ const METRICS = [
 // Gewicht wird schnell und häufig eingetragen, alles andere im Monats-Update
 const MMET = METRICS.filter(m => m.k !== 'weight');
 const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', koerper:'Körper', ziele:'Ziele'};
-const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights'];
+const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights','rests'];
 const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const WDL = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MO = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -1378,6 +1389,8 @@ const I = {
   plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
   pz:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg>',
   moon:'<svg class="i" viewBox="0 0 24 24"><path d="M19 14.6A7.6 7.6 0 0 1 9.4 5a7.6 7.6 0 1 0 9.6 9.6z"/></svg>',
+  palm:'<svg class="i" viewBox="0 0 24 24"><path d="M12.4 10.4c1 3.4.9 6.8-.4 10.1M8 20.5h8"/><path d="M12.4 10.4C11 7.2 7.600 6.200 4.400 8.200M12.400 10.400c-2.800-.9-5.600.6-6.600 3.800M12.400 10.400C12 7 14.400 4.400 18 4.800M12.400 10.400c2.400-2 5.800-1.400 7.400 1.600"/></svg>',
+  apo:'<svg class="i" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.4" d="M4.600 4.600h11.800c0 2.700-2.300 4.300-5.900 4.300S4.600 7.300 4.600 4.600z"/><path d="M10.500 9v11.400M6.500 20.600h8"/><path d="M19.400 7.400c.6 3.400-2 4-5.400 4.200-3.600.2-7 .6-7 2.900 0 2.600 7.400 1 7.600 3.600"/></svg>',
   dn:'<svg class="i" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>',
   q:'<svg class="i" viewBox="0 0 24 24"><path d="M9.3 9.4a2.8 2.8 0 1 1 4 2.5c-.8.4-1.3 1-1.3 1.9v.6"/><path d="M12 17.4v.1"/></svg>',
   lock:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>',
@@ -1536,6 +1549,25 @@ function pausesOf(p){
   }
   return out.sort((a, b) => b.days[0].localeCompare(a.days[0]));
 }
+// Ruhetage: selbst eingetragen, ohne Einfluss auf Punkte, Grenzen und Serie, ohne Bestätigung
+const rstMemo = new Map();
+function restIdx(p){
+  const key = p + ':' + DV, hit = rstMemo.get(key);
+  if (hit) return hit;
+  const out = new Map();
+  for (const [id, x] of S.c.rests) if (x?.p === p && Array.isArray(x.days)) for (const d of x.days) if (isDate(d) && !out.has(d)) out.set(d, id);
+  if (rstMemo.size > 40) rstMemo.clear();
+  rstMemo.set(key, out);
+  return out;
+}
+function restsOf(p){
+  const out = [];
+  for (const [id, x] of S.c.rests) if (x?.p === p && Array.isArray(x.days)){ const days = x.days.filter(isDate).sort(); if (days.length) out.push({id, kind:'ruhe', days, ok:true, at:tsOf(x)}); }
+  return out;
+}
+// Was steht an einem Tag statt Sport? Krank und Urlaub gehen vor Ruhetag.
+const offDay = (p, d) => pauseDay(p, d) || (restIdx(p).has(d) ? {id:restIdx(p).get(d), kind:'ruhe', ok:true} : null);
+const offIc = (p, z) => `<span class="slot ofd k-${z.kind} ${P[p].c}${z.ok ? '' : ' wait'}" aria-hidden="true">${I[OFF[z.kind].i]}</span>`;
 function daysLabel(days){
   const a = days[0], b = days[days.length - 1];
   if (days.length === 1) return fmtDate(a);
@@ -1988,6 +2020,7 @@ function writeFailed(e){
   else if (e?.code === '42501' || /row-level security|permission/i.test(m)) toast('Speichern nicht erlaubt. Du kannst nur deine eigenen Einträge ändern.');
   else if (e?.code === 'PGRST301' || /jwt/i.test(m)) toast('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.');
   else if (isNet(e)) toast('Keine Verbindung. Deine Änderung wurde nicht gespeichert.');
+  else if (/docs_bereiche/.test(m)) toast('Dafür fehlt noch das Datenbank-Update (7-ruhetage.sql).');
   else toast('Speichern fehlgeschlagen. Bitte noch einmal versuchen.');
   if (S.sheet?.kind === 'cheer' && S.sheet.sent) closeSheet();
   loadAll();
@@ -2711,6 +2744,14 @@ function ringSvg(list, size, sw, gap, lab){
   }
   return s;
 }
+// Schild im Ring: bestätigte Pausentage der Woche, mit dem Symbol ihrer Art
+function pzPill(p, w, ev){
+  const ks = new Set();
+  for (let i = 0; i < 7; i++){ const d = addDays(w, i), x = pauseDay(p, d); if (x?.ok && !dayPts(p, d)) ks.add(x.kind); }
+  const k = ks.size === 1 ? [...ks][0] : '';
+  const t = ev.o === 'pause' ? 'Pausenwoche' : k === 'krank' ? `${tageN(ev.pz)} krank` : k ? `${tageN(ev.pz)} Urlaub` : `${tageN(ev.pz)} Pause`;
+  return `<span class="pill pz${k ? ' k-' + k : ''}">${k ? I[OFF[k].i] : I.pz}${t}</span>`;
+}
 function heroAkt(){
   const w = S.week, t = today(), me = P[S.me] ? S.me : PEOPLE[1], other = partnerOf(me);
   const n = ready() && S.me ? bellItems().n : 0;
@@ -2719,7 +2760,7 @@ function heroAkt(){
   if (!ready()) return head;
   const evs = [me, other].filter(Boolean).map(p => ({p, ev:evalWeek(p, w)}));
   const rows = evs.map(({p, ev}) => {
-    const pz = ev.o === 'pause' ? `<span class="pill pz ${P[p].c}">${I.moon}Pausenwoche</span>` : ev.pz ? `<span class="pill pz ${P[p].c}">${I.moon}${tageN(ev.pz)} Pause</span>` : '';
+    const pz = ev.pz ? pzPill(p, w, ev) : '';
     const pill = (ev.o === 'pause' ? '' : ev.pts >= ev.win ? `<span class="pill gold">${I.star}Überraschung</span>` : ev.pts >= ev.min ? '<span class="pill ok">Minimum</span>' : '') + pz;
     return `<div class="rgp"><div class="rgh">${av(p, 'sm')}<b>${p === S.me ? 'Du' : esc(P[p].n)}</b><span class="rgn ${P[p].c}">${ev.pts}</span></div><div class="rgx">${pill}${stkChip(p, 'sm')}</div><p>${esc(smartLine(p, w))}</p></div>`;
   }).join('');
@@ -2728,22 +2769,22 @@ function heroAkt(){
   const tiles = [...Array(7)].map((_, i) => {
     const d = addDays(w, i), dt = parse(d), fut = d > t, ro = !canEditDay(d);
     const lbl = `${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}` + PEOPLE.map(p => {
-      const s = daySports(p, d), z = pauseDay(p, d);
-      return s.length ? `. ${P[p].n}: ${s.map(spName).join(', ')}` : z ? `. ${P[p].n}: ${PZ[z.kind].n}${z.ok ? '' : ', nicht bestätigt'}` : restDay(p, d) ? `. ${P[p].n}: ${d === t ? 'noch nichts eingetragen' : 'Ruhetag'}` : '';
+      const s = daySports(p, d), z = offDay(p, d);
+      return s.length ? `. ${P[p].n}: ${s.map(spName).join(', ')}` : z ? `. ${P[p].n}: ${OFF[z.kind].n}${z.ok ? '' : ', nicht bestätigt'}` : '';
     }).join('');
     const slots = PEOPLE.map(p => {
       const s = daySports(p, d);
       if (s.length){ const x = dayDoc(p, d), top = [...s].sort((a, b) => sportPts(x, b) - sportPts(x, a))[0]; return `<span class="av ${P[p].c} spv" aria-hidden="true">${spIc(top)}${s.length > 1 ? `<em>${s.length}</em>` : ''}</span>`; }
-      const z = pauseDay(p, d);
-      return z ? `<span class="slot pz ${P[p].c}${z.ok ? '' : ' wait'}" aria-hidden="true">${I.moon}</span>` : `<span class="slot${restDay(p, d) ? ` rt ${P[p].c}` : ''}" aria-hidden="true"></span>`;
+      const z = offDay(p, d);
+      return z ? offIc(p, z) : '<span class="slot" aria-hidden="true"></span>';
     }).join('');
     return `<button class="day${d === t ? ' today' : ''}${fut ? ' fut' : ro ? ' ro' : ''}" data-a="day" data-v="${d}" ${fut ? 'disabled' : ''} aria-label="${esc(lbl)}"><span class="wd">${WD[i]}</span><span class="dn">${dt.getDate()}</span><span class="bs">${slots}</span></button>`;
   }).join('');
   return head + ring + `<div class="days" data-st>${tiles}</div>`;
 }
 function pauseLine(p, d){
-  const z = pauseDay(p, d);
-  return `<span class="ln">${av(p, 'sm')}<span class="pzl">${PZ[z.kind].n}${z.ok ? ' · Pausentag' : ' · wartet auf Bestätigung'}</span><span class="rxs"></span><span class="pill pz ${P[p].c}${z.ok ? '' : ' wait'}">${I.moon}Pause</span></span>`;
+  const z = offDay(p, d);
+  return `<span class="ln">${av(p, 'sm')}<span class="pzl">${OFF[z.kind].n}${z.ok ? '' : ' · wartet auf Bestätigung'}</span><span class="rxs"></span>${offIc(p, z)}</span>`;
 }
 function actLine(p, d){
   const id = `${p}_${d}`, from = partnerOf(p), r = from ? rxOf(from, 'activities', id) : null, e = rxE(r), names = daySports(p, d).map(spName).join(', '), note = dayDoc(p, d)?.n;
@@ -2797,9 +2838,9 @@ function pzCards(){
 function mainAkt(){
   if (!ready()) return loading();
   const w = S.week, t = today(), days = [...Array(7)].map((_, i) => addDays(w, i)).reverse();
-  const rows = days.filter(d => PEOPLE.some(p => dayPts(p, d) || pauseDay(p, d))).map(d => {
+  const rows = days.filter(d => PEOPLE.some(p => dayPts(p, d) || offDay(p, d))).map(d => {
     const dt = parse(d), i = (dt.getDay()+6)%7;
-    const lines = PEOPLE.map(p => dayPts(p, d) ? actLine(p, d) : pauseDay(p, d) ? pauseLine(p, d) : '').join('');
+    const lines = PEOPLE.map(p => dayPts(p, d) ? actLine(p, d) : offDay(p, d) ? pauseLine(p, d) : '').join('');
     return `<div class="card drow"><button class="dhit" data-a="day" data-v="${d}" aria-label="${WDL[i]} bearbeiten"></button><span class="dd" aria-hidden="true"><small>${WD[i]}</small><b>${dt.getDate()}.</b></span><span class="dl">${lines}</span></div>`;
   }).join('');
   const editable = days.some(d => canEditDay(d)), cur = monday(t);
@@ -2809,7 +2850,7 @@ function mainAkt(){
   else if (S.me && weekLocked(S.me, w)) hint = 'Für diese Woche ist deine Kiste oder Strafe schon gezogen. Deshalb bleibt sie, wie sie ist.';
   else if (!editable && w < cur) hint = 'Diese Woche ist abgeschlossen und kann nicht mehr geändert werden.';
   else if (w < cur) hint = 'Die Woche ist gewertet. Vergessenes trägst du bis Sonntag nach, solange für sie noch nichts gezogen ist.';
-  const pzBtn = S.me && canWrite() ? `<button class="btn ghost wide pzbtn" data-a="pause">${I.pz}Krank oder Urlaub eintragen</button>` : '';
+  const pzBtn = S.me && canWrite() ? `<button class="btn ghost wide pzbtn" data-a="pause">${I.moon}Ruhetag, Urlaub oder krank</button>` : '';
   const empty = w === cur && canEditDay(t) ? emptyBox('Noch keine Einheit.', 'Tippe unten auf deinen Sport, dann steht er hier.') : emptyBox('Noch keine Einheit.', 'In dieser Woche ist nichts eingetragen.');
   return `<section class="sec" data-st><h2>Woche im Detail</h2>${hint ? `<p class="hint">${hint}</p>` : ''}
     <div class="stack glist">${rows || empty}</div></section>${pzBtn}`;
@@ -2835,11 +2876,11 @@ function quickLog(k){
   toast(had ? `${sp.n} für heute entfernt` : `${sp.n} eingetragen, +${pts1(sp.p)}`, () => { if (S.me === p && canEditDay(d)) write(path, prev); });
 }
 function sheetDay(){
-  const {d, p} = S.sheet, dt = parse(d), i = (dt.getDay()+6)%7, sel = daySports(p, d), can = canEditDay(d), z = pauseDay(p, d), x = dayDoc(p, d);
+  const {d, p} = S.sheet, dt = parse(d), i = (dt.getDay()+6)%7, sel = daySports(p, d), can = canEditDay(d), z = offDay(p, d), x = dayDoc(p, d);
   const list = [...spx().act, ...spx().all.filter(s => s.aus && sel.includes(s.k))];
   const foot = can ? `Deine Punkte an diesem Tag: <b>${pts1(dayPts(p, d))}</b>`
     : weekLocked(p, monday(d)) ? 'Für diese Woche ist schon gezogen. Sie bleibt, wie sie ist.' : 'Dieser Tag kann nicht mehr geändert werden.';
-  const pzNote = z ? `<p class="note">${I.pz}<span>${PZ[z.kind].n}${z.ok ? '' : ', noch nicht bestätigt'}. ${sel.length ? 'Weil du hier Sport eingetragen hast, zählt der Tag ganz normal.' : 'Machst du doch Sport, zählt der Tag ganz normal.'}</span></p>` : '';
+  const pzNote = z ? `<p class="note">${I[OFF[z.kind].i]}<span>${OFF[z.kind].n}${z.ok ? '' : ', noch nicht bestätigt'}. ${sel.length ? 'Weil du hier Sport eingetragen hast, zählt der Tag ganz normal.' : 'Machst du doch Sport, zählt der Tag ganz normal.'}</span></p>` : '';
   const other = P[partnerOf(p)]?.n || '';
   return `<div class="sh-h"><h2 id="sh-t">${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   ${pzNote}
@@ -2882,8 +2923,6 @@ function openCal(){
   const t = today(), m = S.week < monday(t) ? monthOf(addDays(S.week, 3)) : monthOf(t);
   openSheet({kind:'cal', m:m < firstMonth() ? firstMonth() : m, p:S.me || PEOPLE[0], sel:null});
 }
-// Ruhetag: vergangener oder heutiger Tag ohne Eintrag und ohne Pause. Kommende Tage und Tage vor dem Start zählen nicht.
-const restDay = (p, d) => d <= today() && d >= startWeek() && !dayPts(p, d) && !pauseDay(p, d);
 // An welchen Wochentagen trainiert jemand (letzte 12 Wochen)
 function wdPattern(p){
   const t = today(), a = addDays(monday(t), -77), from = a > startWeek() ? a : startWeek(), c = [0, 0, 0, 0, 0, 0, 0];
@@ -2907,11 +2946,11 @@ function sheetCal(){
   let grid = WD.map(x => `<span class="ch">${x}</span>`).join('') + '<span class="ch">Pkt</span>';
   for (let w = monday(days[0]); w <= last; w = addDays(w, 7)){
     for (let i = 0; i < 7; i++){
-      const d = addDays(w, i), inM = monthOf(d) === m, v = dayPts(p, d), z = v ? null : pauseDay(p, d), fut = d > t;
+      const d = addDays(w, i), inM = monthOf(d) === m, v = dayPts(p, d), z = v ? null : offDay(p, d), fut = d > t;
       const lv = v >= 5 ? 3 : v >= 3 ? 2 : v > 0 ? 1 : 0;
-      const cls = ['cd', inM ? '' : 'om', fut ? 'fut' : '', d === t ? 'today' : '', lv ? 'l' + lv : '', z ? (z.ok ? 'pz' : 'pz wait') : '', restDay(p, d) ? 'rt' : ''].filter(Boolean).join(' ');
-      const lbl = `${WDL[i]}, ${fmtDate(d, true)}: ${v ? `${daySports(p, d).map(spName).join(', ')}, ${pts1(v)}` : z ? PZ[z.kind].n + (z.ok ? '' : ', nicht bestätigt') : fut ? 'noch offen' : restDay(p, d) && d < t ? 'Ruhetag' : 'kein Training'}`;
-      grid += `<button class="${cls}" data-a="cald" data-v="${d}" aria-label="${esc(lbl)}" aria-pressed="${d === sh.sel}"${fut ? ' disabled' : ''}><span>${parse(d).getDate()}</span>${z ? `<em>${PZ[z.kind].s}</em>` : ''}</button>`;
+      const cls = ['cd', inM ? '' : 'om', fut ? 'fut' : '', d === t ? 'today' : '', lv ? 'l' + lv : '', z ? `ofc k-${z.kind} ${P[p].c}${z.ok ? '' : ' wait'}` : ''].filter(Boolean).join(' ');
+      const lbl = `${WDL[i]}, ${fmtDate(d, true)}: ${v ? `${daySports(p, d).map(spName).join(', ')}, ${pts1(v)}` : z ? OFF[z.kind].n + (z.ok ? '' : ', nicht bestätigt') : fut ? 'noch offen' : 'kein Training'}`;
+      grid += `<button class="${cls}" data-a="cald" data-v="${d}" aria-label="${esc(lbl)}" aria-pressed="${d === sh.sel}"${fut ? ' disabled' : ''}><span>${parse(d).getDate()}</span>${z ? `<em>${I[OFF[z.kind].i]}</em>` : ''}</button>`;
     }
     if (w >= sw && w <= cur){
       const r = w < cur ? weekRes(p, w) : {ev:evalWeek(p, w), o:'cur'};
@@ -2920,9 +2959,9 @@ function sheetCal(){
   }
   let det = '';
   if (sh.sel){
-    const d = sh.sel, v = dayPts(p, d), z = pauseDay(p, d), note = dayDoc(p, d)?.n, can = p === S.me && canEditDay(d);
+    const d = sh.sel, v = dayPts(p, d), z = offDay(p, d), note = dayDoc(p, d)?.n, can = p === S.me && canEditDay(d);
     det = `<div class="card cdet" aria-live="polite"><p class="cdh"><b>${WDL[(parse(d).getDay() + 6) % 7]}, ${fmtDate(d, true)}</b>${v ? `<span>+${v}</span>` : ''}</p>
-      <p>${v ? esc(daySports(p, d).map(spName).join(', ')) : z ? `${PZ[z.kind].n}${z.ok ? '' : ' · wartet auf Bestätigung'}` : d < sw ? 'Vor dem Start.' : 'Kein Training eingetragen.'}</p>
+      <p>${v ? esc(daySports(p, d).map(spName).join(', ')) : z ? `${OFF[z.kind].n}${z.ok ? '' : ' · wartet auf Bestätigung'}` : d < sw ? 'Vor dem Start.' : 'Kein Training eingetragen.'}</p>
       ${typeof note === 'string' && note ? `<p class="meta">${esc(note)}</p>` : ''}
       ${can ? `<button class="btn out" data-a="caled" data-v="${d}">${v ? 'Bearbeiten' : `${I.plus}Eintragen`}</button>` : ''}</div>`;
   }
@@ -2934,7 +2973,7 @@ function sheetCal(){
   ${seg('calp', p)}
   <div class="cmn"><button class="ib" data-a="calm" data-v="-1" ${m <= firstMonth() ? 'disabled' : ''} aria-label="Vorheriger Monat">${I.l}</button><p>${MOL[mo - 1]} ${y}</p><button class="ib" data-a="calm" data-v="1" ${m >= monthOf(t) ? 'disabled' : ''} aria-label="Nächster Monat">${I.r}</button></div>
   <div class="cgrid ${P[p].c}" style="--pc:${pc(p)}" role="group" aria-label="${MOL[mo - 1]} ${y}, ${esc(P[p].n)}">${grid}</div>
-  <p class="clg ${P[p].c}" aria-hidden="true" style="--pc:${pc(p)}"><span><i class="l1"></i>1–2</span><span><i class="l2"></i>3–4</span><span><i class="l3"></i>5+ Punkte</span><span><i class="pz">${I.moon}</i>Pause</span><span><i class="rt"></i>Ruhetag</span></p>
+  <p class="clg ${P[p].c}" aria-hidden="true" style="--pc:${pc(p)}"><span><i class="l1"></i>1–2</span><span><i class="l2"></i>3–4</span><span><i class="l3"></i>5+ Punkte</span>${Object.entries(OFF).map(([k, o]) => `<span><i class="ofl k-${k} ${P[p].c}">${I[o.i]}</i>${o.n}</span>`).join('')}</p>
   ${det}
   <div class="cst"><div><b>${ms.pts}</b><span>Punkte</span></div><div><b>${ms.act}</b><span>aktive Tage</span></div><div><b>${ms.n}</b><span>${ms.n === 1 ? 'Einheit' : 'Einheiten'}</span></div></div>
   ${top ? `<p class="meta ctop">Am häufigsten im ${MOL[mo - 1]}: <b>${esc(spName(top.k))}</b> (${top.c}-mal)</p>` : ''}
@@ -2953,31 +2992,34 @@ function urlaubUsed(p, q, skipId){
 function openPause(){
   if (!S.me || !canWrite()) return;
   const t = today();
-  openSheet({kind:'pause', p:S.me, k:'krank', from:t, to:t, msg:'', arm:null});
+  openSheet({kind:'pause', p:S.me, k:'ruhe', from:t, to:t, msg:'', arm:null});
 }
 // Welche Tage einer Pause kann man noch entfernen?
-const pzRemovable = (p, d) => d >= addDays(monday(today()), -7) && !weekLocked(p, monday(d));
+const pzRemovable = (p, d, k) => d >= addDays(monday(today()), -7) && (k === 'ruhe' || !weekLocked(p, monday(d)));
 function sheetPause(){
   const sh = S.sheet, p = sh.p, t = today(), other = P[partnerOf(p)]?.n || '', max = urlaubMax();
   const minD = [addDays(monday(t), -7), startWeek()].sort().pop(), maxD = sh.k === 'krank' ? t : addDays(t, 120);
   const q = quarterOf(isDate(sh.from) ? sh.from : t), used = urlaubUsed(p, q);
-  const info = sh.k === 'krank' ? 'Krank geht für diese und letzte Woche, bis heute.' : `Urlaub kannst du bis 120 Tage im Voraus eintragen. Im Quartal ${q.slice(-1)}/${q.slice(0, 4)} hast du noch ${Math.max(0, max - used)} von ${max} Urlaubstagen.`;
-  const mine = pausesOf(p).filter(x => x.days.some(d => d >= addDays(monday(t), -7)));
+  const info = sh.k === 'ruhe' ? `Ein Ruhetag zeigt euch beiden, dass du bewusst pausierst. Punkte, Minimum und Serie bleiben unverändert, ${esc(other)} muss nichts bestätigen.`
+    : sh.k === 'krank' ? 'Krank geht für diese und letzte Woche, bis heute.' : `Urlaub kannst du bis 120 Tage im Voraus eintragen. Im Quartal ${q.slice(-1)}/${q.slice(0, 4)} hast du noch ${Math.max(0, max - used)} von ${max} Urlaubstagen.`;
+  const mine = [...pausesOf(p), ...restsOf(p)].filter(x => x.days.some(d => d >= addDays(monday(t), -7))).sort((a, b) => b.days[0].localeCompare(a.days[0]));
+  const bt = baseTh(monday(t)), b3 = evalCalc(bt, 3);
+  const rule = sh.k === 'ruhe' ? '' : ` An diesen Tagen sinken Minimum und Überraschung anteilig, zum Beispiel bei 3 Tagen von ${bt.min} auf ${b3.min} und von ${bt.win} auf ${b3.win} Punkte. ${esc(other)} muss das bestätigen. Machst du doch Sport, zählt der Tag ganz normal.`;
   const rows = mine.map(x => {
-    const rem = x.days.filter(d => pzRemovable(p, d)), armed = sh.arm === x.id;
+    const rem = x.days.filter(d => pzRemovable(p, d, x.kind)), armed = sh.arm === x.id;
     const btn = rem.length ? `<button class="lk" type="button" data-a="pzdel" data-v="${esc(x.id)}">${armed ? 'Wirklich entfernen?' : rem.length === x.days.length ? 'Entfernen' : 'Rest entfernen'}</button>` : '';
-    return `<div class="li"><span class="lt">${PZ[x.kind].n} · ${esc(daysLabel(x.days))}</span><span class="meta">${x.ok ? `bestätigt von ${esc(other)}` : 'wartet auf Bestätigung'}<br>${btn}</span></div>`;
+    return `<div class="li pzi">${offIc(p, x)}<span class="lt">${OFF[x.kind].n} · ${esc(daysLabel(x.days))}</span><span class="meta">${x.kind === 'ruhe' ? '' : (x.ok ? `bestätigt von ${esc(other)}` : 'wartet auf Bestätigung') + '<br>'}${btn}</span></div>`;
   }).join('');
   return `<div class="sh-h"><h2 id="sh-t">Pause eintragen</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <form id="pzf" class="form" novalidate>
-    <div class="seg pzseg" role="group" aria-label="Art der Pause">${Object.entries(PZ).map(([k, v]) => `<button type="button" data-a="pzk" data-v="${k}" aria-pressed="${sh.k === k}">${v.n}</button>`).join('')}</div>
+    <div class="seg pzseg" role="group" aria-label="Art der Pause">${Object.entries(OFF).map(([k, v]) => `<button type="button" data-a="pzk" data-v="${k}" aria-pressed="${sh.k === k}">${offIc(p, {kind:k, ok:true})}${v.n}</button>`).join('')}</div>
     <div class="fields"><label class="fld"><span class="fl">Von</span><input type="date" id="pz-from" value="${esc(sh.from)}" min="${minD}" max="${maxD}"></label>
       <label class="fld"><span class="fl">Bis</span><input type="date" id="pz-to" value="${esc(sh.to)}" min="${minD}" max="${maxD}"></label></div>
-    <p class="hint" style="margin:0">${info} An Pausentagen sinken Minimum und Überraschung anteilig, zum Beispiel bei 3 Tagen von ${baseTh(monday(t)).min} auf ${evalCalc(baseTh(monday(t)), 3).min} und von ${baseTh(monday(t)).win} auf ${evalCalc(baseTh(monday(t)), 3).win} Punkte. ${esc(other)} muss die Pause bestätigen. Machst du an einem Pausentag doch Sport, zählt der Tag ganz normal.</p>
+    <p class="hint" style="margin:0">${info}${rule}</p>
     <p class="warn" id="pz-warn" role="alert"${sh.msg ? '' : ' hidden'}>${esc(sh.msg)}</p>
     <div class="sh-f"><span class="sp"></span><button class="btn ghost" type="button" data-a="close">Abbrechen</button><button class="btn pri" type="submit" ${canWrite() ? '' : 'disabled'}>Eintragen</button></div>
   </form>
-  ${rows ? `<div class="sthr"><h3>Deine Pausen</h3><div class="card list">${rows}</div></div>` : ''}`;
+  ${rows ? `<div class="sthr"><h3>Schon eingetragen</h3><div class="card list">${rows}</div></div>` : ''}`;
 }
 function evalCalc(b, pz){ const min = Math.round(b.min * (7 - pz) / 7); return {min, win:Math.max(Math.ceil(b.win * (7 - pz) / 7), min + 1)}; }
 function pzForm(){ const sh = S.sheet; if (sh?.kind !== 'pause') return; const f = $('#pz-from'), t = $('#pz-to'); if (f) sh.from = f.value; if (t) sh.to = t.value; }
@@ -2989,11 +3031,20 @@ function savePause(){
   const a = sh.from <= sh.to ? sh.from : sh.to, b = sh.from <= sh.to ? sh.to : sh.from;
   const days = [];
   for (let d = a; d <= b && days.length <= 31; d = addDays(d, 1)) days.push(d);
-  if (days.length > 31) return say('Eine Pause hat höchstens 31 Tage. Trag längere Pausen bitte in mehreren Teilen ein.');
-  if (a < startWeek()) return say('Vor dem Start gibt es keine Pausen.');
-  if (a < addDays(monday(t), -7)) return say('Pausen gehen nur für diese und letzte Woche oder später.');
+  if (days.length > 31) return say('Am Stück gehen höchstens 31 Tage. Trag längere Zeiten bitte in mehreren Teilen ein.');
+  if (a < startWeek()) return say('Vor dem Start kannst du nichts eintragen.');
+  if (a < addDays(monday(t), -7)) return say('Das geht nur für diese und letzte Woche oder später.');
   if (sh.k === 'krank' && b > t) return say('Krank kannst du nur bis heute eintragen. Urlaub geht auch im Voraus.');
-  if (b > addDays(t, 120)) return say('Pausen gehen höchstens 120 Tage im Voraus.');
+  if (b > addDays(t, 120)) return say('Das geht höchstens 120 Tage im Voraus.');
+  if (sh.k === 'ruhe'){
+    // Tage mit Sport, Urlaub, krank oder schon eingetragenem Ruhetag bleiben, wie sie sind
+    const free = days.filter(d => !dayPts(p, d) && !offDay(p, d));
+    if (!free.length) return say(days.length === 1 ? 'An diesem Tag ist schon etwas eingetragen.' : 'An diesen Tagen ist schon überall etwas eingetragen.');
+    const at = Date.now(), path = `rests/${p}_${at}`;
+    write(path, {p, days:free, at});
+    closeSheet(true);
+    return toast(free.length === 1 ? 'Ruhetag eingetragen' : `${free.length} Ruhetage eingetragen`, () => { if (S.me === p) write(path, null); });
+  }
   if (days.some(d => weekLocked(p, monday(d)))) return say('Für eine dieser Wochen ist schon gezogen. Sie bleibt, wie sie ist.');
   const idx = pauseIdx(p);
   if (days.some(d => idx.has(d))) return say('Für einen dieser Tage ist schon eine Pause eingetragen.');
@@ -3004,18 +3055,18 @@ function savePause(){
   const now = Date.now();
   write(`pauses/${p}_${now}`, {p, kind:sh.k, days, at:now});
   closeSheet(true);
-  toast(`Eingetragen. ${P[partnerOf(p)]?.n || ''} muss die Pause noch bestätigen.`);
+  toast(`Eingetragen. ${P[partnerOf(p)]?.n || ''} muss noch bestätigen.`);
 }
 function delPause(id){
-  const sh = S.sheet, p = S.me, x = pausesOf(p).find(y => y.id === id);
+  const sh = S.sheet, p = S.me, rest = restsOf(p).find(y => y.id === id), x = rest || pausesOf(p).find(y => y.id === id);
   if (!sh || !x || !canWrite()) return;
   if (sh.arm !== id){ sh.arm = id; return pzRender(); }
   sh.arm = null;
-  const keep = x.days.filter(d => !pzRemovable(p, d));
+  const keep = x.days.filter(d => !pzRemovable(p, d, x.kind)), col = rest ? 'rests' : 'pauses';
   if (keep.length === x.days.length) return pzRender();
-  write(`pauses/${id}`, keep.length ? {...S.c.pauses.get(id), days:keep} : null);
+  write(`${col}/${id}`, keep.length ? {...S.c[col].get(id), days:keep} : null);
   pzRender();
-  toast(keep.length ? 'Die übrigen Tage sind entfernt.' : 'Pause entfernt');
+  toast(keep.length ? 'Die übrigen Tage sind entfernt.' : `${OFF[x.kind].n} entfernt`);
 }
 function confirmPause(id){
   const x = S.c.pauses.get(id), me = S.me;
@@ -3220,7 +3271,7 @@ function sheetInfo(){
     body = pts + `<ul class="srules">${[
       li(I.plus, 'Die Leiste unten trägt deinen Sport für heute ein. Nochmal tippen nimmt ihn wieder raus.'),
       li(I.cal, 'Für andere Tage tippst du auf den Tag. Mehrere Sportarten pro Tag sind möglich, dazu eine kurze Notiz.'),
-      li(I.moon, 'Ein ruhiger, leerer Kreis ist ein Tag ohne Eintrag. Mit Mond ist es eine Pause, also krank oder Urlaub.'),
+      li(I.moon, 'Unter der Woche trägst du Ruhetag, Urlaub oder krank ein. Der Mond steht für einen Ruhetag. Er ändert nichts an Punkten und Grenzen.'),
       li(I.smile, `Mit dem Gesicht neben ${og} Einträgen reagierst du. ${esc(other)} bekommt eine Mitteilung.`),
       li(I.bell, 'Die Glocke sammelt, was auf dich wartet: Pausen zum Bestätigen, Nachrichten, offene Strafen und Kisten.'),
       li(I.lock, 'Die Woche läuft von Montag bis Sonntag. Vergessenes trägst du bis zum Sonntag danach nach, solange für die Woche noch nichts gezogen ist.'),
@@ -3356,6 +3407,7 @@ function chestSvg(u){
     <rect class="k-lk" x="97" y="88" width="26" height="30" rx="7"/><circle class="k-kh" cx="110" cy="102" r="4.5"/>
   </g></svg>`;
 }
+const msKey = p => `forme_ms_${p}`;
 function msSeen(p){ try { const v = JSON.parse(ls.get(msKey(p)) || 'null'); return v && typeof v === 'object' ? v : {}; } catch { return {}; } }
 // Minimum oder Überraschung gerade erreicht?
 function celeKind(a, b){
