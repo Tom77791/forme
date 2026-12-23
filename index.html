@@ -1198,6 +1198,14 @@ html.shon,html.shon body{background:#000}
 .cd.pz:not(.wait){background:color-mix(in srgb,var(--pc) 15%,var(--card));border-color:transparent}
 .clg i.pz{border-color:transparent;background:color-mix(in srgb,var(--pc) 18%,transparent);color:var(--pc)}
 .clg i.pz .i{width:10px;height:10px;stroke-width:2.4}
+/* Ruhetag: ruhiger, leerer Kreis in der Farbe der Person. Mit Eintrag füllt er sich, mit Pause bekommt er einen Mond. */
+.slot.rt,.slot.pz.t:not(.wait){background:color-mix(in srgb,var(--grline) 24%,transparent)}
+.slot.rt.m,.slot.pz.m:not(.wait){background:color-mix(in srgb,var(--or) 24%,transparent)}
+.slot.rt::after{display:none}
+.cd.rt{background:transparent}
+.cd.rt::before{inset:2px;border-radius:50%;background:color-mix(in srgb,var(--pl) 18%,transparent);opacity:1}
+.clg i.rt{border-radius:50%;background:color-mix(in srgb,var(--pl) 30%,transparent)}
+.cgrid,.clg{--pl:var(--grline)}.cgrid.m,.clg.m{--pl:var(--or)}
 .tr .tb i{background:var(--uc)}
 .tr em{background:var(--ub)}
 .kgb i{background:var(--uc)}
@@ -2721,13 +2729,13 @@ function heroAkt(){
     const d = addDays(w, i), dt = parse(d), fut = d > t, ro = !canEditDay(d);
     const lbl = `${WDL[i]}, ${dt.getDate()}. ${MOL[dt.getMonth()]}` + PEOPLE.map(p => {
       const s = daySports(p, d), z = pauseDay(p, d);
-      return s.length ? `. ${P[p].n}: ${s.map(spName).join(', ')}` : z ? `. ${P[p].n}: ${PZ[z.kind].n}${z.ok ? '' : ', nicht bestätigt'}` : '';
+      return s.length ? `. ${P[p].n}: ${s.map(spName).join(', ')}` : z ? `. ${P[p].n}: ${PZ[z.kind].n}${z.ok ? '' : ', nicht bestätigt'}` : restDay(p, d) ? `. ${P[p].n}: ${d === t ? 'noch nichts eingetragen' : 'Ruhetag'}` : '';
     }).join('');
     const slots = PEOPLE.map(p => {
       const s = daySports(p, d);
       if (s.length){ const x = dayDoc(p, d), top = [...s].sort((a, b) => sportPts(x, b) - sportPts(x, a))[0]; return `<span class="av ${P[p].c} spv" aria-hidden="true">${spIc(top)}${s.length > 1 ? `<em>${s.length}</em>` : ''}</span>`; }
       const z = pauseDay(p, d);
-      return z ? `<span class="slot pz ${P[p].c}${z.ok ? '' : ' wait'}" aria-hidden="true">${I.moon}</span>` : '<span class="slot" aria-hidden="true"></span>';
+      return z ? `<span class="slot pz ${P[p].c}${z.ok ? '' : ' wait'}" aria-hidden="true">${I.moon}</span>` : `<span class="slot${restDay(p, d) ? ` rt ${P[p].c}` : ''}" aria-hidden="true"></span>`;
     }).join('');
     return `<button class="day${d === t ? ' today' : ''}${fut ? ' fut' : ro ? ' ro' : ''}" data-a="day" data-v="${d}" ${fut ? 'disabled' : ''} aria-label="${esc(lbl)}"><span class="wd">${WD[i]}</span><span class="dn">${dt.getDate()}</span><span class="bs">${slots}</span></button>`;
   }).join('');
@@ -2874,6 +2882,8 @@ function openCal(){
   const t = today(), m = S.week < monday(t) ? monthOf(addDays(S.week, 3)) : monthOf(t);
   openSheet({kind:'cal', m:m < firstMonth() ? firstMonth() : m, p:S.me || PEOPLE[0], sel:null});
 }
+// Ruhetag: vergangener oder heutiger Tag ohne Eintrag und ohne Pause. Kommende Tage und Tage vor dem Start zählen nicht.
+const restDay = (p, d) => d <= today() && d >= startWeek() && !dayPts(p, d) && !pauseDay(p, d);
 // An welchen Wochentagen trainiert jemand (letzte 12 Wochen)
 function wdPattern(p){
   const t = today(), a = addDays(monday(t), -77), from = a > startWeek() ? a : startWeek(), c = [0, 0, 0, 0, 0, 0, 0];
@@ -2899,8 +2909,8 @@ function sheetCal(){
     for (let i = 0; i < 7; i++){
       const d = addDays(w, i), inM = monthOf(d) === m, v = dayPts(p, d), z = v ? null : pauseDay(p, d), fut = d > t;
       const lv = v >= 5 ? 3 : v >= 3 ? 2 : v > 0 ? 1 : 0;
-      const cls = ['cd', inM ? '' : 'om', fut ? 'fut' : '', d === t ? 'today' : '', lv ? 'l' + lv : '', z ? (z.ok ? 'pz' : 'pz wait') : ''].filter(Boolean).join(' ');
-      const lbl = `${WDL[i]}, ${fmtDate(d, true)}: ${v ? `${daySports(p, d).map(spName).join(', ')}, ${pts1(v)}` : z ? PZ[z.kind].n + (z.ok ? '' : ', nicht bestätigt') : fut ? 'noch offen' : 'kein Training'}`;
+      const cls = ['cd', inM ? '' : 'om', fut ? 'fut' : '', d === t ? 'today' : '', lv ? 'l' + lv : '', z ? (z.ok ? 'pz' : 'pz wait') : '', restDay(p, d) ? 'rt' : ''].filter(Boolean).join(' ');
+      const lbl = `${WDL[i]}, ${fmtDate(d, true)}: ${v ? `${daySports(p, d).map(spName).join(', ')}, ${pts1(v)}` : z ? PZ[z.kind].n + (z.ok ? '' : ', nicht bestätigt') : fut ? 'noch offen' : restDay(p, d) && d < t ? 'Ruhetag' : 'kein Training'}`;
       grid += `<button class="${cls}" data-a="cald" data-v="${d}" aria-label="${esc(lbl)}" aria-pressed="${d === sh.sel}"${fut ? ' disabled' : ''}><span>${parse(d).getDate()}</span>${z ? `<em>${PZ[z.kind].s}</em>` : ''}</button>`;
     }
     if (w >= sw && w <= cur){
@@ -2923,8 +2933,8 @@ function sheetCal(){
   return `<div class="sh-h"><h2 id="sh-t">Kalender</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   ${seg('calp', p)}
   <div class="cmn"><button class="ib" data-a="calm" data-v="-1" ${m <= firstMonth() ? 'disabled' : ''} aria-label="Vorheriger Monat">${I.l}</button><p>${MOL[mo - 1]} ${y}</p><button class="ib" data-a="calm" data-v="1" ${m >= monthOf(t) ? 'disabled' : ''} aria-label="Nächster Monat">${I.r}</button></div>
-  <div class="cgrid" style="--pc:${pc(p)}" role="group" aria-label="${MOL[mo - 1]} ${y}, ${esc(P[p].n)}">${grid}</div>
-  <p class="clg" aria-hidden="true" style="--pc:${pc(p)}"><span><i class="l1"></i>1–2</span><span><i class="l2"></i>3–4</span><span><i class="l3"></i>5+ Punkte</span><span><i class="pz">${I.moon}</i>Pause</span></p>
+  <div class="cgrid ${P[p].c}" style="--pc:${pc(p)}" role="group" aria-label="${MOL[mo - 1]} ${y}, ${esc(P[p].n)}">${grid}</div>
+  <p class="clg ${P[p].c}" aria-hidden="true" style="--pc:${pc(p)}"><span><i class="l1"></i>1–2</span><span><i class="l2"></i>3–4</span><span><i class="l3"></i>5+ Punkte</span><span><i class="pz">${I.moon}</i>Pause</span><span><i class="rt"></i>Ruhetag</span></p>
   ${det}
   <div class="cst"><div><b>${ms.pts}</b><span>Punkte</span></div><div><b>${ms.act}</b><span>aktive Tage</span></div><div><b>${ms.n}</b><span>${ms.n === 1 ? 'Einheit' : 'Einheiten'}</span></div></div>
   ${top ? `<p class="meta ctop">Am häufigsten im ${MOL[mo - 1]}: <b>${esc(spName(top.k))}</b> (${top.c}-mal)</p>` : ''}
@@ -3210,6 +3220,7 @@ function sheetInfo(){
     body = pts + `<ul class="srules">${[
       li(I.plus, 'Die Leiste unten trägt deinen Sport für heute ein. Nochmal tippen nimmt ihn wieder raus.'),
       li(I.cal, 'Für andere Tage tippst du auf den Tag. Mehrere Sportarten pro Tag sind möglich, dazu eine kurze Notiz.'),
+      li(I.moon, 'Ein ruhiger, leerer Kreis ist ein Tag ohne Eintrag. Mit Mond ist es eine Pause, also krank oder Urlaub.'),
       li(I.smile, `Mit dem Gesicht neben ${og} Einträgen reagierst du. ${esc(other)} bekommt eine Mitteilung.`),
       li(I.bell, 'Die Glocke sammelt, was auf dich wartet: Pausen zum Bestätigen, Nachrichten, offene Strafen und Kisten.'),
       li(I.lock, 'Die Woche läuft von Montag bis Sonntag. Vergessenes trägst du bis zum Sonntag danach nach, solange für die Woche noch nichts gezogen ist.'),
@@ -4849,7 +4860,7 @@ function draw(){
   const th = $('#hero .th'); if (th) (th.querySelector('.wn') || th).append(w);
   $('#tbar span').textContent = $('#hero h1')?.textContent || '';
   const qh = qbarHTML(), qb = $('#qbar'); qb.innerHTML = qh; qb.hidden = !qh; document.body.classList.toggle('hasq', !!qh);
-  if (!qh || scrollY < 48) document.body.classList.remove('qmin');
+  if (!qh || scrollY < 12) document.body.classList.remove('qmin');
   // Fortschritt erscheint in der Farbe der Person, um die es auf der Seite geht
   document.body.classList.toggle('u-m', (S.tab === 'konto' ? S.kp : S.me) === 'maria');
   if (S.sheet?.kind === 'day') $('#panel').innerHTML = sheetDay();
@@ -4880,15 +4891,16 @@ function onScl(){
   sclRaf = requestAnimationFrame(() => { sclRaf = 0; if (S.sheet) return; const h = $('#hero h1'), tb = $('#tbar'); if (h && tb) document.body.classList.toggle('scl', h.getBoundingClientRect().bottom < tb.offsetHeight - 4); });
 }
 addEventListener('scroll', onScl, {passive:true});
-// Leiste „Heute“: klappt beim Runterscrollen weg und kommt beim Hochscrollen zurück, wie die Leisten in Safari
+// Leiste „Heute“: klappt beim Runterscrollen weg und kommt erst beim Hochscrollen zurück, wie die Leisten in Safari.
+// Am Seitenende bleibt sie weg. Das Nachfedern des iPhones am Rand (Werte außerhalb von 0 bis Ende) zählt nicht als Scrollen.
 let qY = 0, qAcc = 0;
 const qMin = on => document.body.classList.toggle('qmin', on);
 addEventListener('scroll', () => {
-  const y = Math.max(0, scrollY), dy = y - qY; qY = y;
-  if (!document.body.classList.contains('hasq') || S.sheet) return;
-  if (y < 48 || y >= document.documentElement.scrollHeight - innerHeight - 4){ qAcc = 0; return qMin(false); }
+  const end = Math.max(0, document.documentElement.scrollHeight - innerHeight), y = Math.min(end, Math.max(0, scrollY)), dy = y - qY; qY = y;
+  if (!document.body.classList.contains('hasq') || S.sheet || !dy) return;
+  if (y < 12){ qAcc = 0; return qMin(false); }
   qAcc = (dy > 0) === (qAcc > 0) ? qAcc + dy : dy;
-  if (qAcc > 28) qMin(true); else if (qAcc < -14) qMin(false);
+  if (qAcc > 12) qMin(true); else if (qAcc < -20) qMin(false);
 }, {passive:true});
 
 // Schriftgröße folgt der Textgröße des iPhones (Einstellungen > Anzeige & Helligkeit > Textgröße).
