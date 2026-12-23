@@ -3244,14 +3244,14 @@ function mainKonto(){
   // 1. Gezogene Strafen: jetzt dran
   if (drawn.length) out.push(`<section class="sec" data-st><h2>Jetzt dran</h2><div class="stack">${drawn.map(x => `<div class="card it now"><div class="ih"><span class="tag dk">${I.flag}Strafe</span><span class="meta">KW ${isoWeek(x.w)} · ${pts1(x.pts)}</span></div>
     <p class="big">${esc(x.item)}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}<p class="meta" style="margin-bottom:14px">Gezogen am ${fmtTs(x.drawnAt)}</p>${thrBlock(x)}
-    ${own ? `<button class="btn wide ${S.armed === x.id ? 'arm' : 'pri'}" data-a="done" data-v="${x.id}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich erledigt? Nochmal tippen' : I.ok + 'Erledigt'}</button>` : `<p class="hint" style="margin:0">Nur ${who} kann die Strafe abhaken.</p>`}</div>`).join('')}</div></section>`);
+    ${own ? `<button class="btn wide ${S.armed === x.id ? 'arm' : 'pri'}" data-a="done" data-v="${esc(x.id)}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich erledigt? Nochmal tippen' : I.ok + 'Erledigt'}</button>` : `<p class="hint" style="margin:0">Nur ${who} kann die Strafe abhaken.</p>`}</div>`).join('')}</div></section>`);
   // 2. Noch zu ziehen: als Stapel, gezogen wird die älteste
   if (undrawn.length || pend.length){
     const x = undrawn[0], n = undrawn.length;
     const stk = x ? `<div class="pstk${n > 1 ? ' n' + Math.min(3, n) : ''}"><div class="card it"><div class="ih"><span class="tag dk">${I.dice}${n === 1 ? 'Strafe ziehen' : `${n} Strafen ziehen`}</span><span class="meta">KW ${isoWeek(x.w)} · ${pts1(x.pts)}</span></div>
       <p class="big">${n === 1 ? 'Eine Strafe liegt bereit.' : `${n} Strafen liegen bereit.`}</p>
       ${!own ? `<p class="hint" style="margin:0">Nur ${who} kann ziehen.</p>` : !hasPen ? '<p class="hint" style="margin:0">Die Liste der Strafen wird noch hinterlegt.</p>'
-        : `<p class="hint">Das Los entscheidet.${n > 1 ? ' Danach ist die nächste dran.' : ''}</p><button class="btn dark wide" data-a="pen" data-v="${x.id}" ${live ? '' : 'disabled'}>${I.dice}Strafe ziehen</button>`}</div></div>` : '';
+        : `<p class="hint">Das Los entscheidet.${n > 1 ? ' Danach ist die nächste dran.' : ''}</p><button class="btn dark wide" data-a="pen" data-v="${esc(x.id)}" ${live ? '' : 'disabled'}>${I.dice}Strafe ziehen</button>`}</div></div>` : '';
     const pw = pend.map(y => `<p class="note">${I.lock}<span>KW ${isoWeek(y.w)}: ${own ? 'Deine Pause wartet noch auf Bestätigung. Danach steht fest, ob die Strafe bleibt.' : `Die Pause von ${who} wartet noch auf deine Bestätigung.`}</span></p>`).join('');
     out.push(`<section class="sec" data-st>${drawn.length ? '<h3>Danach</h3>' : '<h2>Strafen</h2>'}<div class="stack">${stk}${pw}</div></section>`);
   }
@@ -3261,19 +3261,19 @@ function mainKonto(){
     const doneSince = its.filter(x => x.kind === 'penalty' && x.doneAt >= since).length, tot = doneSince + blocking.length;
     const body = blocking.length ? `<div class="kpb"><div class="kbar" role="img" aria-label="${doneSince} von ${tot} Strafen erledigt">${[...Array(tot)].map((_, i) => `<i class="${i < doneSince ? 'on' : ''}"></i>`).join('')}</div><p>${doneSince} von ${tot} ${tot === 1 ? 'Strafe' : 'Strafen'} erledigt</p></div><p class="lockn">${I.lock}<span>${own ? 'Erst die Strafen, dann die Kiste.' : `${who} muss erst die Strafen erledigen.`}</span></p>`
       : !own ? `<p class="hint" style="margin:0">Nur ${who} kann sie öffnen.</p>` : !hasCats ? '<p class="hint" style="margin:0">Die Liste der Überraschungen wird noch hinterlegt.</p>'
-      : `<button class="btn pri wide" data-a="cats" data-v="${r.id}" ${live ? '' : 'disabled'}>${I.gift}Kiste öffnen</button>`;
+      : `<button class="btn pri wide" data-a="cats" data-v="${esc(r.id)}" ${live ? '' : 'disabled'}>${I.gift}Kiste öffnen</button>`;
     out.push(`<section class="sec" data-st><h2>${rewOpen.length > 1 ? `${rewOpen.length} Kisten` : own ? 'Deine Kiste' : 'Kiste'}</h2><div class="card kiste${blocking.length ? ' lkd' : ''}"><div class="kh2">${chestMini(false)}<div><p class="big">${blocking.length ? 'Noch verschlossen' : 'Bereit zum Öffnen'}</p><p class="meta">KW ${isoWeek(r.w)} · ${pts1(r.pts)}</p></div></div>${body}</div></section>`);
   }
   // 4. Inventar: gezogene Überraschungen, die noch eingelöst werden
   if (inv.length) out.push(`<section class="sec" data-st><h2>Inventar</h2><p class="hint">${own ? 'Sprecht ab, wann ihr sie einlöst.' : `Was ${who} noch einlösen kann.`}</p><div class="stack">${inv.map(x => { const u = catUI(x.cat), cn = catName(x.cat); return `<div class="card it"><div class="ih"><span class="tag ct" style="--kc:${u.c}">${I[u.i]}${esc(cn || 'Überraschung')}</span><span class="meta">KW ${isoWeek(x.w)}</span></div>
     <p class="big">${esc(x.item)}</p>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ''}<p class="meta" style="margin-bottom:14px">Gezogen am ${fmtTs(x.drawnAt)}</p>${thrBlock(x)}
-    ${own ? `<button class="btn wide ${S.armed === x.id ? 'arm' : 'out'}" data-a="done" data-v="${x.id}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich eingelöst? Nochmal tippen' : I.ok + 'Als eingelöst markieren'}</button>` : `<p class="hint" style="margin:0">Nur ${who} kann sie als eingelöst markieren.</p>`}</div>`; }).join('')}</div></section>`);
+    ${own ? `<button class="btn wide ${S.armed === x.id ? 'arm' : 'out'}" data-a="done" data-v="${esc(x.id)}" ${canWrite() ? '' : 'disabled'}>${S.armed === x.id ? 'Wirklich eingelöst? Nochmal tippen' : I.ok + 'Als eingelöst markieren'}</button>` : `<p class="hint" style="margin:0">Nur ${who} kann sie als eingelöst markieren.</p>`}</div>`; }).join('')}</div></section>`);
   if (!out.length) out.push(`<section class="sec" data-st>${emptyBox('Alles erledigt.', `Ab ${baseTh(monday(today())).win} Punkten in einer Woche gibt es eine Kiste.`)}</section>`);
   // 5. Verlauf
   if (done.length){
     const cnt = x => { const k = thread(x.id).length; return k ? ` · <span class="cnt" aria-label="${k} ${k === 1 ? 'Nachricht' : 'Nachrichten'}">${I.chat}${k}</span>` : ''; };
     const list = S.kAll ? done : done.slice(0, 5);
-    out.push(`<section class="sec" data-st><h2>Verlauf</h2><div class="card list">${list.map(x => `<button class="li vl" data-a="item" data-v="${x.id}"><span class="vi ${x.kind === 'reward' ? 'rw' : 'pn'}">${x.kind === 'reward' ? I[catUI(x.cat).i] : I.flag}</span><span class="lt">${esc(x.item)}</span><span class="meta">${x.kind === 'reward' ? 'eingelöst' : 'erledigt'} ${fmtTs(x.doneAt)} · KW ${isoWeek(x.w)}${cnt(x)}</span></button>`).join('')}</div>
+    out.push(`<section class="sec" data-st><h2>Verlauf</h2><div class="card list">${list.map(x => `<button class="li vl" data-a="item" data-v="${esc(x.id)}"><span class="vi ${x.kind === 'reward' ? 'rw' : 'pn'}">${x.kind === 'reward' ? I[catUI(x.cat).i] : I.flag}</span><span class="lt">${esc(x.item)}</span><span class="meta">${x.kind === 'reward' ? 'eingelöst' : 'erledigt'} ${fmtTs(x.doneAt)} · KW ${isoWeek(x.w)}${cnt(x)}</span></button>`).join('')}</div>
       ${done.length > 5 ? `<button class="lk" data-a="kall">${S.kAll ? 'Weniger anzeigen' : `Alle ${done.length} anzeigen`}</button>` : ''}</section>`);
   }
   return `${own ? '' : `<p class="hint">Du siehst das Konto von ${who}.</p>`}${out.join('')}`;
