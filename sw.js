@@ -6,6 +6,8 @@
 
 const CACHE = 'forme-app-v1';
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
+// Zeichnungen der Übungen: ändern sich nie unter demselben Namen, deshalb sind sie auch bei schlechtem Netz sofort da
+const FIGS = 'uebungen-1.json';
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@';
 
 // Antworten mit Weiterleitung kann Safari nicht für Seitenaufrufe verwenden: deshalb sauber neu verpacken
@@ -21,6 +23,7 @@ self.addEventListener('install', (e) => {
     await Promise.all(CORE.map(async (u) => {
       try { const res = await fetch(new Request(u, {cache: 'reload'})); if (res.ok) await c.put(u, await clean(res)); } catch {}
     }));
+    try { if (!(await c.match(FIGS))) { const res = await fetch(FIGS); if (res.ok) await c.put(FIGS, await clean(res)); } } catch {}
     // Die Supabase-Bibliothek gleich mitnehmen, damit schon der erste Start ohne Netz klappt
     try {
       const html = await (await c.match('index.html'))?.text();
@@ -43,6 +46,7 @@ self.addEventListener('fetch', (e) => {
   if (url.href.startsWith(LIB)) { e.respondWith(libFirst(req)); return; }
   // Alles andere von fremden Adressen (Supabase, Fotos) geht direkt ins Netz
   if (url.origin !== self.location.origin) return;
+  if (url.href === new URL(FIGS, self.registration.scope).href) { e.respondWith(libFirst(req)); return; }
   const nav = req.mode === 'navigate';
   const key = nav ? new URL('index.html', self.registration.scope).href : url.origin + url.pathname;
   e.respondWith(netFirst(e, req, key, nav ? 3500 : 5000));

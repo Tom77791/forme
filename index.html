@@ -13,6 +13,10 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#F3F2F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script>
+// Hell oder dunkel fest eingestellt: gleich zu Beginn, damit nichts aufblitzt
+try { const t = localStorage.getItem('forme.theme'); if (t === 'light' || t === 'dark'){ document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = t === 'dark' ? '#000000' : '#F3F2F0'; }); } } catch {}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%23F1E8DA'/%3E%3Cstop offset='1' stop-color='%23E3D6C2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='230' fill='url(%23bg)'/%3E%3Cg fill='%23D9581E'%3E%3Cg transform='translate(146.57 628.16) scale(0.270491 -0.270491)'%3E%3Cpath transform='translate(0 0)' d='M276 782Q304 782 325.5 774.5Q347 767 363 755Q378 743 386.0 727.0Q394 711 394 693Q394 670 379.0 655.0Q364 640 341 640Q319 640 302.5 654.5Q286 669 286 694Q286 715 297.5 728.0Q309 741 328 745Q325 754 312.5 760.5Q300 767 279 767Q256 767 239.5 757.0Q223 747 214 730Q202 709 199.0 667.5Q196 626 196 540V514H303V494H196V103Q196 54 224.5 37.5Q253 21 302 21V0Q279 1 237.0 2.5Q195 4 148 4Q114 4 80.5 2.5Q47 1 30 0V21Q71 21 88.5 36.0Q106 51 106 93V494H26V514H106Q106 573 111.0 613.0Q116 653 127.0 681.5Q138 710 157 732Q177 755 208.0 768.5Q239 782 276 782Z'/%3E%3Cpath transform='translate(332 0)' d='M274 529Q338 529 389.0 501.0Q440 473 470.5 413.0Q501 353 501 257Q501 161 470.5 101.5Q440 42 389.0 14.0Q338 -14 274 -14Q211 -14 159.5 14.0Q108 42 77.5 101.5Q47 161 47 257Q47 353 77.5 413.0Q108 473 159.5 501.0Q211 529 274 529ZM274 509Q217 509 180.5 450.0Q144 391 144 257Q144 123 180.5 64.5Q217 6 274 6Q331 6 367.5 64.5Q404 123 404 257Q404 391 367.5 450.0Q331 509 274 509Z'/%3E%3Cpath transform='translate(880 0)' d='M340 529Q367 529 387.5 518.0Q408 507 419.5 489.5Q431 472 431 450Q431 425 415.5 406.0Q400 387 374 387Q353 387 337.0 400.5Q321 414 321 439Q321 458 331.5 471.5Q342 485 355 493Q348 503 334 503Q303 503 277.0 484.5Q251 466 233.0 437.0Q215 408 205.0 375.5Q195 343 195 315V103Q195 54 223.5 37.5Q252 21 301 21V0Q278 1 236.0 2.5Q194 4 147 4Q113 4 79.5 2.5Q46 1 29 0V21Q70 21 87.5 36.0Q105 51 105 93V406Q105 451 89.0 472.5Q73 494 29 494V515Q61 512 91 512Q120 512 146.5 515.5Q173 519 195 526V401Q206 430 226.5 459.5Q247 489 276.0 509.0Q305 529 340 529Z'/%3E%3Cpath transform='translate(1325 0)' d='M359 529Q394 529 420.0 519.0Q446 509 463 491Q482 471 489.0 439.0Q496 407 496 360V93Q496 51 513.5 36.0Q531 21 572 21V0Q555 1 520.0 2.5Q485 4 452 4Q419 4 387.5 2.5Q356 1 340 0V21Q376 21 391.0 36.0Q406 51 406 93V382Q406 413 402.0 439.0Q398 465 382.0 481.0Q366 497 330 497Q291 497 260.5 473.0Q230 449 212.5 407.5Q195 366 195 315V93Q195 51 210.0 36.0Q225 21 261 21V0Q245 1 213.5 2.5Q182 4 149 4Q116 4 81.0 2.5Q46 1 29 0V21Q70 21 87.5 36.0Q105 51 105 93V406Q105 451 89.0 472.5Q73 494 29 494V515Q61 512 91 512Q120 512 146.5 515.5Q173 519 195 526V408Q221 473 266.0 501.0Q311 529 359 529ZM660 529Q695 529 721.0 519.0Q747 509 764 491Q783 471 790.0 439.0Q797 407 797 360V93Q797 51 814.5 36.0Q832 21 873 21V0Q856 1 821.0 2.5Q786 4 753 4Q720 4 688.5 2.5Q657 1 641 0V21Q677 21 692.0 36.0Q707 51 707 93V382Q707 413 703.0 439.0Q699 465 683.0 481.0Q667 497 631 497Q592 497 561.5 473.0Q531 449 513.5 408.0Q496 367 496 316L493 409Q520 478 566.0 503.5Q612 529 660 529Z'/%3E%3Cpath transform='translate(2213 0)' d='M272 529Q360 529 409.5 475.5Q459 422 459 309H106L105 328H363Q365 377 355.0 418.5Q345 460 323.5 485.0Q302 510 268 510Q222 510 186.5 464.0Q151 418 144 318L147 314Q145 299 144.0 281.0Q143 263 143 245Q143 177 165.0 128.0Q187 79 222.5 53.5Q258 28 296 28Q326 28 353.0 37.5Q380 47 403.0 69.0Q426 91 443 128L463 120Q452 87 427.0 56.0Q402 25 364.0 5.5Q326 -14 276 -14Q204 -14 152.5 19.0Q101 52 73.5 110.5Q46 169 46 245Q46 333 74.0 396.5Q102 460 153.0 494.5Q204 529 272 529Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{color-scheme:light dark;--ts:1;--tsd:1;
@@ -1215,7 +1219,6 @@ html.shon,html.shon body{background:#000}
 body.qmin .qb{transform:translateY(28px) scale(.92);opacity:0;visibility:hidden;pointer-events:none;transition:transform 380ms var(--ease),opacity 200ms var(--ease),visibility 0s 380ms}
 /* Leiste „Heute“ als klares Glas: heller Rand wie eine Lichtkante, kräftigerer Schatten, dahinter blendet der Inhalt weich aus */
 .qb{height:56px;border-radius:28px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.62),rgba(255,255,255,.24)),light-dark(rgba(255,255,255,.3),rgba(255,255,255,.1)));-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.06);backdrop-filter:blur(10px) saturate(200%) brightness(1.06);box-shadow:inset 0 1.5px 1px -.5px light-dark(#fff,rgba(255,255,255,.65)),inset 0 -1.5px 1.5px -.5px light-dark(rgba(255,255,255,.85),rgba(255,255,255,.3)),inset 8px 0 12px -10px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2)),inset -8px 0 12px -10px light-dark(rgba(255,255,255,.9),rgba(255,255,255,.2)),0 0 0 .5px light-dark(rgba(0,0,0,.16),rgba(255,255,255,.18)),0 12px 28px light-dark(rgba(0,0,0,.2),rgba(0,0,0,.6)),0 2px 6px light-dark(rgba(0,0,0,.1),rgba(0,0,0,.3))}
-@media(prefers-color-scheme:dark){.qb{-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.15);backdrop-filter:blur(10px) saturate(200%) brightness(1.15)}}
 .qh{font-size:calc(14px*var(--ts));color:var(--ink)}
 .qb .i{width:23px;height:23px;stroke-width:1.8}
 .qb button[aria-pressed=true]{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 2px 6px rgba(0,0,0,.18)}
@@ -1299,6 +1302,156 @@ html.shon #tbar{visibility:hidden}
 .sh-h{position:sticky;top:0;z-index:3;background:var(--card);margin:0 -20px 6px;padding:24px 20px 10px}
 .sh-h::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--fill2)}
 .panel.scd .sh-h{box-shadow:0 .5px 0 var(--line2)}
+/* Training: Körper als Menü, Übungsliste, Übung mit Verlauf */
+body.gy .page{height:100dvh;min-height:0;overflow:hidden;overflow:clip}
+body.gy main{padding:0}
+body.gy #hero{position:relative;z-index:1}
+.gy-st{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));color:var(--mute)}
+.gy-run{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ut)}
+.gy-run i{width:8px;height:8px;border-radius:50%;background:var(--uc);flex:none}
+.gy-end{position:relative;flex:none;min-height:36px;padding:0 14px;border-radius:18px;background:var(--ink);color:var(--inv);font-weight:600;transition:transform 100ms var(--ease)}
+.gy-end::after{content:"";position:absolute;inset:-5px}
+.gy-end:active{transform:scale(.97)}
+:root{--zone:light-dark(#C8C5BD,#545458);--zrest:light-dark(#E1DFD9,#2A2A2C);--zgold:light-dark(#E8B62C,#F4CA4A)}
+#gys{position:fixed;inset:0;z-index:0;overflow:hidden;overflow:clip;-webkit-user-select:none;user-select:none}
+#gys,#gyl{transition:transform 460ms var(--ease)}
+body.gyx-on #gys,body.gyx-on #gyl{transform:translateX(-24%)}
+#gys>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gys .z{cursor:pointer}
+.z{fill:var(--zone);stroke:var(--zone);stroke-width:2.5;stroke-linejoin:round;transition:fill 500ms ease,stroke 500ms ease,opacity 160ms ease}
+.z.l1{fill:var(--uc);stroke:var(--uc)}
+.z.l2{fill:var(--zgold);stroke:var(--zgold)}
+.z.dim{fill:var(--zrest);stroke:var(--zrest)}
+#gys .z:active{opacity:.7}
+.z .hit{fill:transparent;stroke:transparent;stroke-width:20}
+.zn{fill:var(--zrest);stroke:var(--zrest);stroke-width:2.5;stroke-linejoin:round}
+#gy-ui{position:absolute;inset:0;pointer-events:none}
+#gy-ui>svg{position:absolute;inset:0;width:100%;height:100%}
+#gy-ui .gy-ln{fill:none;stroke:var(--mute);stroke-width:1;stroke-opacity:.7}
+#gy-ui .gy-pt{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}
+.gy-lb{position:absolute;left:0;top:0;height:44px;padding:0 6px;margin:0 -6px;display:flex;align-items:center;font-size:calc(17px*var(--ts));font-weight:600;white-space:nowrap;pointer-events:auto}
+.gy-lb span{transition:transform 100ms var(--ease)}
+.gy-lb:active span{transform:scale(.97)}
+.gy-vh{position:absolute;left:0;top:0;font-size:calc(13px*var(--ts));line-height:18px;color:var(--mute);white-space:nowrap}
+#gyl{position:fixed;inset:0;z-index:30;overflow:hidden;overflow:clip;pointer-events:none}
+.gy-rd{position:relative;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(0,0,0,.05);display:grid;place-items:center;flex:none;transition:transform 100ms var(--ease)}
+.gy-rd:active{transform:scale(.94)}
+.gy-rd .i{stroke-width:2}
+#gyl .gy-rd{position:absolute;left:max(16px,calc(50% - 264px));top:max(12px,env(safe-area-inset-top));pointer-events:auto}
+.gy-sh{position:absolute;left:0;right:0;bottom:-40px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;border-radius:32px 32px 0 0;background:var(--card);box-shadow:0 -1px 0 var(--line),0 -12px 32px rgba(0,0,0,.06);pointer-events:auto;will-change:transform}
+.gy-gr{flex:none;padding:8px 20px 12px;touch-action:none;cursor:grab}
+.gy-gr>i{display:block;width:36px;height:5px;border-radius:3px;background:var(--fill2);margin:0 auto 14px}
+.gy-gr>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gy-gr h2{margin:0;font-size:calc(28px*var(--tsd));line-height:calc(34px*var(--tsd));letter-spacing:-.02em}
+.gy-gr span{font-size:calc(15px*var(--ts));color:var(--mute);white-space:nowrap}
+.gy-sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 12px calc(56px + env(safe-area-inset-bottom))}
+.gy-sc::-webkit-scrollbar,.gy-xs::-webkit-scrollbar{display:none}
+.gy-sc h3{margin:14px 8px 2px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));font-weight:400;color:var(--ink2)}
+.gy-sc h3:first-child{margin-top:2px}
+.gy-it{width:100%;min-height:96px;padding:8px;display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;transition:transform 100ms var(--ease),background-color 160ms}
+.gy-it:active{transform:scale(.985);background:var(--sel)}
+.gy-it>svg:first-child{flex:none;width:92px;height:80px;border-radius:16px;background:var(--well);display:block}
+.gy-it>span{flex:1;min-width:0}
+.gy-it b{display:block;font-size:calc(17px*var(--ts));line-height:calc(22px*var(--ts));font-weight:600}
+.gy-it small{display:block;margin-top:2px;font-family:var(--round);font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));color:var(--mute)}
+.gy-it small.on{color:var(--ut);font-weight:600}
+.gy-it .i{width:15px;height:15px;stroke-width:2;color:var(--mute)}
+.gy-hl{fill:var(--uc)}.gy-ik{fill:var(--ink);fill-rule:evenodd}
+#gyx{position:fixed;inset:0;z-index:35;background:var(--bg);transform:translateX(100%);transition:transform 460ms var(--ease)}
+#gyx.on{transform:none}
+#gyx.now{transition:none}
+.gy-in{position:relative;height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column}
+.gy-bar{flex:none;display:flex;align-items:center;justify-content:space-between;padding:max(12px,env(safe-area-inset-top)) 16px 6px}
+.gy-bar span{font-size:calc(15px*var(--ts));color:var(--mute)}
+.gy-bar i{width:44px}
+.gy-xs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px calc(max(env(safe-area-inset-bottom),18px) + 92px);scroll-padding-bottom:calc(max(env(safe-area-inset-bottom),18px) + 92px)}
+.gy-fig{position:relative;height:clamp(150px,23dvh,240px);background:var(--card);border-radius:22px;overflow:hidden}
+.gy-fig svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.gy-fig g{transition:opacity 420ms ease}
+.gy-fig button{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 14px 13px;font-size:calc(13px*var(--ts));line-height:18px;font-weight:500;color:var(--mute);border-radius:22px}
+.gy-fig button span{display:flex;align-items:center;gap:6px}
+.gy-fig button i{width:6px;height:6px;border-radius:50%;background:var(--zone)}
+.gy-fig button i.on{background:var(--ink)}
+.gy-xs h2{margin:12px 4px 0;font-size:calc(28px*var(--tsd));line-height:calc(34px*var(--tsd));letter-spacing:-.02em;text-wrap:balance}
+.gy-xs h2.lg{font-size:calc(24px*var(--tsd));line-height:calc(30px*var(--tsd))}
+.gy-h{margin:0 4px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));color:var(--mute)}
+.gy-ch{margin-top:12px;background:var(--card);border-radius:22px;padding:12px 0 6px;overflow:hidden}
+.gy-ch>div{display:flex;justify-content:space-between;gap:12px;padding:0 16px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts))}
+.gy-ch>div b{font-weight:600}
+.gy-ch>div span{font-weight:500;color:var(--ut);text-align:right}
+.gy-ch>div span.at{font-family:var(--round);font-weight:600;color:var(--ink)}
+.gy-ch svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none}
+.gy-ch p{padding:2px 16px 8px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));color:var(--mute)}
+.gc-b{fill:var(--us)}.gc-x{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round}
+.gc-l{fill:none;stroke:var(--uc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gc-d{fill:var(--uc);stroke:var(--card);stroke-width:1.5}
+.gc-s{fill:none;stroke:var(--uc);stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
+.gc-p{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.gc-n{fill:var(--uc);stroke:var(--card);stroke-width:3}
+.gc-t{font-family:var(--round);font-size:13px;font-weight:600;fill:var(--ink);stroke:var(--card);stroke-width:5px;stroke-linejoin:round;paint-order:stroke;text-anchor:middle}
+.gc-f{font-size:12px;fill:var(--mute)}.gc-h{font-size:12px;font-weight:600;fill:var(--ink);text-anchor:middle}
+.gy-rows{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.gy-row{min-height:44px;padding:0 18px 0 16px;border-radius:18px;background:var(--fill);display:flex;align-items:center;font-family:var(--round);font-size:calc(17px*var(--ts));color:var(--ink2);width:100%;text-align:left}
+.gy-row em{width:28px;font-style:normal;flex:none}
+.gy-row.ok{background:var(--us);color:var(--ink);font-weight:600;transition:transform 100ms var(--ease)}
+.gy-row.ok:active{transform:scale(.985)}
+.gy-row.ok em,.gy-row.ok .i{color:var(--ut)}
+.gy-row.ok span{flex:1}
+.gy-row .i{width:22px;height:22px;stroke-width:2.4}
+.gy-ed{background:var(--card);border-radius:22px;padding:10px;box-shadow:0 0 0 .5px var(--line),0 1px 2px rgba(0,0,0,.05)}
+.gy-ed>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 6px 8px;font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts))}
+.gy-ed>div:first-child b{font-weight:600}
+.gy-ed>div:first-child span{font-family:var(--round);color:var(--mute)}
+.gy-del{position:relative;color:var(--red);font-weight:600}
+.gy-del::after{content:"";position:absolute;inset:-12px -8px}
+.gy-ctl{display:flex;gap:8px;align-items:center}
+.gy-sp{flex:1;height:60px;border-radius:30px;background:var(--fill);display:flex;align-items:center;justify-content:space-between}
+.gy-sp.w{flex:1.24}
+.gy-sp button{width:40px;height:60px;display:grid;place-items:center;flex:none;border-radius:30px;touch-action:manipulation;transition:transform 100ms var(--ease)}
+.gy-sp button:active{transform:scale(.88)}
+.gy-sp .i{width:22px;height:22px;stroke-width:2.2}
+.gy-sp label{flex:1;min-width:0;text-align:center;cursor:text}
+.gy-sp input{display:block;width:100%;height:28px;padding:0;border:0;border-radius:8px;background:none;text-align:center;font-family:var(--round);font-size:calc(22px*var(--tsd));font-weight:600;font-variant-numeric:tabular-nums;outline:none}
+@media(max-width:389px){.gy-ctl{gap:6px}.gy-sp button{width:36px}}
+@media(max-width:359px){.gy-sp button{width:29px}.gy-sp .i{width:18px;height:18px}.gy-sp input{font-size:20px}.gy-sp small{font-size:11px}.gy-ctl .gy-ok{width:52px;height:52px}}
+.gy-sp:focus-within{box-shadow:inset 0 0 0 2px var(--ink)}
+.gy-sp:has(button:focus){box-shadow:none}
+.gy-sp input.s{font-size:calc(18px*var(--tsd))}
+.gy-sp small{display:block;width:max-content;margin-left:50%;transform:translateX(-50%);font-size:calc(12px*var(--tsd));line-height:14px;color:var(--mute);white-space:nowrap}
+.gy-ok{flex:none;width:60px;height:60px;border-radius:50%;background:var(--ink);color:var(--inv);display:grid;place-items:center;transition:transform 100ms var(--ease)}
+.gy-ok:active{transform:scale(.94)}
+.gy-ok .i{width:24px;height:24px;stroke-width:2.4}
+.gy-more{min-height:44px;font-size:calc(15px*var(--ts));font-weight:600;color:var(--ink2);text-align:center;border-radius:18px}
+.gy-more:active{background:var(--sel)}
+.gy-ft{position:absolute;left:0;right:0;bottom:0;padding:28px 16px max(env(safe-area-inset-bottom),18px);background:linear-gradient(to bottom,transparent,var(--bg) 28px);pointer-events:none}
+.gy-ft .btn{pointer-events:auto;min-height:56px;border-radius:28px;background:var(--fill2);color:var(--ink);transition:transform 100ms var(--ease),background-color 240ms,color 240ms}
+.gy-ft .btn.go{background:var(--ink);color:var(--inv)}
+/* Training beendet */
+.gyd-t{display:flex;align-items:center;gap:14px}
+.gyd-t>i{width:56px;height:56px;flex:none;border-radius:50%;background:var(--us);color:var(--ut);display:grid;place-items:center;font-style:normal;font-family:var(--round);font-size:22px;font-weight:600}
+.gyd-t>i .i{width:26px;height:26px;stroke-width:2.4}
+.gyd-t p{font-size:calc(15px*var(--ts));line-height:calc(20px*var(--ts));color:var(--mute)}
+.gyd-t b{display:block;font-size:calc(17px*var(--ts));line-height:calc(22px*var(--ts));font-weight:600;color:var(--ink)}
+.gyd-b{margin-top:20px;display:flex;align-items:center;gap:22px}
+.gyd-b>svg{width:66px;height:188px;flex:none}
+.gyd-b ul{list-style:none;margin:0;padding:0;flex:1}
+.gyd-b li{display:flex;align-items:center;gap:10px;min-height:36px;font-size:calc(17px*var(--ts));font-weight:600}
+.gyd-b li i{width:14px;height:14px;border-radius:5px;background:var(--uc);flex:none;transition:background-color 500ms ease}
+.gyd-b li i.g{background:var(--zgold)}
+.gyd-b li span{margin-left:auto;font-size:calc(15px*var(--ts));font-weight:400;color:var(--mute);text-align:right}
+.gyd-s{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gyd-s div{background:var(--well);border-radius:14px;padding:10px 12px}
+.gyd-s b{display:block;font-family:var(--round);font-size:calc(22px*var(--tsd));line-height:calc(28px*var(--tsd));font-weight:600}
+.gyd-s span{font-size:calc(13px*var(--ts));color:var(--mute)}
+.gyd-l{margin-top:8px}
+.gyd-l .rr{border-top:0;padding:10px 2px}
+.gyd-l .rr span:last-child{font-family:var(--round);color:var(--mute);white-space:nowrap}
+.gyd-l .rr+.rr{border-top:.5px solid var(--line)}
+@media(hover:hover) and (pointer:fine){.gy-it:hover{background:var(--sel)}}
+@media(prefers-reduced-motion:reduce){#gys,#gyl,#gyx{transition:none}body.gyx-on #gys,body.gyx-on #gyl{transform:none}.z,.gy-fig g{transition:none}}
+/* Hell oder Dunkel fest eingestellt: gilt auch für die Glasleiste */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qb{-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.15);backdrop-filter:blur(10px) saturate(200%) brightness(1.15)}}
+:root[data-theme=dark] .qb{-webkit-backdrop-filter:blur(10px) saturate(200%) brightness(1.15);backdrop-filter:blur(10px) saturate(200%) brightness(1.15)}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -1309,6 +1462,7 @@ html.shon #tbar{visibility:hidden}
   <template id="wm"><svg viewBox="0 0 2719 796" aria-hidden="true"><path d="M276 0Q304 0 325.5 7.5Q347 15 363 27Q378 39 386.0 55.0Q394 71 394 89Q394 112 379.0 127.0Q364 142 341 142Q319 142 302.5 127.5Q286 113 286 88Q286 67 297.5 54.0Q309 41 328 37Q325 28 312.5 21.5Q300 15 279 15Q256 15 239.5 25.0Q223 35 214 52Q202 73 199.0 114.5Q196 156 196 242V268H303V288H196V679Q196 728 224.5 744.5Q253 761 302 761V782Q279 781 237.0 779.5Q195 778 148 778Q114 778 80.5 779.5Q47 781 30 782V761Q71 761 88.5 746.0Q106 731 106 689V288H26V268H106Q106 209 111.0 169.0Q116 129 127.0 100.5Q138 72 157 50Q177 27 208.0 13.5Q239 0 276 0Z M606 253Q670 253 721.0 281.0Q772 309 802.5 369.0Q833 429 833 525Q833 621 802.5 680.5Q772 740 721.0 768.0Q670 796 606 796Q543 796 491.5 768.0Q440 740 409.5 680.5Q379 621 379 525Q379 429 409.5 369.0Q440 309 491.5 281.0Q543 253 606 253ZM606 273Q549 273 512.5 332.0Q476 391 476 525Q476 659 512.5 717.5Q549 776 606 776Q663 776 699.5 717.5Q736 659 736 525Q736 391 699.5 332.0Q663 273 606 273Z M1220 253Q1247 253 1267.5 264.0Q1288 275 1299.5 292.5Q1311 310 1311 332Q1311 357 1295.5 376.0Q1280 395 1254 395Q1233 395 1217.0 381.5Q1201 368 1201 343Q1201 324 1211.5 310.5Q1222 297 1235 289Q1228 279 1214 279Q1183 279 1157.0 297.5Q1131 316 1113.0 345.0Q1095 374 1085.0 406.5Q1075 439 1075 467V679Q1075 728 1103.5 744.5Q1132 761 1181 761V782Q1158 781 1116.0 779.5Q1074 778 1027 778Q993 778 959.5 779.5Q926 781 909 782V761Q950 761 967.5 746.0Q985 731 985 689V376Q985 331 969.0 309.5Q953 288 909 288V267Q941 270 971 270Q1000 270 1026.5 266.5Q1053 263 1075 256V381Q1086 352 1106.5 322.5Q1127 293 1156.0 273.0Q1185 253 1220 253Z M1684 253Q1719 253 1745.0 263.0Q1771 273 1788 291Q1807 311 1814.0 343.0Q1821 375 1821 422V689Q1821 731 1838.5 746.0Q1856 761 1897 761V782Q1880 781 1845.0 779.5Q1810 778 1777 778Q1744 778 1712.5 779.5Q1681 781 1665 782V761Q1701 761 1716.0 746.0Q1731 731 1731 689V400Q1731 369 1727.0 343.0Q1723 317 1707.0 301.0Q1691 285 1655 285Q1616 285 1585.5 309.0Q1555 333 1537.5 374.5Q1520 416 1520 467V689Q1520 731 1535.0 746.0Q1550 761 1586 761V782Q1570 781 1538.5 779.5Q1507 778 1474 778Q1441 778 1406.0 779.5Q1371 781 1354 782V761Q1395 761 1412.5 746.0Q1430 731 1430 689V376Q1430 331 1414.0 309.5Q1398 288 1354 288V267Q1386 270 1416 270Q1445 270 1471.5 266.5Q1498 263 1520 256V374Q1546 309 1591.0 281.0Q1636 253 1684 253ZM1985 253Q2020 253 2046.0 263.0Q2072 273 2089 291Q2108 311 2115.0 343.0Q2122 375 2122 422V689Q2122 731 2139.5 746.0Q2157 761 2198 761V782Q2181 781 2146.0 779.5Q2111 778 2078 778Q2045 778 2013.5 779.5Q1982 781 1966 782V761Q2002 761 2017.0 746.0Q2032 731 2032 689V400Q2032 369 2028.0 343.0Q2024 317 2008.0 301.0Q1992 285 1956 285Q1917 285 1886.5 309.0Q1856 333 1838.5 374.0Q1821 415 1821 466L1818 373Q1845 304 1891.0 278.5Q1937 253 1985 253Z M2485 253Q2573 253 2622.5 306.5Q2672 360 2672 473H2319L2318 454H2576Q2578 405 2568.0 363.5Q2558 322 2536.5 297.0Q2515 272 2481 272Q2435 272 2399.5 318.0Q2364 364 2357 464L2360 468Q2358 483 2357.0 501.0Q2356 519 2356 537Q2356 605 2378.0 654.0Q2400 703 2435.5 728.5Q2471 754 2509 754Q2539 754 2566.0 744.5Q2593 735 2616.0 713.0Q2639 691 2656 654L2676 662Q2665 695 2640.0 726.0Q2615 757 2577.0 776.5Q2539 796 2489 796Q2417 796 2365.5 763.0Q2314 730 2286.5 671.5Q2259 613 2259 537Q2259 449 2287.0 385.5Q2315 322 2366.0 287.5Q2417 253 2485 253Z"/></svg></template>
   <div id="tbar" aria-hidden="true"><span></span></div>
   <div class="page">
+  <div id="gys" hidden></div>
   <header class="wrap top"></header>
   <button class="me" id="who" data-a="who" hidden aria-label="Dein Konto"></button>
   <div class="wrap" id="hero"><div class="th"><h1>Aktivität</h1></div><p class="sub">Lädt …</p></div>
@@ -1322,7 +1476,10 @@ html.shon #tbar{visibility:hidden}
     <button data-a="tab" data-v="konto"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 9h18M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.2C6 9 9 9 12 9zM12 9c1.5-3.5 6-4 6-1.2C18 9 15 9 12 9z"/></svg><span class="vh">Konto</span><span class="vh nd"></span></button>
     <button data-a="tab" data-v="koerper"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="4.6" r="2.1"/><path d="M5 9.2l7 1.6 7-1.6M12 10.8v4.4M8.6 20.6l3.4-5.4 3.4 5.4"/></svg><span class="vh">Körper</span><span class="vh nd"></span></button>
     <button data-a="tab" data-v="ziele"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg><span class="vh">Ziele</span><span class="vh nd"></span></button>
+    <button data-a="tab" data-v="training"><svg class="i" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg><span class="vh">Training</span><span class="vh nd"></span></button>
   </div></nav>
+  <div id="gyl" hidden><button class="gy-rd" data-a="gyback" aria-label="Zurück zum Körper"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></svg></button><section class="gy-sh" aria-labelledby="gyl-t"><div class="gy-gr"><i></i><div><h2 id="gyl-t" tabindex="-1" style="outline:none"></h2><span></span></div></div><div class="gy-sc"></div></section></div>
+  <section id="gyx" aria-labelledby="gyx-t" hidden></section>
 </div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-a="close"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1" id="panel"></div></div>
 <div id="login" hidden role="dialog" aria-modal="true" aria-label="Anmelden"></div>
@@ -1367,8 +1524,8 @@ const METRICS = [
 ];
 // Gewicht wird schnell und häufig eingetragen, alles andere im Monats-Update
 const MMET = METRICS.filter(m => m.k !== 'weight');
-const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', koerper:'Körper', ziele:'Ziele'};
-const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights','rests'];
+const TABS = {aktivitaet:'Aktivität', tabelle:'Tabelle', konto:'Konto', koerper:'Körper', ziele:'Ziele', training:'Training'};
+const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights','rests','gym'];
 const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const WDL = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MO = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -1387,6 +1544,7 @@ const I = {
   ck:'<svg class="i ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   ok:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
   pz:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 9v6M14 9v6"/></svg>',
   moon:'<svg class="i" viewBox="0 0 24 24"><path d="M19 14.6A7.6 7.6 0 0 1 9.4 5a7.6 7.6 0 1 0 9.6 9.6z"/></svg>',
   palm:'<svg class="i" viewBox="0 0 24 24"><path d="M12.4 10.4c1 3.4.9 6.8-.4 10.1M8 20.5h8"/><path d="M12.4 10.4C11 7.2 7.600 6.200 4.400 8.200M12.400 10.400c-2.800-.9-5.600.6-6.600 3.800M12.400 10.400C12 7 14.400 4.400 18 4.800M12.400 10.400c2.400-2 5.800-1.400 7.400 1.600"/></svg>',
@@ -1936,7 +2094,7 @@ async function flush(path){
   } finally { busy.delete(path); inflight.delete(path); }
   if (net) wentOffline();
   else if (S.offq && !queue.size){ S.offq = false; render(); }
-  if (failed) writeFailed(failed);
+  if (failed) writeFailed(failed, path);
 }
 /* ---------- Offline: letzter Stand und Warteschlange ---------- */
 // Der zuletzt geladene Stand liegt auf dem Gerät, damit forme auch ohne Netz startet.
@@ -2014,13 +2172,13 @@ addEventListener('online', () => {
   if (S.auth !== 'in') return;
   if (S.mode === 'offline') reconnect(); else { loadAll(); qFlush(); }
 });
-function writeFailed(e){
+function writeFailed(e, path = ''){
   const m = String(e?.message || '');
   if (/^forme: /.test(m)) toast(m.slice(7));
   else if (e?.code === '42501' || /row-level security|permission/i.test(m)) toast('Speichern nicht erlaubt. Du kannst nur deine eigenen Einträge ändern.');
   else if (e?.code === 'PGRST301' || /jwt/i.test(m)) toast('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.');
   else if (isNet(e)) toast('Keine Verbindung. Deine Änderung wurde nicht gespeichert.');
-  else if (/docs_bereiche/.test(m)) toast('Dafür fehlt noch das Datenbank-Update (7-ruhetage.sql).');
+  else if (/docs_bereiche/.test(m)) toast(`Dafür fehlt noch das Datenbank-Update (${/^gym\//.test(path) ? '8-training.sql' : '7-ruhetage.sql'}).`);
   else toast('Speichern fehlgeschlagen. Bitte noch einmal versuchen.');
   if (S.sheet?.kind === 'cheer' && S.sheet.sent) closeSheet();
   loadAll();
@@ -2175,6 +2333,7 @@ function signedOut(){
   Object.assign(S, {uid:null, email:'', me:null, kp:null, zp:null, auth:'out', mode:'connecting', synced:false, slow:false, c:EMPTY(), cfg:null, armed:null, push:{sub:null, prefs:{}, busy:false, msg:'', ok:false}});
   DV++;
   if (S.sheet){ S.sheet = null; $('#sheet').hidden = true; $('#panel').innerHTML = ''; }
+  if (!$('#gys').hidden){ gyLeave(); $('#gys').hidden = true; }
   if (!fx.hidden){ fxT.forEach(clearTimeout); fxT = []; fx.hidden = true; fx.innerHTML = ''; S.fx = null; }
   $('#lbx').hidden = true; $('#lbx').innerHTML = '';
   hideLock();
@@ -4622,6 +4781,7 @@ function expWeeks(){
   }
   return rows;
 }
+const expGym = () => [['Datum', 'Bereich', 'Übung', 'Satz', 'Gewicht (kg)', 'Wiederholungen'], ...gyDays(S.me).flatMap(x => { const n = {}; return x.s.map(s => [x.d, GYA[GYB[s.id].a], GYB[s.id].n.replace(/\u00ad/g, ''), n[s.id] = (n[s.id] || 0) + 1, s.w, s.r]); })];
 const expWeight = () => [['Datum', 'Gewicht (kg)'], ...weightsOf(S.me).map(x => [x.date, x.v])];
 function expMeas(){
   const {base, months} = measures(S.me), rows = [['Art', 'Monat', 'Datum', ...MMET.map(m => `${m.n} (${m.u})`), 'Gewicht (kg)', 'Fotos', 'Notiz']];
@@ -4636,6 +4796,7 @@ function expAll(){
 const EXP = {
   train:{t:'Trainings', f:'CSV', d:'Alle Einheiten von euch beiden mit Sportart, Punkten und Notiz.', n:() => expTrain().length - 1, file:'trainings', make:() => csvText(expTrain())},
   weeks:{t:'Wochen', f:'CSV', d:'Punkte, Grenzen, Pausentage, Ergebnis und Serie für jede Woche.', n:() => expWeeks().length - 1, file:'wochen', make:() => csvText(expWeeks())},
+  gym:{t:'Fitnessstudio', f:'CSV', d:'Deine Sätze mit Übung, Gewicht und Wiederholungen.', n:() => expGym().length - 1, file:'fitnessstudio', own:true, make:() => csvText(expGym())},
   weight:{t:'Gewicht', f:'CSV', d:'Deine Einträge.', n:() => weightsOf(S.me).length, file:'gewicht', own:true, make:() => csvText(expWeight())},
   meas:{t:'Messwerte', f:'CSV', d:'Deine Ausgangslage und Monats-Updates, ohne Fotos.', n:() => expMeas().length - 1, file:'messwerte', own:true, make:() => csvText(expMeas())},
   all:{t:'Komplette Sicherung', f:'JSON', d:'Alles, was du in forme sehen kannst, ohne Fotos. Zum Aufheben.', n:() => null, file:'sicherung', own:true, make:expAll},
@@ -4662,7 +4823,7 @@ function sheetExp(){
   return `<div class="sh-h"><h2 id="sh-t">Daten exportieren</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <p class="hint">Die Tabellen öffnen sich in Excel, Numbers oder Google Tabellen. Auf dem iPhone kannst du sie in „Dateien“ sichern oder verschicken.</p>
   <div class="xl">${rows}</div>
-  <p class="meta xp">${I.lock}Gewicht und Messwerte sind privat. Überleg dir, wem du diese Dateien schickst.</p>
+  <p class="meta xp">${I.lock}Gewicht, Messwerte und Sätze sind privat. Überleg dir, wem du diese Dateien schickst.</p>
   <div class="sh-f"><span class="sp"></span><button class="btn pri" type="button" data-a="close">Fertig</button></div>`;
 }
 
@@ -4670,9 +4831,10 @@ function sheetAcct(){
   const p = S.me;
   return `<div class="sh-h"><h2 id="sh-t">Dein Konto</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
   <div class="acc">${P[p] ? av(p, 'lg') : ''}<div><p class="nm">${P[p] ? P[p].n : ''}</p><p class="meta">${esc(S.email)}</p></div></div>
+  <div id="thm" class="lks">${themeSec()}</div>
   <div id="lks" class="lks">${lockSec()}</div>
   <div id="nts" class="lks">${ntsSec()}</div>
-  <div class="lks"><h3>Daten</h3><p class="hint">Trainings, Wochen, Gewicht und Messwerte als Tabelle oder als komplette Sicherung.</p><button class="btn out wide" type="button" data-a="exp">${I.dl}Daten exportieren</button></div>
+  <div class="lks"><h3>Daten</h3><p class="hint">Trainings, Sätze, Wochen, Gewicht und Messwerte als Tabelle oder als komplette Sicherung.</p><button class="btn out wide" type="button" data-a="exp">${I.dl}Daten exportieren</button></div>
   <form id="pwf" class="form pwf" novalidate><fieldset><legend>Passwort ändern</legend>
     <label class="fld"><span class="fl">Neues Passwort</span><span class="inp"><input type="password" id="p-1" autocomplete="new-password" minlength="8"></span></label>
     <label class="fld"><span class="fl">Neues Passwort wiederholen</span><span class="inp"><input type="password" id="p-2" autocomplete="new-password" minlength="8"></span></label>
@@ -4680,7 +4842,7 @@ function sheetAcct(){
     <button class="btn out wide" type="submit" id="p-go">Passwort speichern</button></fieldset></form>
   <div class="sh-f"><button class="btn ghost" type="button" data-a="logout">Abmelden</button><span class="sp"></span><button class="btn pri" type="button" data-a="close">Fertig</button></div>`;
 }
-const SHEETS = {kadd:sheetKadd, khist:sheetKhist, kedit:sheetKedit, bell:sheetBell, info:sheetInfo, tro:sheetTro, weeks:sheetWeeks, day:sheetDay, goal:sheetGoal, wadd:sheetWadd, mtab:sheetMtab, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp};
+const SHEETS = {kadd:sheetKadd, khist:sheetKhist, kedit:sheetKedit, bell:sheetBell, info:sheetInfo, tro:sheetTro, weeks:sheetWeeks, day:sheetDay, goal:sheetGoal, wadd:sheetWadd, mtab:sheetMtab, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, cheer:sheetCheer, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp, gyd:sheetGyd};
 const LIVE = {stk:sheetStk, cal:sheetCal, bell:sheetBell, tro:sheetTro, khist:sheetKhist, kedit:sheetKedit};
 /* ---------- Sheets wie auf dem iPhone: Feder, Ziehen zum Schließen, Seite dahinter rückt zurück ---------- */
 const springs = {}, springT = {};
@@ -4829,8 +4991,513 @@ function toast(t, undo){
 }
 function toastUndo(){ const u = toastU; toastU = null; clearTimeout(toastT); $('#toast').classList.remove('on'); if (u) u(); }
 
+/* ---------- Training: der Körper als Menü ---------- */
+// Zeichnungen der Übungen (uebungen-1.json): Everkinetic, CC BY-SA 4.0, bearbeitet
+const GYA = {brust:'Brust', schulter:'Schulter', bizeps:'Bizeps', bauch:'Bauch', ruecken:'Rücken', trizeps:'Trizeps', beine:'Beine'};
+// Kürzel, Name, Bereich, Startgewicht, Wiederholungen, Schritt, Art, Gruppe, Zusatz, Bild, kleiner und großer Ausschnitt
+const GYX = [
+  ['bank', 'Bankdrücken', 'brust', 20, 10, 2.5, '', '', '', 0, '133 55 720 619', '20 20 960 960'],
+  ['schraeg', 'Schrägbank\u00addrücken', 'brust', 20, 10, 2.5, '', '', '', 0, '159 10 720 619', '22 20 956 960'],
+  ['fly', 'Butterfly', 'brust', 20, 10, 2.5, '', '', '', 0, '171 21 660 568', '169 20 663 960'],
+  ['presse', 'Brustpresse', 'brust', 20, 10, 5, '', '', '', 0, '241 10 680 585', '89 20 822 960'],
+  ['klimm', 'Klimmzüge', 'ruecken', 0, 10, 2.5, 'bw', '', '', 1, '217 94 620 533', '93 19 813 961'],
+  ['revfly', 'Butterfly Maschine', 'ruecken', 20, 10, 2.5, '', '', '', 1, '126 108 780 671', '20 20 960 960'],
+  ['backrow', 'Back Row Maschine', 'ruecken', 20, 10, 5, '', '', '', 1, '133 10 660 568', '53 20 894 960'],
+  ['face', 'Face Pull Kabelzug', 'ruecken', 10, 10, 2.5, '', '', '', 1, '271 10 620 533', '119 20 762 960'],
+  ['rudern', 'Rudern', 'ruecken', 20, 10, 5, '', '', '', 0, '10 132 780 671', '20 142 960 716'],
+  ['ueberzug', 'Überzüge Kabelzug', 'ruecken', 10, 10, 2.5, '', '', '', 0, '210 108 580 499', '298 20 403 960'],
+  ['preacher', 'Preacher Curls', 'bizeps', 10, 10, 2.5, '', '', '', 0, '156 82 600 516', '153 20 696 960'],
+  ['hammer', 'Hammercurls Kabelzug', 'bizeps', 10, 10, 2.5, '', '', '', 0, '215 51 570 490', '300 20 399 959'],
+  ['sz', 'Curls SZ-Stange', 'bizeps', 10, 10, 2.5, '', '', '', 0, '128 61 600 516', '118 20 763 960'],
+  ['bizmasch', 'Bizeps Maschine', 'bizeps', 10, 10, 5, '', '', '', 0, '202 49 600 516', '158 20 684 960'],
+  ['dips', 'Dips', 'trizeps', 0, 10, 2.5, 'bw', '', '', 1, '171 10 660 568', '198 20 605 960'],
+  ['szkabel', 'SZ-Griff Kabelzug', 'trizeps', 10, 10, 2.5, '', '', '', 0, '220 114 560 482', '334 20 332 960'],
+  ['seil', 'Seil am Kabelzug', 'trizeps', 10, 10, 2.5, '', '', '', 1, '220 114 560 482', '335 20 330 959'],
+  ['einarm', 'Einarmig ohne Griff', 'trizeps', 5, 10, 2.5, 'arm', '', '', 0, '220 120 560 482', '337 21 325 959'],
+  ['squat', 'Squats', 'beine', 20, 10, 2.5, '', '', '', 1, '76 247 720 619', '19 20 961 959'],
+  ['beinpresse', 'Beinpresse', 'beine', 40, 10, 10, '', '', '', 1, '10 165 780 671', '20 181 960 638'],
+  ['hip', 'Hip Thrusts Maschine', 'beine', 20, 10, 5, '', '', '', 1, '190 156 800 688', '20 257 960 485'],
+  ['beuger', 'Beinbeuger Maschine', 'beine', 20, 10, 5, '', '', '', 0, '213 396 620 533', '176 19 647 961'],
+  ['strecker', 'Beinstrecker Maschine', 'beine', 20, 10, 5, '', '', '', 0, '190 300 620 533', '181 19 637 961'],
+  ['addukt', 'Adduktoren Maschine', 'beine', 20, 10, 5, '', '', '', 0, '157 228 660 568', '84 20 832 960'],
+  ['abdukt', 'Abduktoren Maschine', 'beine', 20, 10, 5, '', '', '', 1, '168 254 660 568', '84 20 832 960'],
+  ['beinheben', 'Beinheben liegend', 'bauch', 0, 10, 2.5, 'bw', 'Untere', '', 1, '270 305 720 619', '20 86 960 828'],
+  ['reverse', 'Reverse Crunch', 'bauch', 0, 10, 2.5, 'bw', 'Untere', '', 1, '231 342 720 619', '20 20 960 960'],
+  ['fahrrad', 'Fahrrad-Crunch', 'bauch', 0, 10, 2.5, 'bw', 'Seitliche', 'je Seite', 1, '290 199 700 602', '20 239 960 521'],
+  ['seitbeugen', 'Seitbeugen Kurzhantel', 'bauch', 10, 10, 2.5, '', 'Seitliche', 'je Seite', 0, '219 100 560 482', '276 20 446 959'],
+  ['kabelcrunch', 'Crunch am Kabelzug', 'bauch', 15, 10, 2.5, '', 'Obere', '', 0, '235 189 600 516', '276 20 513 959'],
+  ['negativ', 'Crunch Negativbank', 'bauch', 0, 10, 2.5, 'bw', 'Obere', '', 1, '109 134 720 619', '20 20 960 959'],
+  ['seitheben', 'Seitheben Kabelzug', 'schulter', 5, 10, 1.25, '', '', '', 1, '122 9 740 636', '118 19 748 961'],
+  ['kh', 'Schulter\u00addrücken Kurzhantel', 'schulter', 10, 10, 2.5, 'kh', '', '', 0, '171 10 580 499', '148 20 704 960'],
+];
+// Silhouette: x = 0 ist die Körpermitte, gezeichnet ist jeweils eine Hälfte. n = nicht antippbar
+const GYH = 'M0 8C21 8 33 25 32 47C31 60 28 66 25 73C20 86 10 92 0 92Z';
+const GYV = {n:['M3 100C12 100 18 96 22 88C22 100 26 108 38 113C46 116 54 118 58 121C40 119 20 121 3 128Z','M83 291C91 296 99 292 104 284C115 304 121 330 123 352C123 368 122 380 120 388L107 390C99 360 87 330 83 291Z','M107 398L121 396C128 408 130 424 125 439C119 445 111 442 109 432C105 420 104 408 107 398Z','M29 697L48 697C52 707 62 716 62 723C56 729 36 729 27 725C23 716 27 706 29 697Z'],
+  bauch:['M3 215C16 219 30 218 41 212C43 222 43 232 41 240L3 242Z','M3 249L41 247C42 258 41 268 39 276L3 278Z','M3 285L38 283C37 296 35 307 33 316L3 320Z','M3 327L32 323C30 345 20 366 3 380Z','M66 192C68 216 64 240 58 262C54 284 52 302 55 324C47 320 42 314 41 306C47 280 51 244 49 210C56 206 62 200 66 192Z'],
+  brust:['M3 135C20 128 42 126 56 133C65 146 68 162 65 179C59 199 40 209 22 208C12 207 5 203 3 197Z'],
+  schulter:['M62 127C82 125 100 140 104 164C106 181 103 193 97 204C88 196 78 186 73 172C72 154 69 141 62 127Z'],
+  bizeps:['M74 187C81 198 89 205 97 213C107 232 107 256 101 277C95 286 86 285 82 277C75 250 71 220 74 187Z'],
+  beine:['M42 330C50 334 57 341 61 350C74 386 76 432 66 480C62 500 58 512 51 521C43 500 37 460 35 420C33 384 35 356 42 330Z','M34 344C28 374 28 420 34 464C37 490 42 506 43 522C36 530 26 528 22 518C12 480 4 432 4 396C17 381 27 363 34 344Z','M50 539C62 560 67 590 61 624C57 650 51 672 47 689L39 689C41 640 44 590 44 543Z','M37 538C39 590 36 640 33 688C28 684 27 676 26 668C18 630 13 588 21 548C27 540 33 537 37 538Z']};
+const GYR = {n:['M83 291C91 296 99 292 104 284C115 304 121 330 123 352C123 368 122 380 120 388L107 390C99 360 87 330 83 291Z','M107 398L121 396C128 408 130 424 125 439C119 445 111 442 109 432C105 420 104 408 107 398Z','M33 650C39 654 46 654 52 649L47 689L36 689Z','M29 697L48 697C52 707 58 716 57 723C52 729 34 729 27 725C23 716 27 706 29 697Z'],
+  ruecken:['M3 98C12 98 18 95 22 88C22 100 27 108 40 113C50 117 57 119 61 123C51 136 41 151 33 171C25 201 13 230 3 252Z','M64 131C70 144 73 160 72 174C76 187 76 200 72 216C66 246 58 270 55 291C40 288 23 297 11 317C7 322 3 320 3 312L3 267C18 238 31 206 39 175C45 155 54 141 64 131Z','M3 334C15 310 34 298 54 300C53 310 54 318 56 326C39 323 20 327 3 342Z'],
+  schulter:['M68 127C86 126 101 142 104 166C105 180 102 191 97 201C89 193 81 185 77 174C77 158 75 142 68 127Z'],
+  trizeps:['M80 189C87 197 95 204 99 212C108 232 108 254 103 273C98 278 94 272 92 263C89 238 84 214 80 189Z','M76 197C81 218 86 240 87 264C88 278 85 285 81 279C75 262 71 226 76 197Z'],
+  beine:['M3 350C17 335 40 331 57 335C67 352 71 372 69 391C59 409 30 415 11 408C5 405 3 398 3 390Z','M69 402C72 436 68 478 58 517C52 525 45 518 43 508C39 474 39 446 41 417C53 414 63 410 69 402Z','M34 419C32 450 34 480 38 512C38 524 29 528 24 519C14 484 6 448 5 416C14 420 24 421 34 419Z','M45 538C58 546 67 570 65 604C63 622 57 635 51 641C47 610 43 572 45 538Z','M38 537C37 572 41 610 44 641C34 642 26 631 22 614C16 586 21 552 38 537Z']};
+const GYL = GYX.map(([id, n, a, w0, r0, st, m, t, u, ph, b, f]) => ({id, n, a, w0, r0, st, m, t, u, ph, b, f, bw:m === 'bw', x:m === 'kh' || m === 'arm' || u ? 2 : 1}));
+const GYB = Object.fromEntries(GYL.map(e => [e.id, e]));
+const GY = {depth:0, area:null, ex:null, p:0, m:1, fa:null, shown:null, rt:0, F:null, w:0, r:0, cv:0, sel:null, extra:0, edit:null, ph:0, c:null, sig:'', lsig:''};
+const gyN = n => n.toLocaleString('de-DE', {maximumFractionDigits:2, useGrouping:false});
+const gyKg = (e, w) => e.bw ? (w ? `+${gyN(w)} kg` : 'Eigengewicht') : `${gyN(w)} kg`;
+const gySet = (e, s) => `${gyKg(e, s.w)} × ${s.r}`;
+const gyTop = (e, l) => l.reduce((a, b) => (e.bw ? b.r > a.r || (b.r === a.r && b.w > a.w) : b.w > a.w || (b.w === a.w && b.r > a.r)) ? b : a);
+const gyVal = (e, s) => e.bw ? s.r : s.w;
+const gyPl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+function gyAgo(d){ const n = daysBetween(d, today()); return n <= 0 ? 'heute' : n === 1 ? 'gestern' : n < 14 ? `vor ${n} Tagen` : `am ${fmtDate(d)}`; }
+
+// Ein Eintrag pro Tag: s = Sätze in der Reihenfolge [Übung, kg, Wdh], fin = so viele Sätze waren beim letzten „Beenden“ dabei
+const gyMemo = new Map();
+function gyDays(p = S.me){
+  const key = p + ':' + DV, hit = gyMemo.get(key);
+  if (hit) return hit;
+  const out = [];
+  for (const x of S.c.gym.values()){
+    if (x?.p !== p || !isDate(x.d) || !Array.isArray(x.s)) continue;
+    const s = x.s.map((e, i) => Array.isArray(e) && GYB[e[0]] && num(e[1]) != null && num(e[2]) != null ? {i, id:e[0], w:e[1], r:e[2]} : null).filter(Boolean);
+    if (s.length) out.push({d:x.d, s, n:x.s.length, fin:num(x.fin) || 0, at:num(x.at) || 0});
+  }
+  out.sort((a, b) => a.d.localeCompare(b.d));
+  if (gyMemo.size > 6) gyMemo.clear();
+  gyMemo.set(key, out);
+  return out;
+}
+const gyOn = d => gyDays().find(x => x.d === d) || null;
+// Ein Training über Mitternacht gehört noch zum Vortag
+function gyDay(){
+  const t = today(), y = gyOn(addDays(t, -1));
+  return y && !gyOn(t) && y.n > y.fin && Date.now() - y.at < 2 * 36e5 ? y.d : t;
+}
+// Noch nicht beendetes Training: zuerst das laufende, sonst das letzte vergessene
+function gyOpen(){
+  const a = gyDay(), k = gySport()?.k;
+  return [gyOn(a), ...[...gyDays()].reverse()].find(x => x && x.n > x.fin && (x.d === a || (canEditDay(x.d) && !daySports(S.me, x.d).includes(k)))) || null;
+}
+const gySport = () => { const l = spx().act; return l.find(s => s.k === 'gym') || l.find(s => s.n === 'Fitnessstudio') || null; };
+const gyNow = id => (gyOn(gyDay())?.s || []).filter(s => s.id === id);
+function gyHist(id){ const d = gyDay(); return gyDays().filter(x => x.d < d).map(x => ({d:x.d, l:x.s.filter(s => s.id === id)})).filter(x => x.l.length); }
+// Farbe je Bereich: 1 = diese Woche trainiert, 2 = an einem zweiten Tag noch einmal (golden)
+function gyCount(a, skip){
+  const w = monday(today()), e = addDays(w, 7);
+  return gyDays().filter(x => x.d >= w && x.d < e && x.d !== skip && x.s.some(s => GYB[s.id].a === a)).length;
+}
+const gyLevel = (a, skip) => Math.min(2, gyCount(a, skip));
+const gySnap = skip => Object.fromEntries(Object.keys(GYA).map(a => [a, gyLevel(a, skip)]));
+function gyWrite(d, s, fin){
+  const p = S.me;
+  write(`gym/${p}_${d}`, s.length ? {p, d, s, fin:Math.min(fin || 0, s.length), at:Date.now()} : null);
+}
+
+/* Kopf und Körper */
+function heroTraining(){
+  if (!ready()) return '<div class="th"><h1>Training</h1></div>';
+  const x = gyOpen(), mo = today() === monday(today()), any = Object.values(gySnap()).some(Boolean);
+  let st;
+  if (x){
+    const n = gyPl(x.s.length, 'Satz', 'Sätze'), e = new Set(x.s.map(s => s.id)).size, live = x.d === gyDay();
+    st = `<p class="gy-run"><i></i>${live ? `${n} in ${gyPl(e, 'Übung', 'Übungen')}` : `${x.d === addDays(today(), -1) ? 'Gestern' : WDL[(parse(x.d).getDay() + 6) % 7]}: ${n}`}</p><button class="gy-end" data-a="gyend" data-v="${x.d}">Beenden</button>`;
+  } else st = `<p>${!gyDays().length ? 'Tippe auf eine Körperregion' : mo && !any ? 'Neue Woche' : 'Diese Woche'}</p>`;
+  return `<div class="th"><h1>Training</h1></div><div class="gy-st">${st}</div>`;
+}
+const mainTraining = () => ready() ? '' : loading();
+const gyHalf = (o, tap) => Object.entries(o).map(([k, a]) => k === 'n' ? `<g class="zn">${a.map(d => `<path d="${d}"/>`).join('')}</g>`
+  : `<g class="z" data-z="${k}"${tap ? ` data-a="gya" data-v="${k}"` : ''}>${a.map(d => `<path d="${d}"/>`).join('')}${tap && /zeps/.test(k) ? a.map(d => `<path class="hit" d="${d}"/>`).join('') : ''}</g>`).join('') + `<path class="zn" d="${GYH}"/>`;
+// Bezugspunkte in Körpermaßen: Seite, Höhe der Beschriftung, Ziel der Linie
+const GYP = {brust:['l', 86, -44, 145], schulter:['l', 155, -95, 155], bizeps:['l', 228, -95, 228], bauch:['l', 304, -29, 304], ruecken:['r', 86, 44, 145], trizeps:['r', 228, 95, 228], beine:['r', 489, 65, 489]};
+// Kamera beim Antippen: Körperpunkt in der Mitte, Größe, linke und rechte Hälfte von vorn (1) oder hinten (0)
+const GYC = {brust:[0, 170, 1.6, 1, 1], schulter:[0, 168, 1.62, 1, 0], bizeps:[0, 236, 1.55, 1, 1], ruecken:[0, 206, 1, 0, 0], trizeps:[0, 236, 1.55, 0, 0], beine:[0, 452, 1.12, 1, 0], bauch:[0, 300, 1.3, 1, 1]};
+function gyStage(){
+  const v = gyHalf(GYV, true), h = gyHalf(GYR, true), mi = s => `<g transform="scale(-1 1)">${s}</g>`;
+  $('#gys').innerHTML = `<svg aria-hidden="true"><g id="gy-cam"><g>${mi(v)}</g><g>${mi(h)}</g><g>${v}</g><g>${h}</g></g></svg>
+  <div id="gy-ui"><svg aria-hidden="true"><path class="gy-ln"/><path class="gy-pt"/></svg><span class="gy-vh">Vorn</span><span class="gy-vh">Hinten</span>${Object.keys(GYP).map(k => `<button class="gy-lb" data-a="gya" data-v="${k}"><span>${GYA[k]}</span></button>`).join('')}</div>`;
+}
+// Größe und Lage richten sich nach dem Platz zwischen Titel und Leiste
+function gyLayout(){
+  const st = $('#gys'), W = st.clientWidth, H = st.clientHeight, top = $('#main').offsetTop + 2, bot = $('nav').offsetTop - 12;
+  const lb = [...st.querySelectorAll('.gy-lb')], lw = lb.map(b => b.offsetWidth - 12), mx = Math.max(...lw), av = Math.max(200, bot - top);
+  const s = Math.min(av / 732, (W - 2 * (mx + 24)) / 250, 1.05), cx = W / 2, y0 = top + (av - 732 * s) * .4;
+  const key = [W, H, top, bot, mx, s].map(Math.round).join() + s.toFixed(3);
+  if (GY.c?.key === key) return;
+  const T = Math.round(Math.min(340, Math.max(210, H * .37))), kz = Math.min(1.25, Math.max(.6, Math.min(T / 312, W / 390 * 1.15)));
+  GY.c = {key, W, H, T, kz, cx, home:[0, 366, s, 1, 0], hy:y0 + 366 * s, zy:T * .62};
+  const X = x => cx + x * s, Y = y => y0 + y * s, f = n => n.toFixed(1);
+  let ln = '', pt = '';
+  lb.forEach((b, i) => {
+    const [side, y, ax, ay] = GYP[b.dataset.v], l = side === 'l', wl = Math.max(...lb.map((z, j) => GYP[z.dataset.v][0] === 'l' ? lw[j] : 0));
+    const x = l ? Math.max(14, X(-125) - 16 - wl) : Math.min(W - 14 - lw[i], X(125) + 10), y1 = Y(y);
+    b.style.transform = `translate(${f(x)}px,${f(y1 - 22)}px)`;
+    const x1 = l ? x + lw[i] + 8 : x - 6, ex = y === ay ? X(ax) : X(ax) + (l ? -28 : 28) * s;
+    ln += `M${f(x1)} ${f(y1)}H${f(ex)}${y === ay ? '' : `L${f(X(ax))} ${f(Y(ay))}`}`;
+    pt += `M${f(X(ax) - 3)} ${f(Y(ay))}a3 3 0 1 0 6 0a3 3 0 1 0-6 0z`;
+  });
+  st.querySelector('.gy-ln').setAttribute('d', ln); st.querySelector('.gy-pt').setAttribute('d', pt);
+  const [a, b] = st.querySelectorAll('.gy-vh');
+  a.style.transform = `translate(${f(X(-58) - a.offsetWidth)}px,${f(Y(4))}px)`; b.style.transform = `translate(${f(X(58))}px,${f(Y(4))}px)`;
+  const sh = $('.gy-sh'); if (sh) sh.style.height = `${H - T + 40}px`;
+  gyCam();
+}
+const gyFoc = () => { const b = GYC[GY.area] || GYC.brust, a = GY.fa || b; return b.map((v, i) => a[i] + (v - a[i]) * GY.m); };
+function gyCam(){
+  const c = GY.c; if (!c) return;
+  const p = GY.p, q = Math.max(0, Math.min(1, p)), t = gyFoc(); t[2] *= c.kz;
+  const k = c.home.map((v, i) => v + (t[i] - v) * q), cy = c.hy + (c.zy - c.hy) * q, g = $('#gy-cam');
+  g.setAttribute('transform', `translate(${(c.cx - k[0] * k[2]).toFixed(2)} ${(cy - k[1] * k[2]).toFixed(2)}) scale(${k[2].toFixed(4)})`);
+  const op = (el, o) => { o = Math.max(0, Math.min(1, o)); el.style.opacity = o > .995 ? '' : o.toFixed(3); el.style.visibility = o > .02 ? '' : 'hidden'; };
+  [k[3], 1 - k[3], k[4], 1 - k[4]].forEach((o, i) => op(g.children[i], o));
+  const ui = 1 - q * 3; op($('#gy-ui'), ui); op($('#hero'), ui); op($('#note'), ui);
+  $('nav .wrap').style.transform = q > .001 ? `translateY(${(q * 130).toFixed(1)}px)` : '';
+  const l = $('#gyl'); if (l.hidden) return;
+  l.querySelector('.gy-sh').style.transform = `translate3d(0,${((1 - p) * (c.H - c.T)).toFixed(1)}px,0)`;
+  op(l.querySelector('.gy-rd'), (q - .5) * 2);
+}
+function gyZones(){
+  const sh = GY.shown || gySnap(), sel = GY.depth ? GY.area : null;
+  for (const z of document.querySelectorAll('#gys [data-z]')){ const k = z.dataset.z; z.setAttribute('class', `z l${sh[k]}${sel && sel !== k ? ' dim' : ''}`); }
+  for (const b of document.querySelectorAll('.gy-lb')){ const l = sh[b.dataset.v]; b.setAttribute('aria-label', `${GYA[b.dataset.v]}, diese Woche ${l === 2 ? 'zweimal oder öfter' : l ? 'einmal' : 'noch nicht'} trainiert`); }
+}
+const gyP = (to, o = {}) => spring('gyp', GY.p, to, {zeta:1, resp:.48, eps:.0012, ...o, on:x => { GY.p = x; gyCam(); }});
+function gyInert(){
+  const d = GY.depth;
+  $('nav').inert = d > 0; $('#hero').inert = d > 0; $('#gys').inert = d > 1; $('#gyl').inert = d > 1;
+}
+
+/* Ebenen: 0 Körper, 1 Übungsliste, 2 Übung. Jede Ebene ist ein Schritt im Verlauf, damit die Zurück-Geste passt */
+const gyPush = n => { try { history.pushState({gy:n}, ''); } catch {} };
+function gyPick(a){
+  if (!GYA[a] || !ready() || GY.depth > 1) return;
+  if (GY.depth === 1){
+    if (a === GY.area) return;
+    GY.fa = gyFoc(); GY.m = 0; GY.area = a;
+    spring('gym', 0, 1, {zeta:1, resp:.5, eps:.0012, on:x => { GY.m = x; gyCam(); }});
+    gyList(true); gyZones(); return;
+  }
+  stopSpring('gym'); GY.area = a; GY.fa = null; GY.m = 1; GY.depth = 1; gyPush(1);
+  $('#gyl').hidden = false; gyList(true); gyZones(); gyInert(); gyCam(); gyP(1);
+  $('#gyl h2').focus({preventScroll:true});
+}
+function gyTo(n, anim = true, v = 0){
+  const from = GY.depth; if (n >= from) return;
+  GY.depth = n;
+  if (from > 1){
+    if (n < 1){ stopSpring('gyp'); GY.p = 0; gyListOff(); }
+    gyExOff(anim); gyReveal(anim);
+  } else if (anim) gyP(0, {v, resp:.42, done:gyListOff});
+  else { stopSpring('gyp'); GY.p = 0; gyListOff(); }
+  gyInert(); gyZones(); render();
+  const f = n ? document.querySelector(`#gyl [data-a=gyx][data-v="${GY.ex}"]`) : document.querySelector(`.gy-lb[data-v="${GY.area}"]`);
+  f?.focus({preventScroll:true});
+}
+function gyListOff(){ if (GY.depth) return; $('#gyl').hidden = true; GY.lsig = ''; GY.m = 1; GY.fa = null; gyCam(); }
+// Zurück über die Oberfläche: erst sofort reagieren, dann den Verlauf nachziehen
+function gyBack(k = 1, v = 0){
+  const n = Math.max(0, GY.depth - k), d = GY.depth - n; if (!d) return;
+  gyTo(n, true, v);
+  const h = history.state?.gy || 0; if (h) try { history.go(-Math.min(d, h)); } catch {}
+}
+addEventListener('popstate', e => { const t = e.state?.gy || 0; if (GY.depth > t) gyTo(t, e.hasUAVisualTransition === false); });
+// Der Bereich färbt sich erst, wenn der Körper wieder zu sehen ist
+function gyReveal(anim){
+  clearTimeout(GY.rt);
+  GY.rt = setTimeout(() => { GY.rt = 0; GY.shown = gySnap(); gyZones(); }, anim && !RM ? 340 : 0);
+}
+function gyLeave(){
+  clearTimeout(GY.rt); clearTimeout(GY.pt); GY.rt = 0; stopSpring('gyp'); stopSpring('gym'); stopSpring('gyv');
+  GY.depth = 0; GY.p = 0; GY.area = null; GY.shown = null;
+  if ($('#gys').firstChild) gyCam();
+  gyListOff(); gyExOff(false); gyInert();
+}
+async function gyLoad(){
+  if (GY.F || GY.fl) return;
+  GY.fl = true;
+  try { const r = await fetch('uebungen-1.json'); if (r.ok) GY.F = await r.json(); } catch {}
+  GY.fl = false;
+  if (GY.F){ GY.lsig = ''; if (GY.depth) gyList(); if (GY.depth > 1) gyFigs(); } else setTimeout(() => { if (S.tab === 'training') gyLoad(); }, 5000);
+}
+const gyFig = k => { const f = GY.F?.[k]; return Array.isArray(f) ? `<path class="gy-hl" d="${f[1]}"/><path class="gy-ik" d="${f[0]}"/>` : ''; };
+// Wird bei jedem Neuzeichnen der App aufgerufen
+function gyDraw(){
+  const tab = S.tab === 'training', on = tab && ready(), st = $('#gys');
+  document.body.classList.toggle('gy', tab);
+  if (!on){ if (!st.hidden){ gyLeave(); st.hidden = true; } return; }
+  if (!st.firstChild) gyStage();
+  st.hidden = false;
+  gyLoad(); gyLayout();
+  if (!GY.shown || (GY.depth < 2 && !GY.rt)) GY.shown = gySnap();
+  gyZones();
+  if (GY.depth) gyList();
+  if (GY.depth > 1) gySync();
+}
+addEventListener('resize', () => { if (S.tab === 'training' && !$('#gys').hidden) gyLayout(); });
+
+/* Übungsliste */
+function gyList(fresh){
+  const l = GYL.filter(e => e.a === GY.area), last = [...gyDays()].reverse().find(x => x.s.some(s => GYB[s.id].a === GY.area));
+  const rows = l.map(e => {
+    const n = gyNow(e.id), h = n.length ? null : gyHist(e.id).at(-1);
+    return {e, on:!!n.length, t:n.length ? gySet(e, gyTop(e, n)) : h ? gySet(e, gyTop(e, h.l)) : 'Noch nicht trainiert'};
+  });
+  const sig = JSON.stringify([GY.area, last?.d, !!GY.F, rows.map(r => [r.on, r.t])]);
+  if (sig === GY.lsig) return;
+  GY.lsig = sig;
+  const root = $('#gyl'), sc = root.querySelector('.gy-sc'), y = fresh ? 0 : sc.scrollTop;
+  root.querySelector('h2').textContent = GYA[GY.area];
+  root.querySelector('.gy-gr span').textContent = last ? `zuletzt ${gyAgo(last.d)}` : '';
+  sc.innerHTML = rows.map(({e, on, t}, i) => `${e.t && l[i - 1]?.t !== e.t ? `<h3>${e.t} Bauchmuskeln</h3>` : ''}<button class="gy-it" data-a="gyx" data-v="${e.id}"><svg viewBox="${e.b}" aria-hidden="true">${gyFig(e.id + e.ph)}</svg><span><b>${e.n}</b><small${on ? ' class="on"' : ''}>${t}</small></span>${I.r}</button>`).join('');
+  sc.scrollTop = y;
+}
+
+/* Übung */
+const gyPrev = (e, i) => { const h = gyHist(e.id).at(-1); return h ? h.l[Math.min(i, h.l.length - 1)] : null; };
+function gyEx(id){
+  const e = GYB[id]; if (!e || !ready()) return;
+  const next = GY.depth > 1, n = gyNow(id), s = n.at(-1) || gyPrev(e, 0) || {w:e.w0, r:e.r0};
+  stopSpring('gyv');
+  Object.assign(GY, {ex:id, w:s.w, r:s.r, extra:0, edit:null, sel:null, sig:'', ph:0}); GY.cv = gyVal(e, s);
+  if (!next){ GY.depth = 2; gyPush(2); }
+  const x = $('#gyx'), dot = '<i></i><i></i>', nx = gyNext(e);
+  x.innerHTML = `<div class="gy-in"><div class="gy-bar"><button class="gy-rd" data-a="gyback" aria-label="Zurück zu den Übungen">${I.l}</button><span>${e.t ? `${e.t} Bauchmuskeln` : GYA[e.a]}</span><i></i></div>
+  <div class="gy-xs"><div class="gy-fig"><svg viewBox="${e.f}" role="img" aria-label="${e.n.replace(/\u00ad/g, '')}, trainiert ${GYA[e.a]}"><g></g><g></g></svg><button data-a="gyph" aria-label="Bewegung zeigen"><span>${dot}<em class="gy-pn" style="font-style:normal"></em></span></button></div>
+  <h2 id="gyx-t" tabindex="-1"${e.n.length > 23 ? ' class="lg"' : ''} style="outline:none">${e.n}</h2><p class="gy-h"></p>
+  <section class="gy-ch" aria-label="Verlauf"></section><div class="gy-rows"></div></div>
+  <div class="gy-ft"><button class="btn wide" data-a="gynext">${nx ? `Weiter: ${nx.n}` : `Fertig mit ${GYA[e.a]}`}</button></div></div>`;
+  x.hidden = false; gyFigs(); gySync();
+  if (!next){ void x.offsetWidth; x.classList.remove('now'); x.classList.add('on'); document.body.classList.add('gyx-on'); gyInert(); }
+  else if (!RM) x.querySelector('.gy-xs').animate([{opacity:0, transform:'translateX(28px)'}, {opacity:1, transform:'none'}], {duration:320, easing:'cubic-bezier(.22,1,.36,1)'});
+  x.querySelector('h2').focus({preventScroll:true});
+  gyPlay();
+}
+function gyExOff(anim){
+  const x = $('#gyx'); if (x.hidden) return;
+  clearTimeout(GY.pt); stopSpring('gyv'); if (x.contains(document.activeElement)) document.activeElement.blur();
+  x.classList.toggle('now', !anim); x.classList.remove('on'); document.body.classList.remove('gyx-on');
+  const off = () => { if (GY.depth < 2){ x.hidden = true; x.innerHTML = ''; } };
+  if (anim && !RM) setTimeout(off, 480); else off();
+}
+const gyNext = e => { const l = GYL.filter(x => x.a === e.a); return l[l.indexOf(e) + 1]; };
+function gyFigs(){
+  const g = document.querySelectorAll('#gyx .gy-fig g'); if (g.length < 2) return;
+  g[0].innerHTML = gyFig(GY.ex + 0); g[1].innerHTML = gyFig(GY.ex + 1); gyPhase(GY.ph);
+}
+function gyPhase(ph){
+  GY.ph = ph;
+  document.querySelectorAll('#gyx .gy-fig g').forEach((g, i) => { g.style.opacity = i === ph ? 1 : 0; });
+  document.querySelectorAll('#gyx .gy-fig button i').forEach((d, i) => d.classList.toggle('on', i === ph));
+  const t = $('#gyx .gy-pn'); if (t) t.textContent = ph ? 'Ende' : 'Start';
+}
+// Beim Öffnen läuft die Bewegung zweimal durch, danach per Tipp
+function gyPlay(){ clearTimeout(GY.pt); if (RM) return; let n = 0; const go = () => { if (GY.depth < 2) return; gyPhase(1 - GY.ph); if (++n < 4) GY.pt = setTimeout(go, 1100); }; GY.pt = setTimeout(go, 900); }
+const gyWant = (e, n) => Math.max(3, Math.min(8, gyHist(e.id).at(-1)?.l.length || 3), n) + 0;
+function gyState(){
+  const e = GYB[GY.ex], l = gyNow(e.id), n = l.length, want = Math.max(gyWant(e, 0) + GY.extra, n), ed = GY.edit != null ? l.find(s => s.i === GY.edit) || null : null;
+  return {e, l, n, want, ed, open:!!ed || n < want};
+}
+function gySync(){
+  const {e, l, want, ed} = gyState(), h = gyHist(e.id), sig = JSON.stringify([e.id, l, want, ed?.i, h.length, h.at(-1)]);
+  if (sig === GY.sig) return;
+  GY.sig = sig; GY.hs = h.slice(-8).map(x => { const t = gyTop(e, x.l); return {d:x.d, w:t.w, r:t.r, v:gyVal(e, t)}; });
+  GY.best = h.length ? Math.max(...h.map(x => gyVal(e, gyTop(e, x.l)))) : null;
+  gyRows(); gyChart();
+}
+function gyEdHTML(e, title, right){
+  const lab = e.bw ? 'kg extra' : e.m === 'kh' ? 'kg je Hantel' : e.m === 'arm' ? 'kg je Arm' : 'kg', u = e.u ? `Wdh ${e.u}` : 'Wdh';
+  const sp = (k, v, l, n) => `<div class="gy-sp ${k}"><button type="button" data-gs="${k}-" aria-label="${n} verringern">${I.minus}</button><label><input id="gy-${k}"${gyLong(`gy-${k}`, v) ? ' class="s"' : ''} type="text" inputmode="${k === 'w' ? 'decimal' : 'numeric'}" enterkeyhint="done" autocomplete="off" maxlength="6" value="${v}" aria-label="${n}"><small>${l}</small></label><button type="button" data-gs="${k}+" aria-label="${n} erhöhen">${I.plus}</button></div>`;
+  return `<div class="gy-ed"><div><b>${title}</b>${right}</div><div class="gy-ctl">${sp('w', gyN(GY.w), lab, 'Gewicht')}${sp('r', GY.r, u, 'Wiederholungen')}<button type="button" class="gy-ok" data-a="gyok" aria-label="${title.replace(' ändern', '')} sichern">${I.ok}</button></div></div>`;
+}
+function gyRows(){
+  const {e, l, n, want, ed} = gyState(), root = $('#gyx .gy-rows'), pv = i => gyPrev(e, i);
+  let h = l.map((s, i) => ed && s.i === ed.i ? gyEdHTML(e, `Satz ${i + 1} ändern`, '<button type="button" class="gy-del" data-a="gydel">Löschen</button>')
+    : `<button type="button" class="gy-row ok" data-a="gyed" data-v="${s.i}" aria-label="Satz ${i + 1}, ${gySet(e, s)}, ändern"><em>${i + 1}</em><span>${gySet(e, s)}</span>${I.ok}</button>`).join('');
+  if (!ed && n < want){ const p = pv(n); h += gyEdHTML(e, `Satz ${n + 1}`, p ? `<span>letztes Mal ${e.bw && !p.w ? `${p.r} Wdh` : `${gyN(p.w)} × ${p.r}`}</span>` : ''); }
+  for (let i = ed ? n : n + 1; i < want; i++){ const p = pv(i); h += `<div class="gy-row"><em>${i + 1}</em>${p ? gySet(e, p) : ''}</div>`; }
+  if (!ed && n >= want) h += '<button type="button" class="gy-more" data-a="gymore">Noch ein Satz</button>';
+  root.innerHTML = h;
+  const hi = gyHist(e.id).at(-1);
+  $('#gyx .gy-h').textContent = ed ? 'Ändern und mit dem Haken sichern' : n >= want ? 'Alle Sätze gesichert' : n ? 'Übernommen vom letzten Satz' : hi ? `Vorausgefüllt wie ${gyAgo(hi.d)}` : 'Tippe auf eine Zahl, um sie einzugeben';
+  $('#gyx .gy-ft .btn').classList.toggle('go', !ed && n >= want);
+}
+/* Verlauf: die letzten acht Trainings, rechts der Punkt für heute */
+const gyCurve = (P, s = 'M') => { const f = n => n.toFixed(1); let d = `${s}${f(P[0][0])} ${f(P[0][1])}`; for (let i = 1; i < P.length; i++){ const [a, q] = P[i-1], [c, g] = P[i], m = f((a + c) / 2); d += `C${m} ${f(q)} ${m} ${f(g)} ${f(c)} ${f(g)}`; } return d; };
+function gyChart(){
+  const {e, l} = gyState(), H = GY.hs, n = H.length, root = $('#gyx .gy-ch');
+  if (!n){ root.innerHTML = `<div><b>${e.bw ? 'Wiederholungen' : 'Gewicht'}</b></div><p>Ab dem nächsten Training siehst du hier deinen Verlauf.</p>`; return; }
+  if (!root.querySelector('svg')) root.innerHTML = `<div><b></b><span></span></div><svg viewBox="0 0 358 102" role="img"><path class="gc-b"/><path class="gc-x"/><path class="gc-l"/><path class="gc-d"/><path class="gc-s"/><path class="gc-p"/><circle class="gc-n" cx="318" r="8"/><text class="gc-t" x="318"></text><text class="gc-f" x="16" y="96"></text><text class="gc-h" x="318" y="96">heute</text></svg>`;
+  const st = e.bw ? 1 : e.st, vs = H.map(x => x.v), cv = GY.cv, lo = Math.min(...vs, cv) - .6 * st, hi = Math.max(Math.max(...vs) + 2.4 * st, cv + 1.2 * st), dx = 302 / n;
+  const X = i => 16 + i * dx, Y = v => 76 - (v - lo) / (hi - lo) * 50, dot = (x, y, r) => `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0-${2 * r} 0z`;
+  const P = H.map((x, i) => [X(i), Y(x.v)]), y = Y(cv), set = (c, d) => root.querySelector(c).setAttribute('d', d);
+  // Üblicher Bereich: geglätteter Verlauf, mindestens anderthalb Schritte breit
+  if (n > 2){
+    const sm = vs.map((v, i) => (vs[Math.max(0, i - 1)] + v + vs[Math.min(n - 1, i + 1)]) / 3), hw = Math.max(1.5 * st, vs.reduce((a, v, i) => a + Math.abs(v - sm[i]), 0) / n * 2), cl = v => Math.max(4, Math.min(82, v));
+    const up = sm.map((v, i) => [X(i), cl(Y(v + hw))]), dn = sm.map((v, i) => [X(i), cl(Y(v - hw))]); up[0][0] = dn[0][0] = 0; up.push([358, up[n-1][1]]); dn.push([358, dn[n-1][1]]);
+    set('.gc-b', `${gyCurve(up)}${gyCurve(dn.reverse(), 'L')}Z`);
+  } else set('.gc-b', '');
+  set('.gc-l', gyCurve(P)); set('.gc-d', P.map(p => dot(p[0], p[1], 4)).join(''));
+  set('.gc-s', `M${(P[n-1][0] + 8).toFixed(1)} ${P[n-1][1].toFixed(1)}L307 ${y.toFixed(1)}`);
+  root.querySelector('.gc-n').setAttribute('cy', y.toFixed(1));
+  const now = {w:GY.w, r:GY.r}, v = gyVal(e, now), last = vs[n-1], t = root.querySelector('.gc-t'), pt = GY.sel == null ? null : H[GY.sel];
+  t.setAttribute('y', (y < 30 ? y + 24 : y - 13).toFixed(1)); t.textContent = e.bw ? `${GY.r} Wdh` : `${gyN(GY.w)} kg`;
+  root.querySelector('.gc-f').textContent = fmtDate(H[0].d);
+  set('.gc-x', pt ? `M${X(GY.sel).toFixed(1)} 8V80` : ''); set('.gc-p', pt ? dot(...P[GY.sel], 6) : '');
+  const [b, sp] = root.firstElementChild.children;
+  b.textContent = pt ? fmtDate(pt.d) : e.bw ? 'Wiederholungen' : 'Gewicht';
+  sp.className = pt ? 'at' : '';
+  sp.textContent = pt ? (e.bw ? `${pt.r} Wdh${pt.w ? ` mit ${gyN(pt.w)} kg` : ''}` : gySet(e, pt))
+    : e.bw && GY.w ? `Mit ${gyN(GY.w)} kg extra` : v > GY.best ? (e.bw ? 'So viele wie noch nie' : 'So viel wie noch nie') : v === last ? 'Wie letztes Mal' : v > last ? 'Mehr als letztes Mal' : v >= last - 2 * st ? 'Im gewohnten Bereich' : `${e.bw ? 'Weniger' : 'Leichter'} als sonst, auch gut`;
+  root.querySelector('svg').setAttribute('aria-label', `Verlauf der letzten ${gyPl(n, 'Einheit', 'Einheiten')}, zuletzt ${gySet(e, H[n-1])}`);
+}
+const gyLong = (id, v) => String(v).length > (id === 'gy-r' ? 2 : 4); // lange Zahlen etwas kleiner, damit nichts abgeschnitten wird
+function gyMove(w, r, typed){
+  const e = GYB[GY.ex]; GY.w = Math.min(999, Math.max(0, Math.round(w * 100) / 100)); GY.r = Math.min(500, Math.max(1, Math.round(r))); GY.sel = null;
+  const a = $('#gy-w'), b = $('#gy-r');
+  if (a && !(typed && a === document.activeElement)) a.value = gyN(GY.w);
+  if (b && !(typed && b === document.activeElement)) b.value = GY.r;
+  for (const f of [a, b]) f?.classList.toggle('s', gyLong(f.id, f.value));
+  if (GY.hs.length) spring('gyv', GY.cv, gyVal(e, GY), {zeta:1, resp:.34, eps:.02, on:x => { GY.cv = x; if (GY.depth > 1) gyChart(); }}); else GY.cv = gyVal(e, GY);
+}
+function gyStep(k){
+  const e = GYB[GY.ex]; if (!e) return;
+  if (document.activeElement?.closest?.('.gy-sp')?.querySelector('input') === document.activeElement) document.activeElement.blur();
+  if (k[0] === 'w') gyMove(GY.w + (k[1] === '+' ? e.st : -e.st), GY.r); else gyMove(GY.w, GY.r + (k[1] === '+' ? 1 : -1));
+}
+function gyOk(){
+  if (!canWrite()) return toast('Speichern geht gerade nicht.');
+  document.activeElement?.matches?.('.gy-sp input') && document.activeElement.blur();
+  const {e, ed} = gyState(), d = gyDay(), x = S.c.gym.get(`${S.me}_${d}`), s = Array.isArray(x?.s) ? x.s.slice() : [], v = [e.id, GY.w, GY.r];
+  const at = ed ? ed.i : s.length;
+  s[at] = v; GY.edit = null;
+  gyWrite(d, s, x?.fin);
+  if (ed){ const l = gyNow(e.id).at(-1); if (l) Object.assign(GY, {w:l.w, r:l.r}); GY.cv = gyVal(e, GY); }
+  GY.sig = ''; gySync();
+  const row = $(`#gyx [data-a=gyed][data-v="${at}"]`), sc = $('#gyx .gy-xs');
+  if (row && !RM) row.animate([{opacity:0, transform:'translateY(6px)'}, {opacity:1, transform:'none'}], {duration:260, easing:'cubic-bezier(.22,1,.36,1)'});
+  ($('#gyx .gy-ed') || $('#gyx .gy-more'))?.scrollIntoView({block:'nearest', behavior:RM ? 'auto' : 'smooth'});
+  $('#gyx .gy-ok, #gyx .gy-more')?.focus({preventScroll:true});
+}
+function gyDel(){
+  const {e, ed} = gyState(); if (!ed || !canWrite()) return;
+  const d = gyDay(), x = S.c.gym.get(`${S.me}_${d}`), old = x.s, fin = x.fin;
+  gyWrite(d, old.filter((_, i) => i !== ed.i), fin);
+  GY.edit = null; const l = gyNow(e.id).at(-1); if (l) Object.assign(GY, {w:l.w, r:l.r}); GY.cv = gyVal(e, GY); GY.sig = ''; gySync();
+  toast('Satz gelöscht', () => { gyWrite(d, old, fin); GY.sig = ''; if (GY.depth > 1) gySync(); });
+}
+/* Beenden: Training merken und Fitnessstudio eintragen, höchstens einmal am Tag */
+function gyEnd(d){
+  const p = S.me, x = S.c.gym.get(`${p}_${d}`); if (!Array.isArray(x?.s) || !canWrite()) return;
+  gyWrite(d, x.s, x.s.length);
+  const sp = gySport(); let st = '';
+  if (sp && canEditDay(d)){
+    const have = daySports(p, d);
+    if (have.includes(sp.k)) st = 'da';
+    else {
+      const w = monday(d), before = evalWeek(p, w), s = spx().all.map(z => z.k).filter(k => k === sp.k || have.includes(k));
+      write(`activities/${p}_${d}`, dayData(p, d, s)); st = 'neu';
+      const c = w === monday(today()) ? celeKind(before, evalWeek(p, w)) : null;
+      if (c) S.cele = {p, c, from:before.pts};
+    }
+  }
+  openSheet({kind:'gyd', d, st, pts:sp?.p || 0, sp:sp?.n || ''});
+  setTimeout(() => document.querySelectorAll('#gyd-m [data-z]').forEach(z => z.setAttribute('class', `z l${gyLevel(z.dataset.z)}`)), RM ? 0 : 460);
+}
+function sheetGyd(){
+  const {d, st, pts, sp} = S.sheet, x = gyOn(d); if (!x) return `<div class="sh-h"><h2 id="sh-t">Training</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>`;
+  const ids = [...new Set(x.s.map(s => s.id))], ar = Object.keys(GYA).filter(a => ids.some(i => GYB[i].a === a)), cur = d >= monday(today()), kg = x.s.reduce((t, s) => t + s.w * s.r * GYB[s.id].x, 0), wd = x.s.reduce((t, s) => t + s.r, 0);
+  const wann = d === today() ? 'heute' : d === addDays(today(), -1) ? 'gestern' : WDL[(parse(d).getDay() + 6) % 7], b = cur ? gySnap(d) : {}, mini = (o, m) => `<g${m ? ' transform="scale(-1 1)"' : ''}>${gyHalf(o)}</g>`;
+  const stat = (v, l) => `<div><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="sh-h"><h2 id="sh-t">Training beendet</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <div class="gyd-t"><i>${st === 'neu' && pts ? `+${pts}` : I.ok}</i><p><b>${st === 'neu' ? `${esc(sp)} eingetragen` : 'Training gespeichert'}</b>${st === 'neu' ? `${pts1(pts)} für ${wann}` : st === 'da' ? `${esc(sp)} steht für ${wann} schon drin` : 'Ohne Punkte'}</p></div>
+  <div class="gyd-b"><svg id="gyd-m" viewBox="-128 0 256 730" aria-hidden="true">${mini(GYV, 1)}${mini(GYR)}</svg><ul>${ar.map(a => { const n = cur ? gyCount(a) : 0; return `<li><i${n > 1 ? ' class="g"' : ''}></i>${GYA[a]}${n > 1 ? `<span>zum ${n}. Mal diese Woche</span>` : ''}</li>`; }).join('')}</ul></div>
+  <div class="gyd-s">${stat(ids.length, ids.length === 1 ? 'Übung' : 'Übungen')}${stat(x.s.length, x.s.length === 1 ? 'Satz' : 'Sätze')}${kg ? stat(Math.round(kg).toLocaleString('de-DE'), 'kg bewegt') : stat(wd, 'Wdh gesamt')}</div>
+  <div class="gyd-l">${ids.map(i => { const e = GYB[i]; return `<div class="rr"><span>${e.n}</span><span>${gySet(e, gyTop(e, x.s.filter(s => s.id === i)))}</span></div>`; }).join('')}</div>
+  <div class="sh-f"><button class="btn pri wide" data-a="close">Fertig</button></div>`.replace(/class="z" data-z="(\w+)"/g, (m, k) => `class="z l${b[k] || 0}" data-z="${k}"`);
+}
+function gyAct(a, v){
+  if (a === 'gya') gyPick(v);
+  else if (a === 'gyback') gyBack();
+  else if (a === 'gyx') gyEx(v);
+  else if (a === 'gyph'){ clearTimeout(GY.pt); gyPhase(1 - GY.ph); }
+  else if (a === 'gynext'){ const n = gyNext(GYB[GY.ex]); if (n) gyEx(n.id); else gyBack(2); }
+  else if (a === 'gyok') gyOk();
+  else if (a === 'gydel') gyDel();
+  else if (a === 'gyed'){ const s = gyNow(GY.ex).find(z => z.i === Number(v)); if (s){ Object.assign(GY, {edit:s.i, w:s.w, r:s.r}); GY.cv = gyVal(GYB[GY.ex], s); gySync(); } }
+  else if (a === 'gymore'){ GY.extra = gyNow(GY.ex).length + 1 - gyWant(GYB[GY.ex], 0); gySync(); $('#gyx .gy-ed')?.scrollIntoView({block:'nearest', behavior:RM ? 'auto' : 'smooth'}); }
+  else if (a === 'gyend') gyEnd(v);
+}
+{
+  // Gewicht und Wiederholungen: Tippen zählt einen Schritt, Halten läuft weiter
+  let hold = 0, ran = false;
+  const stop = () => { clearTimeout(hold); hold = 0; };
+  const x = $('#gyx');
+  x.addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-gs]'); if (!b || e.button > 0) return;
+    ran = false; stop(); let t = 130;
+    const go = () => { ran = true; gyStep(b.dataset.gs); t = Math.max(55, t - 6); hold = setTimeout(go, t); };
+    hold = setTimeout(go, 420);
+  });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) x.addEventListener(n, stop);
+  x.addEventListener('click', e => { const b = e.target.closest('[data-gs]'); if (!b) return; stop(); if (ran){ ran = false; return; } gyStep(b.dataset.gs); });
+  x.addEventListener('contextmenu', e => { if (e.target.closest('[data-gs]')) e.preventDefault(); });
+  // Zahl direkt eintippen
+  x.addEventListener('focusin', e => { if (e.target.matches('.gy-sp input')) setTimeout(() => { try { e.target.setSelectionRange(0, 9); } catch {} }, 0); });
+  x.addEventListener('input', e => {
+    if (!e.target.matches('.gy-sp input')) return;
+    const v = Number(e.target.value.trim().replace(',', '.')); if (!e.target.value.trim() || !isFinite(v) || v < 0) return;
+    if (e.target.id === 'gy-w') gyMove(v, GY.r, true); else if (v >= 1) gyMove(GY.w, v, true);
+  });
+  x.addEventListener('focusout', e => { if (e.target.id === 'gy-w') e.target.value = gyN(GY.w); else if (e.target.id === 'gy-r') e.target.value = GY.r; });
+  x.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.gy-sp input')){ e.preventDefault(); e.target.blur(); } });
+  // Finger auf dem Verlauf: zeigt das Training an dieser Stelle
+  let scr = null, st = 0;
+  const at = e => { const r = scr.getBoundingClientRect(), n = GY.hs.length, i = Math.round(((e.clientX - r.left) / r.width * 358 - 16) / (302 / n)), s = i >= n ? null : Math.max(0, i); if (s !== GY.sel){ GY.sel = s; gyChart(); } };
+  x.addEventListener('pointerdown', e => { const s = e.target.closest('.gy-ch svg'); if (!s || e.button > 0) return; clearTimeout(st); scr = s; try { s.setPointerCapture(e.pointerId); } catch {} at(e); });
+  x.addEventListener('pointermove', e => { if (scr) at(e); });
+  for (const n of ['pointerup', 'pointercancel']) x.addEventListener(n, () => { if (!scr) return; scr = null; st = setTimeout(() => { if (GY.depth > 1){ GY.sel = null; gyChart(); } }, 2200); });
+  // Übungsliste am Griff nach unten ziehen, mit Schwung und jederzeit greifbar
+  const l = $('#gyl'); let dr = null;
+  l.addEventListener('pointerdown', e => { if (!e.target.closest('.gy-gr') || e.button > 0 || GY.depth !== 1) return; stopSpring('gyp'); dr = {id:e.pointerId, y:e.clientY, p:GY.p, h:[[performance.now(), GY.p]]}; try { l.setPointerCapture(e.pointerId); } catch {} });
+  l.addEventListener('pointermove', e => {
+    if (!dr || dr.id !== e.pointerId) return;
+    const H = GY.c.H - GY.c.T; let p = dr.p - (e.clientY - dr.y) / H; if (p > 1) p = 1 + rubber((p - 1) * H, H) / H;
+    GY.p = Math.max(0, p); gyCam(); dr.h.push([performance.now(), GY.p]); if (dr.h.length > 6) dr.h.shift();
+  });
+  const up = e => {
+    if (!dr || dr.id !== e.pointerId) return;
+    const a = dr.h[0], b = dr.h.at(-1), dt = b[0] - a[0], v = performance.now() - b[0] > 90 || dt <= 0 ? 0 : (b[1] - a[1]) / dt * 1000; dr = null;
+    if (GY.p + v / 1000 * .99 / (1 - .99) < .6) gyBack(1, v); else gyP(1, {v, zeta:v ? .85 : 1, resp:.36});
+  };
+  l.addEventListener('pointerup', up); l.addEventListener('pointercancel', up);
+}
+
+/* ---------- Darstellung: automatisch, hell oder dunkel ---------- */
+const SYSD = matchMedia('(prefers-color-scheme: dark)');
+const themeNow = () => { const t = ls.get('forme.theme'); return t === 'light' || t === 'dark' ? t : 'auto'; };
+function themeApply(){
+  const t = themeNow(), r = document.documentElement;
+  if (t === 'auto') delete r.dataset.theme; else r.dataset.theme = t;
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = (t === 'auto' ? /dark/.test(m.media) : t === 'dark') ? '#000000' : '#F3F2F0'; });
+}
+function themeSet(t){
+  if (t === themeNow()) return;
+  if (t === 'auto') ls.del('forme.theme'); else ls.set('forme.theme', t);
+  const go = () => { themeApply(); paintThm(); $(`#thm [data-v=${t}]`)?.focus({preventScroll:true}); };
+  if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
+}
+function themeSec(){
+  const t = themeNow();
+  return `<h3>Darstellung</h3><div class="seg s3" role="group" aria-label="Darstellung">${[['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([k, n]) => `<button type="button" data-a="theme" data-v="${k}" aria-pressed="${k === t}">${n}</button>`).join('')}</div><p class="hint">${t === 'auto' ? `Folgt der Einstellung deines Geräts, gerade ${SYSD.matches ? 'dunkel' : 'hell'}.` : `Bleibt immer ${t === 'dark' ? 'dunkel' : 'hell'}. Gilt nur für dieses Gerät.`}</p>`;
+}
+function paintThm(){ const el = $('#thm'); if (el) el.innerHTML = themeSec(); }
+SYSD.addEventListener?.('change', paintThm);
+themeApply();
+
 /* ---------- Zeichnen ---------- */
-const VIEWS = {aktivitaet:[heroAkt, mainAkt], tabelle:[heroTab, mainTab], konto:[heroKonto, mainKonto], koerper:[heroKoerper, mainKoerper], ziele:[heroZiele, mainZiele]};
+const VIEWS = {aktivitaet:[heroAkt, mainAkt], tabelle:[heroTab, mainTab], konto:[heroKonto, mainKonto], koerper:[heroKoerper, mainKoerper], ziele:[heroZiele, mainZiele], training:[heroTraining, mainTraining]};
 function notes(){
   const out = [];
   const n = queue.size, wait = n ? `${n === 1 ? 'Ein Eintrag wartet' : n + ' Einträge warten'} und ${n === 1 ? 'wird' : 'werden'} gesendet, sobald du wieder online bist.` : '';
@@ -4885,6 +5552,7 @@ function tabDots(){
   if (ka.length) out.konto = ka.join(', ');
   const u = updState(me);
   if (!u.base) out.koerper = 'Start festhalten'; else if (u.due) out.koerper = 'Monats-Update fällig';
+  if (S.tab !== 'training' && gyOpen()) out.training = 'noch nicht beendet';
   return out;
 }
 var whoEl = null;
@@ -4913,6 +5581,7 @@ function draw(){
   $('#tbar span').textContent = $('#hero h1')?.textContent || '';
   const qh = qbarHTML(), qb = $('#qbar'); qb.innerHTML = qh; qb.hidden = !qh; document.body.classList.toggle('hasq', !!qh);
   if (!qh || scrollY < 12) document.body.classList.remove('qmin');
+  gyDraw();
   // Fortschritt erscheint in der Farbe der Person, um die es auf der Seite geht
   document.body.classList.toggle('u-m', (S.tab === 'konto' ? S.kp : S.me) === 'maria');
   if (S.sheet?.kind === 'day') $('#panel').innerHTML = sheetDay();
@@ -4929,7 +5598,7 @@ function draw(){
   }
   if (S.tabFx){
     S.tabFx = false;
-    if (S.intro === 'done'){ const kf = RM ? [{opacity:0}, {opacity:1}] : [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}]; for (const el of [$('#hero'), $('#note'), $('#main')]) el.animate(kf, {duration:RM ? 200 : 240, easing:'cubic-bezier(.22,1,.36,1)'}); }
+    if (S.intro === 'done'){ const kf = RM ? [{opacity:0}, {opacity:1}] : [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}]; for (const el of [$('#hero'), $('#note'), $('#main'), $('#gys')]) el.animate(kf, {duration:RM ? 200 : 240, easing:'cubic-bezier(.22,1,.36,1)'}); }
   }
   onScl();
   checkIntro();
@@ -5072,6 +5741,7 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h =
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a, v = b.dataset.v;
+  if (/^gy/.test(a)) return gyAct(a, v);
   switch (a){
     case 'tab': setTab(v); break;
     case 'tabgo': closeSheet(false, true); setTab(v); break;
@@ -5188,6 +5858,7 @@ document.addEventListener('click', e => {
     case 'lockafter': { const c = lockCfg(); if (c){ c.after = Number(v); lockSave(c); paintLks(); } break; }
     case 'lockoff': lockDrop(); paintLks(); toast('App-Sperre ist ausgeschaltet'); break;
     case 'locknow': closeSheet(); lockNow(true); break;
+    case 'theme': themeSet(v); break;
   }
 });
 function cheerUi(){
@@ -5235,6 +5906,7 @@ document.addEventListener('keydown', e => {
   if (!$('#lbx').hidden){ $('#lbx').hidden = true; $('#lbx').innerHTML = ''; }
   else if (!fx.hidden) fxClose();
   else if (S.sheet) closeSheet();
+  else if (GY.depth) gyBack();
 });
 document.addEventListener('visibilitychange', () => {
   const c = S.auth === 'in' ? lockCfg() : null;
