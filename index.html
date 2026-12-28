@@ -3731,7 +3731,7 @@ function checkRb(){
   if (!S.rbGo || S.intro !== 'done' || !ready() || !S.me || S.locked || S.auth !== 'in' || !fx.hidden) return;
   S.rbGo = false;
   if (S.sheet) closeSheet(false, true);
-  if (location.hash.slice(1) === 'rueckblick') history.replaceState(null, '', '#' + S.tab);
+  if (location.hash.slice(1) === 'rueckblick') history.replaceState({b:1}, '', '#' + S.tab);
   openRb(rbMonth());
 }
 
@@ -5170,7 +5170,16 @@ function gyInert(){
 }
 
 /* Ebenen: 0 Körper, 1 Übungsliste, 2 Übung. Jede Ebene ist ein Schritt im Verlauf, damit die Zurück-Geste passt */
-const gyPush = n => { try { history.pushState({gy:n}, ''); } catch {} };
+const gyPush = n => { if (!hBusy) try { history.pushState({gy:n}, ''); } catch {} };
+// Die Hauptreiter teilen sich einen einzigen Schritt ({b:1}). Zurückwischen wirkt deshalb nur in den Ebenen des Trainings.
+let hBusy = 0;
+const hLvl = () => history.state?.gy || 0;
+function hSync(){
+  if (hBusy) return;
+  const h = hLvl();
+  if (h > GY.depth) try { hBusy = setTimeout(() => { hBusy = 0; }, 800); history.go(GY.depth - h); } catch { clearTimeout(hBusy); hBusy = 0; }
+  else if (!h && location.hash.slice(1) !== S.tab) try { history.replaceState({b:1}, '', '#' + S.tab); } catch {}
+}
 function gyPick(a){
   if (!GYA[a] || !ready() || GY.depth > 1) return;
   if (GY.depth === 1){
@@ -5200,9 +5209,17 @@ function gyListOff(){ if (GY.depth) return; $('#gyl').hidden = true; GY.lsig = '
 function gyBack(k = 1, v = 0){
   const n = Math.max(0, GY.depth - k), d = GY.depth - n; if (!d) return;
   gyTo(n, true, v);
-  const h = history.state?.gy || 0; if (h) try { history.go(-Math.min(d, h)); } catch {}
+  hSync();
 }
-addEventListener('popstate', e => { const t = e.state?.gy || 0; if (GY.depth > t) gyTo(t, e.hasUAVisualTransition === false); });
+addEventListener('popstate', e => {
+  if (!e.state) return; // neue Adresse von außen, darum kümmert sich hashchange
+  const t = e.state.gy || 0, own = hBusy; clearTimeout(hBusy); hBusy = 0;
+  if (GY.depth > t){
+    if (own) for (let i = t + 1; i <= GY.depth; i++) gyPush(i); // inzwischen wieder eine Ebene geöffnet
+    else gyTo(t, e.hasUAVisualTransition === false);
+  }
+  hSync(); // auch nach vorn wischen führt nirgendwohin
+});
 // Der Bereich färbt sich erst, wenn der Körper wieder zu sehen ist
 function gyReveal(anim){
   clearTimeout(GY.rt);
@@ -5210,9 +5227,11 @@ function gyReveal(anim){
 }
 function gyLeave(){
   clearTimeout(GY.rt); clearTimeout(GY.pt); GY.rt = 0; stopSpring('gyp'); stopSpring('gym'); stopSpring('gyv');
+  const d = GY.depth;
   GY.depth = 0; GY.p = 0; GY.area = null; GY.shown = null;
   if ($('#gys').firstChild) gyCam();
   gyListOff(); gyExOff(false); gyInert();
+  if (d) hSync();
 }
 async function gyLoad(){
   if (GY.F || GY.fl) return;
@@ -5734,10 +5753,11 @@ function endIntro(){
 /* ---------- Ereignisse ---------- */
 function setTab(v){
   if (!TABS[v]) return;
-  if (location.hash.slice(1) !== v) location.hash = v;
-  else { S.tab = v; render(); }
+  if (v !== S.tab){ S.tab = v; S.armed = null; S.rx = null; S.undoNote = null; S.tabFx = true; scrollTo(0, 0); }
+  render(); hSync();
 }
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'rueckblick'){ S.rbGo = true; render(); return; } if (TABS[h] && h !== S.tab){ S.tab = h; S.armed = null; S.rx = null; S.undoNote = null; S.tabFx = true; scrollTo(0, 0); render(); } });
+// Nur für Adressen von außen (Lesezeichen, eingetippt). Eigene Schritte im Verlauf tragen immer einen Zustand.
+addEventListener('hashchange', () => { if (history.state) return; const h = location.hash.slice(1); if (h === 'rueckblick'){ S.rbGo = true; render(); return; } try { history.replaceState({b:1}, ''); } catch {} if (TABS[h]) setTab(h); });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
   const a = b.dataset.a, v = b.dataset.v;
@@ -5939,6 +5959,7 @@ const ro = new ResizeObserver(() => { const w = $('#main').clientWidth; if (w !=
 ro.observe($('#main'));
 
 { const h = location.hash.slice(1); if (TABS[h]) S.tab = h; else if (h === 'rueckblick') S.rbGo = true; }
+if (hLvl()) hSync(); else try { history.replaceState({b:1}, ''); } catch {}
 textScale();
 splashIn();
 render();
