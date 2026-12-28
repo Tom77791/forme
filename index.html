@@ -1391,7 +1391,7 @@ body.gyx-on #gys,body.gyx-on #gyl{transform:translateX(-24%)}
 #gxs:not([hidden])+main{padding-top:12px}
 .gx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-bottom:8px}
 .gx-top h2{margin:0}
-.gx-y{display:flex;align-items:center;gap:12px;font-size:calc(15px*var(--ts));color:var(--mute)}
+.gx-y{display:flex;align-items:center;gap:12px;white-space:nowrap;flex:none;font-size:calc(15px*var(--ts));color:var(--mute)}
 .gx-hold{position:relative;height:368px;border-radius:22px;background:#050302}
 .gx{position:absolute;inset:0;overflow:hidden;overflow:clip;border-radius:22px;background:#050302;color:#F7F3EC;color-scheme:dark;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .gx:active{cursor:grabbing}
@@ -5376,7 +5376,7 @@ const GXP = {
 };
 // Für Sportarten, die später dazukommen
 const GXP2 = [[.14, [.22, .84, .95], '#6FE0EE'], [-.16, [.7, .9, .22], '#CBE86A'], [.8, [.95, .34, 1], '#F08CFF'], [-.68, [.95, .2, .18], '#FF7A74'], [.4, [.85, .8, .72], '#E9E2D4']];
-const GXN = 16, GXR = GXN - 1, GXLX = 7.2, GXE = 3; // Plätze für Helligkeiten, davon der letzte für Rekorde; Länge eines Jahres; kleinster Bildausschnitt
+const GXN = 16, GXR = GXN - 1, GXLX = 7.2, GXE = 3; // Plätze für Helligkeiten, davon der letzte für Rekorde; Länge einer ganzen Galaxy; kleinster Bildausschnitt
 const RC = {depth:0, kind:''}; // offene Ebene im Recap: gx = Galaxy im Vollbild, st = Statistik
 const GX = {p:null, y:0, stars:[], sig:null, sel:null, filt:null, ks:[], len:365, from:'', seen:false, raf:0, last:0, grow:null, rm:0, cnt:-1};
 const GC = {yaw:-.92, pit:.2, vy:0, vp:0, zoom:1, full:0, fv:0, ft:0, now:1, to:1, focus:0, t:0, bt:1, bw:.01, len:0, ext:GXE, tx:0, W:0, H:0, dpr:1, w:0, h:0, sa:0, drag:false, idle:0, wt:Array(GXN).fill(1)};
@@ -5430,15 +5430,20 @@ async function recLoad(){
 }
 
 /* Daten: aus den Einträgen werden Sterne. Die Lage hängt nur von Person, Tag und Sportart ab, deshalb springt nichts. */
-const gxYears = () => { const a = Number(startWeek().slice(0, 4)), b = Number(today().slice(0, 4)), out = []; for (let y = Math.max(a, b - 40); y <= b; y++) out.push(y); return out; };
+// Die erste Galaxy läuft vom Start der App bis Ende 2027 durch, ab 2028 gibt es für jedes Jahr eine neue. y ist das Jahr, in dem sie endet.
+const GXF = 2027;
+const gxFirst = () => Math.max(GXF, Number(startWeek().slice(0, 4)));
+const gxYears = () => { const a = gxFirst(), b = Math.max(a, Number(today().slice(0, 4))), out = []; for (let y = Math.max(a, b - 40); y <= b; y++) out.push(y); return out; };
+const gxFrom = y => y === gxFirst() ? startWeek() : `${y}-01-01`;
+const gxName = y => { const a = gxFrom(y).slice(0, 4), t = today().slice(0, 4), b = t < String(y) ? t : String(y); return a < b ? `${a}–${b}` : a; };
 function gxStars(p, y){
-  const sw = startWeek(), a = `${y}-01-01`, z = `${y}-12-31`, from = sw > a ? sw : a, t = today(), to = t < z ? t : z, gk = gxGym(), recs = recsOf(p), out = [];
+  const z = `${y}-12-31`, from = gxFrom(y), t = today(), to = t < z ? t : z, gk = gxGym(), recs = recsOf(p), out = [];
   const add = (d, k, pts, rec) => {
     const n = daysBetween(from, d) + 1, r = gxRng(gxHash(`${p} ${d} ${k}`)), sp = gxSp(k);
     out.push({key:`${d}_${k}`, d, n, k, pts, rec:rec?.length ? rec : null, seed:gxHash(`${d} ${k} ${p}`), r1:r(),
       p:[gxX(n) + gxGau(r) * .05, sp.y + gxGau(r) * .2 + .13 * Math.sin(n / 31), ((parse(d).getDay() + 6) % 7 - 3) * .34 + gxGau(r) * .13]});
   };
-  GX.len = daysBetween(a, z) + 1; GX.from = from;
+  GX.len = daysBetween(from, z) + 1; GX.from = from;
   for (const x of S.c.activities.values()) if (x?.p === p && isDate(x.d) && x.d >= from && x.d <= to) for (const k of daySports(p, x.d)) add(x.d, k, sportPts(dayDoc(p, x.d), k), k === gk ? recs.get(x.d) : null);
   // Rekord in einem Training, das noch nicht beendet ist
   for (const [d, l] of recs) if (d >= from && d <= to && !daySports(p, d).includes(gk)) add(d, gk, null, l);
@@ -5550,7 +5555,7 @@ let GM = null;
 function gxCamera(){
   const C = GC, D = gxLerp(2.1 + C.ext * .92, 2.1 + C.ext * .78, C.full) / C.zoom;
   const yaw = C.yaw - C.full * .22, pit = gxClamp(C.pit + C.full * .16, -.5, 1.35), cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pit), sp = Math.sin(pit);
-  const eB = [cp * sy, sp, cp * cy], eR = [cy, 0, -sy], eU = [-sp * sy, cp, -sp * cy], T = [C.tx + eB[0] * C.len * .28, gxLerp(-.02, -.05, C.full), 0];
+  const eB = [cp * sy, sp, cp * cy], eR = [cy, 0, -sy], eU = [-sp * sy, cp, -sp * cy], T = [C.tx + eB[0] * C.len * (.28 + .08 * gxClamp((C.len - 5) / 2, 0, 1)), gxLerp(-.02, -.05, C.full), 0];
   GM = {eB, eR, eU, eP:T.map((v, i) => v + eB[i] * D), F:1.5 * gxLerp(Math.min(GX.cw * 1.1, 440), Math.min(GX.vw, GX.vh * .62), C.full), D};
 }
 const gxView = p => { const q = [p[0] - GM.eP[0], p[1] - GM.eP[1], p[2] - GM.eP[2]], d = a => a[0] * q[0] + a[1] * q[1] + a[2] * q[2]; return [d(GM.eR), d(GM.eU), -d(GM.eB)]; };
@@ -5592,8 +5597,8 @@ function gxPaint(){
 
 /* Achsen, Ring und Tooltip liegen als HTML über dem Bild */
 function gxLabels(){
-  const y = GX.y; GX.mt = [];
-  for (let m = 0; m < 12; m++){ const n = daysBetween(GX.from, `${y}-${pad(m + 1)}-01`) + 1; if (n >= 1) GX.mt.push([n, m]); }
+  GX.mt = [];
+  for (let y = Number(GX.from.slice(0, 4)); y <= GX.y; y++) for (let m = 0; m < 12; m++){ const n = daysBetween(GX.from, `${y}-${pad(m + 1)}-01`) + 1; if (n >= 1) GX.mt.push([n, m]); }
   const root = GX.box.querySelector('.gx-lbs');
   root.innerHTML = `<span class="gx-l h">Zeit</span><span class="gx-l h">Wochentag</span>${GX.mt.map(([, m]) => `<span class="gx-l">${MO[m]}</span>`).join('')}`;
   GX.lb = [...root.children];
@@ -5661,14 +5666,14 @@ function gxCount(){
   GX.csig = sig;
 }
 function gxTexts(){
-  const own = GX.p === S.me, o = own ? partnerOf(S.me) : S.me, ti = own ? 'Deine Galaxy' : `${gen(GX.p)} Galaxy`, ys = gxYears(), i = ys.indexOf(GX.y), now = GX.y === ys.at(-1);
-  $('#gx-h').textContent = ti; GX.box.querySelector('.gx-ttl').innerHTML = `${esc(ti)} <span>${GX.y}</span>`;
-  $('#gxs .gx-y').innerHTML = ys.length < 2 ? `<span>${GX.y}</span>` : `<button class="wb" data-a="gxy" data-v="-1" ${i < 1 ? 'disabled' : ''} aria-label="Jahr davor">${I.l}</button><span>${GX.y}</span><button class="wb" data-a="gxy" data-v="1" ${now ? 'disabled' : ''} aria-label="Jahr danach">${I.r}</button>`;
+  const own = GX.p === S.me, o = own ? partnerOf(S.me) : S.me, ti = own ? 'Deine Galaxy' : `${gen(GX.p)} Galaxy`, ys = gxYears(), i = ys.indexOf(GX.y), now = GX.y === ys.at(-1), nmY = gxName(GX.y);
+  $('#gx-h').textContent = ti; GX.box.querySelector('.gx-ttl').innerHTML = `${esc(ti)} <span>${nmY}</span>`;
+  $('#gxs .gx-y').innerHTML = ys.length < 2 ? `<span>${nmY}</span>` : `<button class="wb" data-a="gxy" data-v="-1" ${i < 1 ? 'disabled' : ''} aria-label="Galaxy davor">${I.l}</button><span>${nmY}</span><button class="wb" data-a="gxy" data-v="1" ${now ? 'disabled' : ''} aria-label="Galaxy danach">${I.r}</button>`;
   $('#gxs .gx-who').innerHTML = own ? `${av(o, 'sm')}${esc(gen(o))} Galaxy ansehen` : `${av(o, 'sm')}Zurück zu deiner Galaxy`;
   const msg = GX.box.querySelector('.gx-msg'), none = !GX.stars.length, nm = esc(P[GX.p].n);
   GX.num[0].parentNode.hidden = none; msg.hidden = !none && !!GX.g;
-  msg.innerHTML = !GX.g ? 'Dieses Gerät kann die 3D-Ansicht nicht zeigen.' : now ? `<b>${own ? 'Deine Galaxy' : `${esc(gen(GX.p))} Galaxy`} beginnt hier</b><span>Jede Einheit, die ${own ? 'du einträgst' : `${nm} einträgt`}, wird ein Stern.</span>` : `<b>${GX.y} ohne Sterne</b><span>In diesem Jahr gibt es keine Einträge.</span>`;
-  GX.cv.setAttribute('aria-label', `${ti} ${GX.y}: ${gyPl(GX.stars.length, 'Einheit', 'Einheiten')}, ${GX.stars.filter(s => s.rec).length} mit Rekord. Mit den Pfeiltasten von Stern zu Stern.`);
+  msg.innerHTML = !GX.g ? 'Dieses Gerät kann die 3D-Ansicht nicht zeigen.' : now ? `<b>${own ? 'Deine Galaxy' : `${esc(gen(GX.p))} Galaxy`} beginnt hier</b><span>Jede Einheit, die ${own ? 'du einträgst' : `${nm} einträgt`}, wird ein Stern.</span>` : `<b>${nmY} ohne Sterne</b><span>In dieser Zeit gibt es keine Einträge.</span>`;
+  GX.cv.setAttribute('aria-label', `${ti} ${nmY}: ${gyPl(GX.stars.length, 'Einheit', 'Einheiten')}, ${GX.stars.filter(s => s.rec).length} mit Rekord. Mit den Pfeiltasten von Stern zu Stern.`);
 }
 
 /* Schleife: läuft nur, solange die Galaxy zu sehen ist */
