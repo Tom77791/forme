@@ -39,6 +39,9 @@ try { const t = localStorage.getItem('forme.theme'); if (t === 'light' || t === 
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior-y:none}
+/* Keine Scrollleisten. Auf der Hauptseite des iPhones wirkt nur scrollbar-width, ::-webkit-scrollbar ist für ältere Geräte */
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:calc(16px*var(--ts));line-height:1.45;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit;font-variant-numeric:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit;line-height:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -75,9 +78,8 @@ h1,h2,h3,p,figure{margin:0}
 .av.lg{width:48px;height:48px;font-size:calc(20px*var(--ts))}
 .av.xl{width:76px;height:76px;font-size:calc(32px*var(--tsd))}
 /* Kompakte Titelleiste beim Scrollen */
-#tbar{position:fixed;left:0;right:0;top:0;z-index:18;padding-top:env(safe-area-inset-top);height:calc(44px + env(safe-area-inset-top));display:grid;place-items:center;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 .5px 0 var(--glassln);opacity:0;visibility:hidden;transition:opacity 180ms var(--ease),visibility 0s 180ms;pointer-events:none}
-#tbar span{font-size:calc(17px*var(--ts));font-weight:600;letter-spacing:-.01em}
-body.scl #tbar{opacity:1;visibility:visible;transition:opacity 180ms var(--ease)}
+/* Hinter der Uhrzeit bleibt die Seite ruhig: Inhalte laufen beim Scrollen nicht durch die Statusleiste */
+.app::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top);z-index:18;background:var(--bg);pointer-events:none}
 
 /* Kopfbereich */
 #hero{padding-top:6px}
@@ -526,7 +528,7 @@ legend{font-weight:600;font-size:calc(20px*var(--ts));letter-spacing:-.01em;marg
 .spl{position:fixed;left:50%;top:calc(45% + 56px);width:36px;height:3px;margin-left:-18px;border-radius:2px;background:var(--fill2);overflow:hidden;opacity:0}
 .spl i{position:absolute;top:0;bottom:0;left:0;width:45%;border-radius:2px;background:var(--ink)}
 .spm{position:fixed;left:16px;right:16px;top:calc(45% + 76px);text-align:center;font-size:calc(15px*var(--ts));color:var(--mute);opacity:0}
-.boot .page,.boot nav,.boot #qbar,.boot #tbar{visibility:hidden}
+.boot .page,.boot nav,.boot #qbar{visibility:hidden}
 
 .lbx{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);display:grid;place-items:center;padding:16px}
 .lbx img{max-width:100%;max-height:calc(100dvh - 100px);border-radius:14px}
@@ -1096,8 +1098,6 @@ html.shon,html.shon body{background:#000}
 #qbar{padding:0 4px}
 .tag.gd{background:var(--goldbg);color:var(--goldt)}
 .qb .qh+button{margin-left:auto}
-/* Titelleiste hat dieselbe Farbe wie der Statusbereich von iOS, so wirken beide wie eine Leiste */
-#tbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 .5px 0 var(--line2)}
 /* Einklappbare Bereiche */
 .disc{display:flex;align-items:center;gap:10px;width:100%;padding:0;background:none;color:inherit;text-align:left;min-height:44px}
 .disc h3{margin:0;flex:1}
@@ -1232,7 +1232,7 @@ body.hasq.qmin #toast{bottom:calc(max(env(safe-area-inset-bottom),18px) + 70px)}
 .goals .goal .gsteps .bx .ck{stroke:light-dark(#fff,#000)}
 @media (hover:hover) and (pointer:fine){.gs-r:hover{background:var(--sel)}}
 .gs-r:active{background:var(--sel)}
-html.shon #tbar{visibility:hidden}
+html.shon .app::before{visibility:hidden}
 /* Sheet-Kopf bleibt beim Scrollen stehen und ist die Griffzone zum Herunterziehen */
 .panel{padding-top:0}
 .panel::before{display:none}
@@ -1463,7 +1463,6 @@ body.gyx-on #gys,body.gyx-on #gyl{transform:translateX(-24%)}
 <div id="splash" aria-hidden="true"><div class="spw"><svg viewBox="0 0 332 796" style="width:0.332em"><path d="M276 0Q304 0 325.5 7.5Q347 15 363 27Q378 39 386.0 55.0Q394 71 394 89Q394 112 379.0 127.0Q364 142 341 142Q319 142 302.5 127.5Q286 113 286 88Q286 67 297.5 54.0Q309 41 328 37Q325 28 312.5 21.5Q300 15 279 15Q256 15 239.5 25.0Q223 35 214 52Q202 73 199.0 114.5Q196 156 196 242V268H303V288H196V679Q196 728 224.5 744.5Q253 761 302 761V782Q279 781 237.0 779.5Q195 778 148 778Q114 778 80.5 779.5Q47 781 30 782V761Q71 761 88.5 746.0Q106 731 106 689V288H26V268H106Q106 209 111.0 169.0Q116 129 127.0 100.5Q138 72 157 50Q177 27 208.0 13.5Q239 0 276 0Z"/></svg><svg viewBox="0 0 548 796" style="width:0.548em"><path d="M274 253Q338 253 389.0 281.0Q440 309 470.5 369.0Q501 429 501 525Q501 621 470.5 680.5Q440 740 389.0 768.0Q338 796 274 796Q211 796 159.5 768.0Q108 740 77.5 680.5Q47 621 47 525Q47 429 77.5 369.0Q108 309 159.5 281.0Q211 253 274 253ZM274 273Q217 273 180.5 332.0Q144 391 144 525Q144 659 180.5 717.5Q217 776 274 776Q331 776 367.5 717.5Q404 659 404 525Q404 391 367.5 332.0Q331 273 274 273Z"/></svg><svg viewBox="0 0 445 796" style="width:0.445em"><path d="M340 253Q367 253 387.5 264.0Q408 275 419.5 292.5Q431 310 431 332Q431 357 415.5 376.0Q400 395 374 395Q353 395 337.0 381.5Q321 368 321 343Q321 324 331.5 310.5Q342 297 355 289Q348 279 334 279Q303 279 277.0 297.5Q251 316 233.0 345.0Q215 374 205.0 406.5Q195 439 195 467V679Q195 728 223.5 744.5Q252 761 301 761V782Q278 781 236.0 779.5Q194 778 147 778Q113 778 79.5 779.5Q46 781 29 782V761Q70 761 87.5 746.0Q105 731 105 689V376Q105 331 89.0 309.5Q73 288 29 288V267Q61 270 91 270Q120 270 146.5 266.5Q173 263 195 256V381Q206 352 226.5 322.5Q247 293 276.0 273.0Q305 253 340 253Z"/></svg><svg viewBox="0 0 888 796" style="width:0.888em"><path d="M359 253Q394 253 420.0 263.0Q446 273 463 291Q482 311 489.0 343.0Q496 375 496 422V689Q496 731 513.5 746.0Q531 761 572 761V782Q555 781 520.0 779.5Q485 778 452 778Q419 778 387.5 779.5Q356 781 340 782V761Q376 761 391.0 746.0Q406 731 406 689V400Q406 369 402.0 343.0Q398 317 382.0 301.0Q366 285 330 285Q291 285 260.5 309.0Q230 333 212.5 374.5Q195 416 195 467V689Q195 731 210.0 746.0Q225 761 261 761V782Q245 781 213.5 779.5Q182 778 149 778Q116 778 81.0 779.5Q46 781 29 782V761Q70 761 87.5 746.0Q105 731 105 689V376Q105 331 89.0 309.5Q73 288 29 288V267Q61 270 91 270Q120 270 146.5 266.5Q173 263 195 256V374Q221 309 266.0 281.0Q311 253 359 253ZM660 253Q695 253 721.0 263.0Q747 273 764 291Q783 311 790.0 343.0Q797 375 797 422V689Q797 731 814.5 746.0Q832 761 873 761V782Q856 781 821.0 779.5Q786 778 753 778Q720 778 688.5 779.5Q657 781 641 782V761Q677 761 692.0 746.0Q707 731 707 689V400Q707 369 703.0 343.0Q699 317 683.0 301.0Q667 285 631 285Q592 285 561.5 309.0Q531 333 513.5 374.0Q496 415 496 466L493 373Q520 304 566.0 278.5Q612 253 660 253Z"/></svg><svg viewBox="0 0 506 796" style="width:0.506em"><path d="M272 253Q360 253 409.5 306.5Q459 360 459 473H106L105 454H363Q365 405 355.0 363.5Q345 322 323.5 297.0Q302 272 268 272Q222 272 186.5 318.0Q151 364 144 464L147 468Q145 483 144.0 501.0Q143 519 143 537Q143 605 165.0 654.0Q187 703 222.5 728.5Q258 754 296 754Q326 754 353.0 744.5Q380 735 403.0 713.0Q426 691 443 654L463 662Q452 695 427.0 726.0Q402 757 364.0 776.5Q326 796 276 796Q204 796 152.5 763.0Q101 730 73.5 671.5Q46 613 46 537Q46 449 74.0 385.5Q102 322 153.0 287.5Q204 253 272 253Z"/></svg></div><div class="spl"><i></i></div><div class="spm">Verbindung wird hergestellt …</div></div>
 <div class="app">
   <template id="wm"><svg viewBox="0 0 2719 796" aria-hidden="true"><path d="M276 0Q304 0 325.5 7.5Q347 15 363 27Q378 39 386.0 55.0Q394 71 394 89Q394 112 379.0 127.0Q364 142 341 142Q319 142 302.5 127.5Q286 113 286 88Q286 67 297.5 54.0Q309 41 328 37Q325 28 312.5 21.5Q300 15 279 15Q256 15 239.5 25.0Q223 35 214 52Q202 73 199.0 114.5Q196 156 196 242V268H303V288H196V679Q196 728 224.5 744.5Q253 761 302 761V782Q279 781 237.0 779.5Q195 778 148 778Q114 778 80.5 779.5Q47 781 30 782V761Q71 761 88.5 746.0Q106 731 106 689V288H26V268H106Q106 209 111.0 169.0Q116 129 127.0 100.5Q138 72 157 50Q177 27 208.0 13.5Q239 0 276 0Z M606 253Q670 253 721.0 281.0Q772 309 802.5 369.0Q833 429 833 525Q833 621 802.5 680.5Q772 740 721.0 768.0Q670 796 606 796Q543 796 491.5 768.0Q440 740 409.5 680.5Q379 621 379 525Q379 429 409.5 369.0Q440 309 491.5 281.0Q543 253 606 253ZM606 273Q549 273 512.5 332.0Q476 391 476 525Q476 659 512.5 717.5Q549 776 606 776Q663 776 699.5 717.5Q736 659 736 525Q736 391 699.5 332.0Q663 273 606 273Z M1220 253Q1247 253 1267.5 264.0Q1288 275 1299.5 292.5Q1311 310 1311 332Q1311 357 1295.5 376.0Q1280 395 1254 395Q1233 395 1217.0 381.5Q1201 368 1201 343Q1201 324 1211.5 310.5Q1222 297 1235 289Q1228 279 1214 279Q1183 279 1157.0 297.5Q1131 316 1113.0 345.0Q1095 374 1085.0 406.5Q1075 439 1075 467V679Q1075 728 1103.5 744.5Q1132 761 1181 761V782Q1158 781 1116.0 779.5Q1074 778 1027 778Q993 778 959.5 779.5Q926 781 909 782V761Q950 761 967.5 746.0Q985 731 985 689V376Q985 331 969.0 309.5Q953 288 909 288V267Q941 270 971 270Q1000 270 1026.5 266.5Q1053 263 1075 256V381Q1086 352 1106.5 322.5Q1127 293 1156.0 273.0Q1185 253 1220 253Z M1684 253Q1719 253 1745.0 263.0Q1771 273 1788 291Q1807 311 1814.0 343.0Q1821 375 1821 422V689Q1821 731 1838.5 746.0Q1856 761 1897 761V782Q1880 781 1845.0 779.5Q1810 778 1777 778Q1744 778 1712.5 779.5Q1681 781 1665 782V761Q1701 761 1716.0 746.0Q1731 731 1731 689V400Q1731 369 1727.0 343.0Q1723 317 1707.0 301.0Q1691 285 1655 285Q1616 285 1585.5 309.0Q1555 333 1537.5 374.5Q1520 416 1520 467V689Q1520 731 1535.0 746.0Q1550 761 1586 761V782Q1570 781 1538.5 779.5Q1507 778 1474 778Q1441 778 1406.0 779.5Q1371 781 1354 782V761Q1395 761 1412.5 746.0Q1430 731 1430 689V376Q1430 331 1414.0 309.5Q1398 288 1354 288V267Q1386 270 1416 270Q1445 270 1471.5 266.5Q1498 263 1520 256V374Q1546 309 1591.0 281.0Q1636 253 1684 253ZM1985 253Q2020 253 2046.0 263.0Q2072 273 2089 291Q2108 311 2115.0 343.0Q2122 375 2122 422V689Q2122 731 2139.5 746.0Q2157 761 2198 761V782Q2181 781 2146.0 779.5Q2111 778 2078 778Q2045 778 2013.5 779.5Q1982 781 1966 782V761Q2002 761 2017.0 746.0Q2032 731 2032 689V400Q2032 369 2028.0 343.0Q2024 317 2008.0 301.0Q1992 285 1956 285Q1917 285 1886.5 309.0Q1856 333 1838.5 374.0Q1821 415 1821 466L1818 373Q1845 304 1891.0 278.5Q1937 253 1985 253Z M2485 253Q2573 253 2622.5 306.5Q2672 360 2672 473H2319L2318 454H2576Q2578 405 2568.0 363.5Q2558 322 2536.5 297.0Q2515 272 2481 272Q2435 272 2399.5 318.0Q2364 364 2357 464L2360 468Q2358 483 2357.0 501.0Q2356 519 2356 537Q2356 605 2378.0 654.0Q2400 703 2435.5 728.5Q2471 754 2509 754Q2539 754 2566.0 744.5Q2593 735 2616.0 713.0Q2639 691 2656 654L2676 662Q2665 695 2640.0 726.0Q2615 757 2577.0 776.5Q2539 796 2489 796Q2417 796 2365.5 763.0Q2314 730 2286.5 671.5Q2259 613 2259 537Q2259 449 2287.0 385.5Q2315 322 2366.0 287.5Q2417 253 2485 253Z"/></svg></template>
-  <div id="tbar" aria-hidden="true"><span></span></div>
   <div class="page">
   <div id="gys" hidden></div>
   <header class="wrap top"></header>
@@ -5846,10 +5845,10 @@ function stDraw(){
 function stOpen(){
   if (!rcOpen('st')) return;
   $('#stl').hidden = false; ST.sig = ''; stDraw(); $('#stl .gy-sc').scrollTop = 0; stPaint();
-  document.body.style.overflow = 'hidden'; document.body.classList.remove('scl');
+  document.body.style.overflow = 'hidden';
   stP(1); $('#stl-t').focus({preventScroll:true});
 }
-function stOff(){ if (RC.depth) return; ST.p = 0; stPaint(); $('#stl').hidden = true; $('#stl .gy-sc').innerHTML = ST.sig = ''; onScl(); }
+function stOff(){ if (RC.depth) return; ST.p = 0; stPaint(); $('#stl').hidden = true; $('#stl .gy-sc').innerHTML = ST.sig = ''; }
 function stShut(anim, v){
   if (!S.sheet) document.body.style.overflow = '';
   if (anim) stP(0, {v, resp:.42, done:stOff}); else { stopSpring('stp'); stOff(); }
@@ -5985,7 +5984,6 @@ function draw(){
   const fid = f?.id && f.matches?.('#main input[id], #d-note') ? f.id : null, fsel = fid ? [f.selectionStart, f.selectionEnd] : null;
   $('#hero').innerHTML = h(); $('#main').innerHTML = m(); $('#note').innerHTML = notes();
   const th = $('#hero .th'); if (th) (th.querySelector('.wn') || th).append(w);
-  $('#tbar span').textContent = $('#hero h1')?.textContent || '';
   const qh = qbarHTML(), qb = $('#qbar'); qb.innerHTML = qh; qb.hidden = !qh; document.body.classList.toggle('hasq', !!qh);
   if (!qh || scrollY < 12) document.body.classList.remove('qmin');
   gyDraw(); gxDraw();
@@ -6007,18 +6005,10 @@ function draw(){
     S.tabFx = false;
     if (S.intro === 'done'){ const kf = RM ? [{opacity:0}, {opacity:1}] : [{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}]; for (const el of [$('#hero'), $('#note'), $('#gxs'), $('#main'), $('#gys')]) el.animate(kf, {duration:RM ? 200 : 240, easing:'cubic-bezier(.22,1,.36,1)'}); }
   }
-  onScl();
   checkIntro();
   checkCele();
   checkRb();
 }
-// Großer Titel scrollt weg, dann erscheint die kompakte Titelleiste
-let sclRaf = 0;
-function onScl(){
-  if (sclRaf) return;
-  sclRaf = requestAnimationFrame(() => { sclRaf = 0; if (S.sheet || RC.depth) return; const h = $('#hero h1'), tb = $('#tbar'); if (h && tb) document.body.classList.toggle('scl', h.getBoundingClientRect().bottom < tb.offsetHeight - 4); });
-}
-addEventListener('scroll', onScl, {passive:true});
 // Leiste „Heute“: klappt beim Runterscrollen weg und kommt erst beim Hochscrollen zurück, wie die Leisten in Safari.
 // Am Seitenende bleibt sie weg. Das Nachfedern des iPhones am Rand (Werte außerhalb von 0 bis Ende) zählt nicht als Scrollen.
 let qY = 0, qAcc = 0;
