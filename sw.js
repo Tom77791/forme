@@ -4,7 +4,7 @@
 // Nur wenn kein Netz da ist (oder es zu lange dauert), nimmt sie die zuletzt gespeicherte Version.
 // Daten (Einträge, Fotos) speichert der Service Worker nicht, nur die Dateien der App selbst.
 
-const CACHE = 'forme-app-v1';
+const CACHE = 'forme-app-v2';
 const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png'];
 // Zeichnungen der Übungen: ändern sich nie unter demselben Namen, deshalb sind sie auch bei schlechtem Netz sofort da
 const FIGS = 'uebungen-1.json';
