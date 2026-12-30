@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#040101" media="(prefers-color-scheme: dark)">
 <script>
 // Hell oder dunkel fest eingestellt: gleich zu Beginn, damit nichts aufblitzt
-try { const t = localStorage.getItem('forme.theme'); if (t === 'light' || t === 'dark'){ document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = t === 'dark' ? '#040101' : '#F1F6F9'; }); } } catch {}
+try { let t = localStorage.getItem('forme.theme'); if (t !== 'light' && t !== 'dark'){ t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; localStorage.setItem('forme.theme', t); } document.documentElement.dataset.theme = t; document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = t === 'dark' ? '#040101' : '#F1F6F9'; }); } catch {}
 </script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1024' height='1024' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0.35' y2='1'%3E%3Cstop offset='0' stop-color='%23F1E8DA'/%3E%3Cstop offset='1' stop-color='%23E3D6C2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='230' fill='url(%23bg)'/%3E%3Cg fill='%23D9581E'%3E%3Cg transform='translate(146.57 628.16) scale(0.270491 -0.270491)'%3E%3Cpath transform='translate(0 0)' d='M276 782Q304 782 325.5 774.5Q347 767 363 755Q378 743 386.0 727.0Q394 711 394 693Q394 670 379.0 655.0Q364 640 341 640Q319 640 302.5 654.5Q286 669 286 694Q286 715 297.5 728.0Q309 741 328 745Q325 754 312.5 760.5Q300 767 279 767Q256 767 239.5 757.0Q223 747 214 730Q202 709 199.0 667.5Q196 626 196 540V514H303V494H196V103Q196 54 224.5 37.5Q253 21 302 21V0Q279 1 237.0 2.5Q195 4 148 4Q114 4 80.5 2.5Q47 1 30 0V21Q71 21 88.5 36.0Q106 51 106 93V494H26V514H106Q106 573 111.0 613.0Q116 653 127.0 681.5Q138 710 157 732Q177 755 208.0 768.5Q239 782 276 782Z'/%3E%3Cpath transform='translate(332 0)' d='M274 529Q338 529 389.0 501.0Q440 473 470.5 413.0Q501 353 501 257Q501 161 470.5 101.5Q440 42 389.0 14.0Q338 -14 274 -14Q211 -14 159.5 14.0Q108 42 77.5 101.5Q47 161 47 257Q47 353 77.5 413.0Q108 473 159.5 501.0Q211 529 274 529ZM274 509Q217 509 180.5 450.0Q144 391 144 257Q144 123 180.5 64.5Q217 6 274 6Q331 6 367.5 64.5Q404 123 404 257Q404 391 367.5 450.0Q331 509 274 509Z'/%3E%3Cpath transform='translate(880 0)' d='M340 529Q367 529 387.5 518.0Q408 507 419.5 489.5Q431 472 431 450Q431 425 415.5 406.0Q400 387 374 387Q353 387 337.0 400.5Q321 414 321 439Q321 458 331.5 471.5Q342 485 355 493Q348 503 334 503Q303 503 277.0 484.5Q251 466 233.0 437.0Q215 408 205.0 375.5Q195 343 195 315V103Q195 54 223.5 37.5Q252 21 301 21V0Q278 1 236.0 2.5Q194 4 147 4Q113 4 79.5 2.5Q46 1 29 0V21Q70 21 87.5 36.0Q105 51 105 93V406Q105 451 89.0 472.5Q73 494 29 494V515Q61 512 91 512Q120 512 146.5 515.5Q173 519 195 526V401Q206 430 226.5 459.5Q247 489 276.0 509.0Q305 529 340 529Z'/%3E%3Cpath transform='translate(1325 0)' d='M359 529Q394 529 420.0 519.0Q446 509 463 491Q482 471 489.0 439.0Q496 407 496 360V93Q496 51 513.5 36.0Q531 21 572 21V0Q555 1 520.0 2.5Q485 4 452 4Q419 4 387.5 2.5Q356 1 340 0V21Q376 21 391.0 36.0Q406 51 406 93V382Q406 413 402.0 439.0Q398 465 382.0 481.0Q366 497 330 497Q291 497 260.5 473.0Q230 449 212.5 407.5Q195 366 195 315V93Q195 51 210.0 36.0Q225 21 261 21V0Q245 1 213.5 2.5Q182 4 149 4Q116 4 81.0 2.5Q46 1 29 0V21Q70 21 87.5 36.0Q105 51 105 93V406Q105 451 89.0 472.5Q73 494 29 494V515Q61 512 91 512Q120 512 146.5 515.5Q173 519 195 526V408Q221 473 266.0 501.0Q311 529 359 529ZM660 529Q695 529 721.0 519.0Q747 509 764 491Q783 471 790.0 439.0Q797 407 797 360V93Q797 51 814.5 36.0Q832 21 873 21V0Q856 1 821.0 2.5Q786 4 753 4Q720 4 688.5 2.5Q657 1 641 0V21Q677 21 692.0 36.0Q707 51 707 93V382Q707 413 703.0 439.0Q699 465 683.0 481.0Q667 497 631 497Q592 497 561.5 473.0Q531 449 513.5 408.0Q496 367 496 316L493 409Q520 478 566.0 503.5Q612 529 660 529Z'/%3E%3Cpath transform='translate(2213 0)' d='M272 529Q360 529 409.5 475.5Q459 422 459 309H106L105 328H363Q365 377 355.0 418.5Q345 460 323.5 485.0Q302 510 268 510Q222 510 186.5 464.0Q151 418 144 318L147 314Q145 299 144.0 281.0Q143 263 143 245Q143 177 165.0 128.0Q187 79 222.5 53.5Q258 28 296 28Q326 28 353.0 37.5Q380 47 403.0 69.0Q426 91 443 128L463 120Q452 87 427.0 56.0Q402 25 364.0 5.5Q326 -14 276 -14Q204 -14 152.5 19.0Q101 52 73.5 110.5Q46 169 46 245Q46 333 74.0 396.5Q102 460 153.0 494.5Q204 529 272 529Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -1438,8 +1438,8 @@ nav button.dot::after{top:9px;left:calc(50% + 8px);width:7px;height:7px;backgrou
 .roll i{position:absolute;left:0;top:0;font-style:normal;will-change:transform,opacity}
 .swap{transition:opacity .24s,filter .24s}
 .swap.go{opacity:0;filter:blur(5px);transition-duration:.12s}
-@media (prefers-reduced-transparency:reduce){nav .wrap,.qb,.a-emo{background:var(--raised)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
-@media (prefers-contrast:more){nav .wrap,.qb,.a-emo{background:var(--raised)!important;box-shadow:inset 0 0 0 1px var(--ink)}:root{--mute:var(--ink2)}}
+@media (prefers-reduced-transparency:reduce){.qb,.a-emo{background:var(--raised)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+@media (prefers-contrast:more){.qb,.a-emo{background:var(--raised)!important;box-shadow:inset 0 0 0 1px var(--ink)}:root{--mute:var(--ink2)}}
 @media (max-width:370px){.wrap{padding-inline:16px}}
 
 /* ---------- Aktivität ---------- */
@@ -1966,6 +1966,102 @@ button.a-rx:active{transform:scale(.92);background:var(--fill)}
 .big-t .a-wh{flex-wrap:wrap}.big-t .a-wh>span:last-child{flex-basis:100%;margin:0}
 @media(max-width:350px){.big-t .a-kw{gap:8px;font-size:15px}.big-t .a-kw>span{height:20px;line-height:20px}}
 /*ENDE-CI*/
+
+/* ---------- Leiste unten: weiches Glas, das unter dem Daumen nachgibt ---------- */
+nav .wrap{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px var(--lc);touch-action:pan-y;-webkit-user-select:none;user-select:none}
+nav .wrap::before{content:"";position:absolute;inset:0;border-radius:30px;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+.nvs{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.nvs-g{fill:var(--glass);stroke:var(--edge)}
+.nvs-p{fill:var(--sel);stroke:var(--edge);stroke-opacity:0}
+nav button{touch-action:pan-y;transition:color 200ms var(--ease)}
+nav button:active{transform:none}
+nav [aria-current=page]{background:none}
+nav .drag [aria-current=page]{color:var(--mute)}
+nav button.on,nav .drag button.on{color:var(--ink)}
+
+/* ---------- Umschalter: ziehen oder tippen ---------- */
+.seg.sl{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.seg.sl button{touch-action:pan-y}
+.seg.sl>i{width:calc((100% - 8px)/var(--n));transform:translateX(calc(var(--i)*100%))}
+.seg.sl>i.sp{transition:none}
+.seg.sl.drag button:active{transform:none}
+.seg.sl.drag button.on{color:var(--ink)}
+
+/* Beim Wechsel zieht der Inhalt seitlich weg, die Seite selbst bleibt gleich breit */
+.page{overflow-x:clip}
+.gx-lbs,.gx-ax{opacity:var(--gv,1)}
+.gx-tip{filter:opacity(var(--gv,1))}
+.gr-lb,.gr-tip{opacity:var(--rv,1)}
+
+/* ---------- Hell und Dunkel: Sonne, Finsternis, Mond ---------- */
+.lum{position:relative;display:block;width:216px;height:104px;margin:0 auto;border-radius:44px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lum canvas{position:absolute;left:0;top:50%;width:216px;height:132px;margin-top:-66px;pointer-events:none}
+.lum span{position:absolute;top:50%;font-size:19px;line-height:24px;margin-top:-12px;white-space:nowrap;pointer-events:none;color:rgba(255,255,255,.95)}
+.lum span+span{color:rgba(235,238,242,.6)}
+.lum.no{border-radius:52px;box-shadow:inset 0 0 0 1px var(--line2)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.3,1)}
+::view-transition-old(lum){display:none}
+::view-transition-new(lum){animation:none;opacity:1;mix-blend-mode:normal}
+
+/* ---------- Gewohnheiten ---------- */
+.hb-r{display:flex;align-items:center;width:100%;min-height:60px;margin:0 0 32px;padding:0 14px 0 18px;border-radius:18px;background:var(--raised);transition:transform 100ms var(--ease)}
+.hb-r:active{transform:scale(.985)}
+.hb-r b{flex:1;font-weight:500;font-size:calc(16px*var(--ts))}
+.hb-r>i{display:flex;gap:4px;margin-right:12px}
+.hb-r u{width:3px;height:22px;border-radius:2px}
+.hb-r span{color:var(--ink2);font-size:calc(15px*var(--ts));font-variant-numeric:tabular-nums}
+.hb-r .i{width:18px;height:18px;margin-left:4px;color:var(--mute)}
+.hb-r,.hb{--off:light-dark(rgba(10,18,24,.13),rgba(255,255,255,.2));--was:light-dark(rgba(10,18,24,.68),rgba(255,255,255,.78));--red:#E03A36}
+.hb-r u,.hb u{display:block;background:var(--off);transition:background-color .4s var(--ease) var(--d,0ms)}
+.hb-r u.on{background:var(--red)}
+.hb{display:grid;gap:20px;padding:8px 0 4px}
+.hb>*+*{border-top:1px solid var(--line);padding-top:20px}
+.hb h3{margin:0;font-weight:500;font-size:calc(16px*var(--ts));line-height:calc(20px*var(--ts))}
+.hb-h{display:flex;align-items:flex-end;justify-content:space-between}
+.hb-h p{display:flex;align-items:baseline;gap:8px;color:var(--ink2);font-size:calc(14px*var(--ts));line-height:20px}
+.hb-h p b{font-weight:500;font-size:48px;line-height:44px;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.hb-wk{display:flex;gap:6px}
+.hb-wk>span,.hb-nt>span{display:grid;justify-items:center;gap:4px;font-size:11px;line-height:12px;color:var(--mute)}
+.hb-wk .now,.hb-nt .now{color:var(--ink)}
+.hb-wk i{display:flex;flex-direction:column-reverse;gap:2px}
+.hb-wk u{width:14px;height:2px;border-radius:1px}
+.hb-wk u.on,.hb-nt u.on{background:var(--was)}
+.hb-wk .now u.on,.hb-nt .now u.on{background:var(--red)}
+.hb-l{display:flex;align-items:baseline;justify-content:space-between}
+.hb-l p{color:var(--ink2);font-size:calc(14px*var(--ts));line-height:20px;font-variant-numeric:tabular-nums}
+.hb-l p b{font-weight:500;color:var(--ink)}
+.hb-w{display:flex;justify-content:space-between;height:28px;margin:8px 0 12px}
+.hb-w u{width:3px;border-radius:2px}
+.hb-w u.on{background:var(--c)}
+.hb-w u.hot{background:#FF9384}
+.hb-g{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr)) 44px}
+.hb-g.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hb-b{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:14px;color:var(--ink);background:light-dark(#E2EBF0,rgba(255,255,255,.12));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.7),rgba(255,255,255,.12)),inset 0 0 0 .5px light-dark(rgba(10,30,42,.06),rgba(255,255,255,.1));font-weight:500;font-size:calc(15px*var(--ts));font-variant-numeric:tabular-nums;transition:transform 100ms var(--ease),opacity 160ms}
+.hb-b:not(:disabled):active{transform:scale(.96)}
+.hb-b:disabled{opacity:.35}
+.hb-b .i{width:18px;height:18px;stroke-width:1.5}
+.hb-b .i.s{width:15px;height:15px}
+.hb-b.un{background:none;box-shadow:none;color:var(--ink2)}
+.hb-c{justify-content:flex-start;gap:7px;padding:0 10px 0 9px;text-align:left}
+.hb-c b{flex:1;min-width:0;font-weight:500}
+.hb-c>i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:inset 0 0 0 1.5px light-dark(rgba(10,18,24,.35),rgba(255,255,255,.5));transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.hb-c>i .i{width:15px;height:15px;stroke-width:2.2;opacity:0;transform:scale(.6);transition:opacity .2s var(--ease),transform .3s var(--ease)}
+.hb-c[aria-pressed=true]>i{background:#D32F30;box-shadow:inset 0 0 0 1.5px #D32F30}
+.hb-c[aria-pressed=true]>i .i{opacity:1;transform:none}
+.hb-c>span{display:flex;align-items:center;gap:1px;font-weight:400;font-size:calc(12px*var(--ts));color:var(--mute)}
+.hb-c>span .i{width:13px;height:13px}
+.hb-s{display:grid;grid-template-columns:112px minmax(0,1fr);gap:40px;align-items:end}
+.hb-s>div>b{display:block;margin:8px 0;font-weight:500;font-size:28px;line-height:32px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hb-s .hb-g{grid-template-columns:1fr 1fr}
+.hb-s p{text-align:right;color:var(--ink2);font-size:calc(13px*var(--ts));line-height:18px;margin-bottom:8px}
+.hb-nt{position:relative;display:flex;justify-content:space-between}
+.hb-nt>span{gap:6px}
+.hb-nt i{display:flex;flex-direction:column-reverse;gap:3px}
+.hb-nt u{width:16px;height:4px;border-radius:2px;background:light-dark(rgba(10,18,24,.08),rgba(255,255,255,.1))}
+.hb-nt u.hf{opacity:.5}
+.hb-nt em{position:absolute;left:-28px;right:-4px;bottom:66px;height:0;font-style:normal;font-size:11px;line-height:0;color:var(--ink2)}
+.hb-nt em::after{content:"";position:absolute;left:24px;right:0;top:0;height:1px;background:var(--ink);opacity:.7}
+@media (max-width:360px){.hb-s{gap:34px}.hb-c{gap:5px;padding:0 7px}.hb-c b{font-size:calc(14px*var(--ts))}}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
@@ -2005,6 +2101,7 @@ button.a-rx:active{transform:scale(.92);background:var(--fill)}
   </div>
   <div id="qbar" hidden></div>
   <nav aria-label="Bereiche"><div class="wrap">
+    <svg class="nvs" aria-hidden="true"><path class="nvs-g"/><path class="nvs-p"/></svg>
     <button data-a="tab" data-v="aktivitaet"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="vh">Aktivität</span><span class="vh nd"></span></button>
     <button data-a="tab" data-v="recap"><svg class="i" viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-7h4.5v7M9.5 20.5V7h5v13.5M14.5 20.5v-5H19v5"/></svg><span class="vh">Recap</span><span class="vh nd"></span></button>
     <button data-a="tab" data-v="konto"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 9h18M12 9v11.5M12 9c-1.5-3.5-6-4-6-1.2C6 9 9 9 12 9zM12 9c1.5-3.5 6-4 6-1.2C18 9 15 9 12 9z"/></svg><span class="vh">Konto</span><span class="vh nd"></span></button>
@@ -2064,7 +2161,7 @@ const MMET = METRICS.filter(m => m.k !== 'weight');
 const TABS = {aktivitaet:'Aktivität', recap:'Recap', konto:'Konto', koerper:'Körper', ziele:'Ziele', training:'Training'};
 // Mitteilungen verlinken noch auf #tabelle. Punktestand und Nachrichten stehen jetzt unter Aktivität.
 const tabOf = h => h === 'tabelle' ? 'aktivitaet' : h;
-const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights','rests','gym'];
+const COLLS = ['activities','ledger','goals','measures','reactions','notes','replies','pauses','pauseok','weights','rests','gym','habits'];
 const WD = ['Mo','Di','Mi','Do','Fr','Sa','So'];
 const WDL = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 const MO = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
@@ -2684,7 +2781,7 @@ function writeFailed(e, path = ''){
   else if (e?.code === '42501' || /row-level security|permission/i.test(m)) toast('Speichern nicht erlaubt. Du kannst nur deine eigenen Einträge ändern.');
   else if (e?.code === 'PGRST301' || /jwt/i.test(m)) toast('Deine Anmeldung ist abgelaufen. Bitte melde dich neu an.');
   else if (isNet(e)) toast('Keine Verbindung. Deine Änderung wurde nicht gespeichert.');
-  else if (/docs_bereiche/.test(m)) toast(`Dafür fehlt noch das Datenbank-Update (${/^gym\//.test(path) ? '8-training.sql' : '7-ruhetage.sql'}).`);
+  else if (/docs_bereiche/.test(m)) toast(`Dafür fehlt noch das Datenbank-Update (${/^habits\//.test(path) ? '10-gewohnheiten.sql' : /^gym\//.test(path) ? '8-training.sql' : '7-ruhetage.sql'}).`);
   else toast('Speichern fehlgeschlagen. Bitte noch einmal versuchen.');
   loadAll();
 }
@@ -3313,7 +3410,7 @@ function drag(el, {axis = 'x', ok = () => true, start, move, end, slop = 8}){
   const up = e => { if (!g || e.pointerId !== g.id) return; if (g.on){ if (slop) dragEnd = performance.now(); end?.(g.tr.v(), g.d, e); } g = null; };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
 }
-function swap(el, html){ if (!el || el._sw === html) return; const first = el._sw === undefined; el._sw = html; el.classList.add('swap'); if (first || RM){ el.innerHTML = html; return; } el.classList.add('go'); clearTimeout(el._t); el._t = setTimeout(() => { el.innerHTML = el._sw; el.classList.remove('go'); }, 120); }
+function swap(el, html){ if (!el || el._sw === html) return; const first = el._sw === undefined; el._sw = html; el.classList.add('swap'); if (first || RM || S.sgFx){ clearTimeout(el._t); el.classList.remove('go'); el.innerHTML = html; return; } el.classList.add('go'); clearTimeout(el._t); el._t = setTimeout(() => { el.innerHTML = el._sw; el.classList.remove('go'); }, 120); }
 /* Inhalt tauschen. Gleiches bleibt unberührt stehen, Verschobenes (data-k) gleitet an seinen neuen Platz,
    Neues erscheint weich, geänderte Texte (data-sw) wechseln weich. */
 function morph(el, html, still){
@@ -3365,10 +3462,10 @@ float ht(float I,float tex){float c=clamp(I,0.,1.);return max(0.,I+1.5*c*(1.25-c
 float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void put(vec3 c){o=vec4(c+(hash(gl_FragCoord.xy)-.5)/200.,1.);}
 `;
-function glview(cv, src, ready){
+function glview(cv, src, ready, alpha){
   const V = {gl:null, w:0, h:0, dpr:1, u:{}};
   const init = () => {
-    const gl = cv.getContext('webgl2', {antialias:false, alpha:false, powerPreference:'low-power'}); if (!gl) return;
+    const gl = cv.getContext('webgl2', {antialias:false, alpha:!!alpha, powerPreference:'low-power'}); if (!gl) return;
     const sh = (t, s) => { const q = gl.createShader(t); gl.shaderSource(q, s); gl.compileShader(q); if (!gl.getShaderParameter(q, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(q)); return q; }, pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, GLSL + src)); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); gl.useProgram(pr); V.gl = gl; V.pr = pr;
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -3408,7 +3505,7 @@ function patchEl(a, b){
   if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName || (a.nodeType === 1 && (a.dataset?.k !== b.dataset?.k || a.dataset?.a !== b.dataset?.a))){ a.replaceWith(b); return; }
   if (a.nodeType !== 1){ if (a.data !== b.data) a.data = b.data; return; }
   if (a.dataset.sw !== undefined && b.dataset.sw !== undefined){ if (a._sw === undefined) a._sw = a.innerHTML; swap(a, b.innerHTML); return; }
-  for (const {name, value} of [...b.attributes]) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  for (const {name, value} of [...b.attributes]) if (a.getAttribute(name) !== value && !(name === 'style' && a._sg?.own)) a.setAttribute(name, value);
   for (const {name} of [...a.attributes]) if (!b.hasAttribute(name) && !(name === 'class' && !b.className)) a.removeAttribute(name);
   if (a.nodeName === 'TEXTAREA') return;
   patchKids(a, b);
@@ -3420,7 +3517,114 @@ function patchKids(a, b){
 }
 function patch(el, html){ if (el._h === html) return false; el._h = html; const t = el.cloneNode(false); t.innerHTML = html; patchKids(el, t); return true; }
 // Umschalter mit gleitendem Schieber: [Wert, Beschriftung]
-const segs = (a, label, opts, cur, cls = '') => `<div class="seg sl ${cls}" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))" role="group" aria-label="${esc(label)}"><i style="width:calc((100% - 8px)/${opts.length});transform:translateX(${Math.max(0, opts.findIndex(o => o[0] === cur)) * 100}%)"></i>${opts.map(([v, t]) => `<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div>`;
+const segs = (a, label, opts, cur, cls = '') => `<div class="seg sl ${cls}" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))" role="group" aria-label="${esc(label)}"><i data-si="${Math.max(0, opts.findIndex(o => o[0] === cur))}" style="--n:${opts.length};--i:${Math.max(0, opts.findIndex(o => o[0] === cur))}"></i>${opts.map(([v, t]) => `<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${v === cur}">${t}</button>`).join('')}</div>`;
+/* ---------- Schieber mit zwei Kanten ----------
+   Die vordere Kante eilt voraus, die hintere kommt nach und rastet ein. Leiste und Umschalter nutzen dieselbe Bewegung.
+   n = Weg in Feldern: Je weiter der Weg, desto weniger federt die hintere Kante nach. */
+function edges(l, r, a, b, n, v){
+  const d = a + b - l.x - r.x, f = d > 0 ? r : l, h = d > 0 ? l : r, o = v === undefined ? {} : {v};
+  f.go(d > 0 ? b : a, {resp:.28, damp:.9, ...o}); h.go(d > 0 ? a : b, {resp:.44, damp:n < .2 ? 1 : n < 1.5 ? .6 : .74, ...o});
+}
+function edgesDrag(l, r, a, b){ const d = a + b - l.x - r.x; l.go(a, {resp:d > 0 ? .24 : .1, damp:1}); r.go(b, {resp:d > 0 ? .1 : .24, damp:1}); }
+
+/* ---------- Leiste unten ----------
+   Der Daumen drückt eine Mulde ins Glas (x = Stelle, b = Tiefe), Markierung und Symbole sinken mit ein.
+   Wischen schiebt die Markierung unter dem Finger, beim Loslassen öffnet sich der Reiter darunter. */
+const NV = {el:$('nav .wrap'), g:$('.nvs-g'), p:$('.nvs-p'), bt:[...document.querySelectorAll('nav button')], W:0, H:60, h:29, c:[], at:-1, drag:false, k:'',
+  x:new Spring(0, .14, 1, .05), b:new Spring(0, .3, .7, .002), z:new Spring(0, .3, 1, .002), l:new Spring(0, .3, 1, .02), r:new Spring(0, .3, 1, .02)};
+const nvSink = x => { const d = (x - NV.x.x) / 46; return NV.b.x * Math.exp(-d * d); };
+function nvPath(l, r, t, b, R){
+  R = Math.min(R, (r - l) / 2, (b - t) / 2); const f = v => v.toFixed(2);
+  if (Math.abs(NV.b.x) < .003) return `M${f(l + R)} ${f(t)}H${f(r - R)}A${f(R)} ${f(R)} 0 0 1 ${f(r)} ${f(t + R)}V${f(b - R)}A${f(R)} ${f(R)} 0 0 1 ${f(r - R)} ${f(b)}H${f(l + R)}A${f(R)} ${f(R)} 0 0 1 ${f(l)} ${f(b - R)}V${f(t + R)}A${f(R)} ${f(R)} 0 0 1 ${f(l + R)} ${f(t)}Z`;
+  const q = [], add = (x, y) => q.push(f(x) + ' ' + f(y + 9 * nvSink(x))), arc = (cx, cy, a) => { for (let i = 0; i <= 10; i++){ const w = a + i / 10 * Math.PI / 2; add(cx + Math.cos(w) * R, cy + Math.sin(w) * R); } };
+  const n = Math.max(1, Math.ceil((r - l - 2 * R) / 5)), run = (a, b2, y) => { for (let i = 1; i < n; i++) add(mix(a, b2, i / n), y); };
+  arc(l + R, t + R, Math.PI); run(l + R, r - R, t); arc(r - R, t + R, -Math.PI / 2); arc(r - R, b - R, 0); run(r - R, l + R, b); arc(l + R, b - R, Math.PI / 2);
+  return 'M' + q.join('L') + 'Z';
+}
+function nvTo(i, v){ const c = NV.c[i], n = Math.abs(c - (NV.l.x + NV.r.x) / 2) / (2 * NV.h); NV.at = i; edges(NV.l, NV.r, c - NV.h, c + NV.h, n, v); }
+function nvSize(){
+  const W = NV.el.clientWidth; if (!W) return;
+  NV.W = W; NV.H = NV.el.clientHeight; NV.c = NV.bt.map(b => b.offsetLeft + b.offsetWidth / 2); NV.h = NV.bt[0].offsetWidth / 2; NV.k = '';
+  if (NV.at >= 0 && !NV.drag){ NV.l.set(NV.c[NV.at] - NV.h); NV.r.set(NV.c[NV.at] + NV.h); }
+  tick();
+}
+// Nach jedem Zeichnen: Die Markierung gehört zum offenen Reiter
+function nvSync(){
+  const i = NV.bt.findIndex(b => b.dataset.v === S.tab); if (i < 0 || i === NV.at || NV.drag) return;
+  if (!NV.W) nvSize(); if (!NV.W) return;
+  if (NV.at < 0){ NV.at = i; NV.l.set(NV.c[i] - NV.h); NV.r.set(NV.c[i] + NV.h); } else nvTo(i);
+}
+paints.push(() => {
+  if (!NV.W || NV.at < 0) return;
+  const z = NV.z.x, k = [NV.x.x, NV.b.x, z, NV.l.x, NV.r.x].map(v => v.toFixed(3)).join(); if (k === NV.k) return; NV.k = k;
+  const m = (NV.l.x + NV.r.x) / 2, w = Math.max(17, (NV.r.x - NV.l.x) / 2);
+  NV.g.setAttribute('d', nvPath(.5, NV.W - .5, .5, NV.H - .5, 30)); NV.p.setAttribute('d', nvPath(m - w - 1.5 * z, m + w + 1.5 * z, 6 - 1.5 * z, NV.H - 6 + 1.5 * z, 26)); NV.p.style.strokeOpacity = z.toFixed(2);
+  NV.bt.forEach((b, i) => { const s = nvSink(NV.c[i]); b.style.transform = Math.abs(s) > .004 ? `translateY(${(9 * s).toFixed(2)}px) scale(${(1 + .14 * Math.max(0, s)).toFixed(3)})` : ''; });
+});
+{
+  let id = null, L = 0; const el = NV.el;
+  el.addEventListener('pointerdown', e => {
+    if (e.button || id !== null || RM) return; id = e.pointerId; L = el.getBoundingClientRect().left;
+    Math.abs(NV.b.x) < .05 ? NV.x.set(e.clientX - L) : NV.x.go(e.clientX - L, {resp:.14}); NV.b.go(1, {resp:.26, damp:.72}); NV.z.go(1, {resp:.2});
+  });
+  addEventListener('pointermove', e => { if (e.pointerId === id) NV.x.go(clamp(e.clientX - L, 0, NV.W), {resp:.1}); });
+  const up = e => { if (e.pointerId !== id) return; id = null; NV.b.go(0, {resp:.5, damp:.46}); NV.z.go(0, {resp:.4}); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  const near = c => NV.c.reduce((b, x, i) => Math.abs(x - c) < Math.abs(NV.c[b] - c) ? i : b, 0);
+  drag(el, {
+    start:e => { const l = el.getBoundingClientRect().left, x = e.clientX - l, c = (NV.l.x + NV.r.x) / 2; NV.drag = true; el.classList.add('drag'); return {l, o:Math.abs(x - c) < NV.h + 6 ? c - x : 0, c}; },
+    move:(d, g, e) => { const a = NV.c[0], z = NV.c.at(-1); let c = e.clientX - g.l + g.o; g.c = clamp(c, a, z); if (c < a) c = a - band(a - c, 60) * .3; if (c > z) c = z + band(c - z, 60) * .3; edgesDrag(NV.l, NV.r, c - NV.h, c + NV.h); const n = near(g.c); NV.bt.forEach((b, i) => b.classList.toggle('on', i === n)); },
+    end:(v, g, e) => {
+      // Es öffnet sich, was hervorgehoben ist. Nur ein kurzer Schwung vom Start weg springt eins weiter
+      const n = near(g.c), i = e.type === 'pointercancel' ? NV.at : n !== NV.at ? n : clamp(near(g.c + project(v)), n - 1, n + 1), t = NV.bt[i].dataset.v;
+      NV.drag = false; el.classList.remove('drag'); NV.bt.forEach(b => b.classList.remove('on')); nvTo(i, v); if (t !== S.tab) setTab(t);
+    }
+  });
+  new ResizeObserver(nvSize).observe(el);
+}
+
+/* ---------- Umschalter: ziehen oder tippen ----------
+   In Ruhe hält das CSS den Schieber an seinem Platz, in Bewegung zwei Federn (Einheit: ein Feld). */
+const SGS = new Set();
+const sgOf = (i, at = Number(i.dataset.si)) => i._sg ||= {at, l:new Spring(at, .3, 1, .0015), r:new Spring(at + 1, .3, 1, .0015), own:false, drag:false};
+function sgDraw(i){
+  const s = i._sg, b = i.parentElement, n = b ? b.children.length - 1 : 0;
+  if (!i.isConnected || (!s.drag && !liveSp.has(s.l) && !liveSp.has(s.r))){ SGS.delete(i); s.own = false; i.style.cssText = `--n:${n};--i:${s.at}`; i.classList.remove('sp'); return; }
+  const w = (b.clientWidth - 8) / n, m = (s.l.x + s.r.x) / 2, h = Math.max(.3, (s.r.x - s.l.x) / 2);
+  i.style.transform = `translateX(${((m - h) * w).toFixed(2)}px)`; i.style.width = (2 * h * w).toFixed(2) + 'px';
+}
+function sgOwn(i){ i._sg.own = true; SGS.add(i); i.classList.add('sp'); }
+function sgTo(i, to, v){ const s = sgOf(i), n = Math.abs(to - (s.l.x + s.r.x - 1) / 2); s.at = to; edges(s.l, s.r, to, to + 1, n, v); sgOwn(i); sgDraw(i); }
+paints.push(() => { for (const i of [...SGS]) sgDraw(i); });
+// Ändert ein Neuzeichnen die Auswahl, gleitet der Schieber von seinem alten Platz los
+new MutationObserver(l => { for (const {target:i, oldValue:o} of l){ const s = sgOf(i, Number(o)), to = Number(i.dataset.si); if (s.at !== to && !s.drag) sgTo(i, to); } }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['data-si'], attributeOldValue:true});
+{
+  let g = null;
+  addEventListener('pointerdown', e => {
+    const sg = e.button || g ? null : e.target.closest?.('.seg.sl:not(.b-wr)'); if (!sg) return;
+    const b = sg.getBoundingClientRect(), n = sg.children.length - 1;
+    g = {sg, i:sg.firstElementChild, bt:[...sg.children].slice(1), n, l:b.left + 4, w:(b.width - 8) / n, id:e.pointerId, x:e.clientX, y:e.clientY, on:false, tr:track()}; g.tr.add(e.clientX);
+  });
+  addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return; g.tr.add(e.clientX); const s = sgOf(g.i);
+    if (!g.on){
+      const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y); if (Math.max(dx, dy) < 7) return; if (dx <= dy){ g = null; return; }
+      const m = (s.l.x + s.r.x) / 2, f = (e.clientX - g.l) / g.w; g.on = s.drag = true; g.o = Math.abs((g.x - g.l) / g.w - m) < .5 ? m - f : 0; g.h = SX[g.bt[0].dataset.a];
+      try { g.sg.setPointerCapture(e.pointerId); } catch {} g.sg.classList.add('drag'); sgOwn(g.i); if (g.h){ g.h.drag = g.h.on = true; g.h.start?.(); }
+    }
+    let c = (e.clientX - g.l) / g.w - .5 + g.o; const z = g.n - 1; g.c = clamp(c, 0, z); if (c < 0) c = -band(-c, 1) * .25; if (c > z) c = z + band(c - z, 1) * .25;
+    edgesDrag(s.l, s.r, c, c + 1); if (g.h) g.h.x.set(g.c); else { const n = Math.round(g.c); g.bt.forEach((b, i) => b.classList.toggle('on', i === n)); }
+  });
+  const up = e => {
+    if (!g || e.pointerId !== g.id) return; const q = g, s = sgOf(q.i); g = null; if (!q.on) return;
+    const v = q.tr.v() / q.w, n = Math.round(q.c), to = e.type === 'pointercancel' ? s.at : n !== s.at ? n : clamp(clamp(Math.round(q.c + project(v)), n - 1, n + 1), 0, q.n - 1), was = s.at;
+    s.drag = false; q.sg.classList.remove('drag'); q.bt.forEach(b => b.classList.remove('on')); sgTo(q.i, to, clamp(v, -14, 14));
+    if (q.h){ q.h.drag = false; q.h.x.go(to, {v:clamp(v, -8, 8), resp:.42, damp:1}); } else if (to !== was) q.bt[to].click();
+    dragEnd = performance.now();
+  };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+}
+
 /* ---------- Bausteine ---------- */
 const pc = p => p === 'maria' ? 'var(--mf)' : 'var(--tf)';
 function WM(){ return document.getElementById('wm').innerHTML; }
@@ -3675,7 +3879,7 @@ function mainAkt(){
   else if (!editable && w < cur) hint = 'Diese Woche ist abgeschlossen und kann nicht mehr geändert werden';
   else if (w < cur) hint = 'Die Woche ist gewertet. Vergessenes trägst du bis Sonntag nach, solange für sie noch nichts gezogen ist.';
   const empty = w === cur && canEditDay(t) ? emptyBox('Noch keine Einheit', 'Tippe unten auf deinen Sport, dann steht er hier') : emptyBox('Noch keine Einheit', 'In dieser Woche ist nichts eingetragen');
-  return `<section class="sec" data-st><h2>Woche im Detail</h2>${hint ? `<p class="hint">${hint}</p>` : ''}<div>${rows || empty}</div></section>${S.me && canWrite() ? `<button class="a-pz" data-a="pause">${I.moon}<span>Ruhetag, Urlaub oder krank</span></button>` : ''}`;
+  return `${hbRow()}<section class="sec" data-st><h2>Woche im Detail</h2>${hint ? `<p class="hint">${hint}</p>` : ''}<div>${rows || empty}</div></section>${S.me && canWrite() ? `<button class="a-pz" data-a="pause">${I.moon}<span>Ruhetag, Urlaub oder krank</span></button>` : ''}`;
 }
 // Feste Leiste über der Navigation: Sport für heute mit einem Tipp. Nach dem Tippen steht dort kurz „Rückgängig“
 let qbU = null, qbT = 0;
@@ -4026,6 +4230,52 @@ function sheetInfo(){
   <div class="sh-f"><span class="sp"></span><button class="btn pri" data-a="close">Verstanden</button></div>`;
 }
 
+/* ---------- Gewohnheiten (nur Tom, zählt keine Punkte) ----------
+   Ein Eintrag pro Tag: w = Getränke in 0,1 l, s = Schlaf in Stunden, k = abgehakt. Der Tag wechselt um 4 Uhr, nicht um Mitternacht. */
+const HBK = [['creatin', 'Creatin'], ['protein', 'Protein'], ['magnesium', 'Magnesium'], ['bauch', 'Bauch'], ['duolingo', 'Duolingo'], ['meditation', 'Meditation']];
+const HBW = 40, HBS = 7, HBN = HBK.length + 2;
+const HBI = {glas:'<path d="M6 4h12l-1.5 16h-9z"/><path d="M6.7 11h10.6"/>', flasche:'<path d="M10 2.5h4v4l2 3V20a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 20V9.5l2-3z"/><path d="M8 13h8"/>', un:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'};
+const hbIc = (k, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24">${HBI[k]}</svg>`;
+const hbOn = () => S.me === 'tom' && S.auth === 'in';
+const hbDay = () => ymd(new Date(Date.now() - 4 * 36e5));
+function hbGet(d){
+  const x = S.c.habits.get(`${S.me}_${d}`) || {}, s = num(x.s);
+  return {w:(Array.isArray(x.w) ? x.w : []).filter(v => Number.isInteger(v) && v > 0 && v <= 20), s:s != null && s >= 3 && s <= 12 ? s : null, k:HBK.map(h => h[0]).filter(k => Array.isArray(x.k) && x.k.includes(k))};
+}
+const hbSum = x => x.w.reduce((a, b) => a + b, 0), hbCount = x => (hbSum(x) >= HBW ? 1 : 0) + (x.s >= HBS ? 1 : 0) + x.k.length;
+// Serie: Heute zählt sofort mit. Ist heute noch offen, reißt sie nicht
+function hbRun(k, d){ let n = hbGet(d).k.includes(k) ? 1 : 0; for (let i = 1; i < 2000 && hbGet(addDays(d, -i)).k.includes(k); i++) n++; return n; }
+function hbSet(fn){
+  if (!hbOn() || !canWrite()) return;
+  const d = hbDay(), x = hbGet(d); fn(x);
+  write(`habits/${S.me}_${d}`, x.w.length || x.s != null || x.k.length ? {p:S.me, w:x.w.slice(0, 60), s:x.s, k:x.k, at:Date.now()} : null);
+}
+function hbRow(){
+  if (!hbOn() || !ready()) return '';
+  const n = hbCount(hbGet(hbDay()));
+  return `<button class="hb-r" data-a="hab" data-k="hab" data-st aria-label="Gewohnheiten, heute ${n} von ${HBN}"><b>Gewohnheiten</b><i aria-hidden="true">${[...Array(HBN)].map((_, i) => `<u class="${i < n ? 'on' : ''}"></u>`).join('')}</i><span>${n} von ${HBN}</span>${I.r}</button>`;
+}
+function sheetHab(){
+  const d = hbDay(), x = hbGet(d), n = hbCount(x), sum = hbSum(x), last = sum - (x.w.at(-1) || 0), dis = canWrite() ? '' : 'disabled';
+  const week = [...Array(7)].map((_, i) => { const e = addDays(d, i - 6), wd = (parse(e).getDay() + 6) % 7; return {e, wd, x:i === 6 ? x : hbGet(e), now:i === 6}; });
+  const lines = (m, f) => [...Array(m)].map((_, i) => `<u class="${f(i)}"></u>`).join('');
+  const wk = week.map(o => { const c = hbCount(o.x); return `<span class="${o.now ? 'now' : ''}"><i>${lines(HBN, i => i < c ? 'on' : '')}</i>${WD[o.wd][0]}</span>`; }).join('');
+  const nt = week.map(o => { const s = o.x.s || 0; return `<span class="${o.now ? 'now' : ''}"><i>${lines(9, i => i < Math.floor(s) ? 'on' : i < s ? 'on hf' : '')}</i>${WD[o.wd][0]}</span>`; }).join('');
+  const had = week.filter(o => o.x.s != null), avg = had.reduce((a, o) => a + o.x.s, 0) / (had.length || 1);
+  const col = i => { const k = i / (HBW - 1); return `rgb(${[150 + 82 * k, 38 + 27 * k, 42 + 18 * k].map(Math.round)})`; };
+  const wat = [...Array(HBW)].map((_, i) => `<u class="${i < sum ? 'on' : ''}${i < sum && i >= last ? ' hot' : ''}" style="--c:${col(i)};--d:${i < sum && i >= last ? (i - last) * 40 : 0}ms"></u>`).join('');
+  const drink = (v, ic, c) => `<button class="hb-b" data-a="hbw" data-v="${v}" aria-label="${fmt(v / 10)} Liter trinken" ${dis}>${hbIc(ic, c)}${fmt(v / 10)} l</button>`;
+  return `<div class="sh-h"><h2 id="sh-t">Gewohnheiten</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
+  <div class="hb">
+    <div class="hb-h"><p><b data-sw="hbn">${n}</b> von ${HBN} heute</p><div class="hb-wk" role="img" aria-label="Letzte 7 Tage: ${week.map(o => `${WD[o.wd]} ${hbCount(o.x)}`).join(', ')}">${wk}</div></div>
+    <div><div class="hb-l"><h3>Wasser</h3><p><b>${fmt(sum / 10)}</b> von ${HBW / 10} l</p></div><div class="hb-w" aria-hidden="true">${wat}</div>
+      <div class="hb-g">${drink(2, 'glas', 's')}${drink(3, 'glas')}${drink(7, 'flasche')}<button class="hb-b un" data-a="hbu" aria-label="Letztes Getränk zurücknehmen" ${x.w.length ? dis : 'disabled'}>${hbIc('un')}</button></div></div>
+    <div class="hb-g two">${HBK.map(([k, t]) => { const on = x.k.includes(k), r = hbRun(k, d); return `<button class="hb-b hb-c" data-a="hbk" data-v="${k}" aria-pressed="${on}" aria-label="${t}, Serie ${tageN(r)}" ${dis}><i>${I.ok}</i><b>${t}</b><span>${I.flame}${r}</span></button>`; }).join('')}</div>
+    <div class="hb-s"><div><h3>Schlaf</h3><b>${x.s == null ? '–' : `${fmt(x.s)} h`}</b><div class="hb-g"><button class="hb-b" data-a="hbs" data-v="-1" aria-label="Halbe Stunde weniger geschlafen" ${x.s != null && x.s <= 3 ? 'disabled' : dis}>${I.minus}</button><button class="hb-b" data-a="hbs" data-v="1" aria-label="Halbe Stunde mehr geschlafen" ${x.s >= 12 ? 'disabled' : dis}>${I.plus}</button></div></div>
+      <div><p>${x.s != null && x.s < HBS ? 'Heute bis 1 Uhr ins Bett' : had.length ? `Ø ${fmt(avg)} h in ${had.length} ${had.length === 1 ? 'Nacht' : 'Nächten'}` : 'Noch keine Nacht'}</p><div class="hb-nt" role="img" aria-label="Schlaf: ${week.map(o => `${WD[o.wd]} ${o.x.s == null ? 'kein Eintrag' : `${fmt(o.x.s)} Stunden`}`).join(', ')}">${nt}<em aria-hidden="true">7 h</em></div></div></div>
+  </div>`;
+}
+
 /* ---------- Konto ---------- */
 /* ---------- Konto: die Kiste als Leuchtfläche ----------
    Ein Kasten aus Linien, die seiner Form folgen. Mit jeder erledigten Strafe steigt das Licht, ohne offene Strafe leuchtet auch der Deckel. */
@@ -4086,7 +4336,7 @@ STG.konto = {
     const p = S.kp, k = kState(p), n = k.pen.length, r = k.rew.length, was = KS.full.to, on = k.lit === 1 ? 1 : 0, own = p === S.me;
     [String(n), `${n === 1 ? 'Strafe' : 'Strafen'} offen`, String(r || k.inv), r ? `${r === 1 ? 'Kiste' : 'Kisten'} ${k.blk.length ? 'gesperrt' : 'bereit'}` : 'im Inventar'].forEach((t, i) => swap(this.n[i], t));
     this.b.setAttribute('aria-label', r ? (k.blk.length ? `Kiste gesperrt, noch ${k.blk.length} ${k.blk.length === 1 ? 'Strafe' : 'Strafen'} offen` : own ? 'Kiste öffnen' : 'Kiste bereit zum Öffnen') : 'Keine Kiste');
-    fresh ? KS.m.set(p === 'maria' ? 1 : 0) : KS.m.go(p === 'maria' ? 1 : 0, {resp:.6}); if (S.fx?.kind === 'chest') return;
+    if (fresh) KS.m.set(p === 'maria' ? 1 : 0); else if (!SX.kp.on) KS.m.go(p === 'maria' ? 1 : 0, {resp:.6}); if (S.fx?.kind === 'chest') return;
     KS.lit.go(k.lit, {resp:.8}); KS.full.go(on, {resp:.7}); if (on && was < 1){ KS.pulse.set(0); KS.pulse.go(1, {resp:1.4}); }
   },
   enter(){ if (RM) return; const l = KS.lit.to, f = KS.full.to; KS.lit.set(0); KS.full.set(0); KS.pulse.set(1); setTimeout(() => { KS.lit.go(l, {resp:1}); KS.full.go(f, {resp:.9}); if (f){ KS.pulse.set(0); KS.pulse.go(1, {resp:1.5}); } }, S.intro === 'done' ? 80 : 260); },
@@ -4127,14 +4377,13 @@ function mainKonto(){
   }
   // 4. Inventar: gezogene Überraschungen, die noch eingelöst werden
   if (inv.length) out.push(`<section class="sec" data-st><h2>Inventar</h2><p class="hint">${own ? 'Sprecht ab, wann ihr sie einlöst' : `Was ${who} noch einlösen kann`}</p>${inv.map(x => `<article class="card it" data-k="${esc(x.id)}">${ih(I[catUI(x.cat).i], esc(catName(x.cat) || 'Überraschung'), `KW ${isoWeek(x.w)}`)}${body(x)}${own ? doneB(x, 'Wirklich eingelöst? Nochmal tippen', 'Als eingelöst markieren', 'out') : `<p class="hint">Nur ${who} kann sie als eingelöst markieren</p>`}</article>`).join('')}</section>`);
-  if (!out.length) out.push(`<section class="sec" data-st>${emptyBox('Alles erledigt', `Ab ${baseTh(monday(today())).win} Punkten in einer Woche gibt es eine Kiste`)}</section>`);
   // 5. Verlauf
   if (done.length){
     const cnt = x => { const k = thread(x.id).length; return k ? `<span class="k-ct" aria-label="${k} ${k === 1 ? 'Nachricht' : 'Nachrichten'}">${I.chat}${k}</span>` : ''; };
     out.push(`<section class="sec" data-st><h2>Verlauf</h2>${(S.kAll ? done : done.slice(0, 5)).map(x => `<button class="row" data-a="item" data-v="${esc(x.id)}" data-k="h${esc(x.id)}">${x.kind === 'reward' ? I[catUI(x.cat).i] : I.flag}<span><b>${esc(x.item)}</b><small>${x.kind === 'reward' ? 'eingelöst' : 'erledigt'} ${fmtTs(x.doneAt)} · KW ${isoWeek(x.w)}${cnt(x)}</small></span>${I.r}</button>`).join('')}
       ${done.length > 5 ? `<button class="lk" data-a="kall">${S.kAll ? 'Weniger anzeigen' : `Alle ${done.length} anzeigen`}</button>` : ''}</section>`);
   }
-  return `${own ? '' : `<p class="hint k-ro">Du siehst das Konto von ${who}. Ändern kann es nur ${who}.</p>`}${out.join('')}`;
+  return out.join('');
 }
 function sheetCats(){
   return `<div class="sh-h"><h2 id="sh-t">Welche Kiste öffnest du?</h2><button class="x" data-a="close" aria-label="Schließen">${I.x}</button></div>
@@ -4507,8 +4756,8 @@ const zi3 = r => [0, 1, 2].map(() => new Spring(0, r, 1, .001));
 const ZI = {v:zi3(.9), t:zi3(.7), a:zi3(.4), h:zi3(.3), grow:new Spring(1, 1.5, 1, .0008), y:new Spring(0, .7), H:336};
 const ziPulse = i => { const h = ZI.h[i]; if (!h || RM) return; h.set(0); h.go(1, {resp:.2, done:() => h.go(0, {resp:.6})}); };
 // Alles, was Ring, Zeilen und Karten eines Zeitraums brauchen
-function ziState(){
-  const p = S.zp, key = goalPer(p), per = GPER[key], list = goalList(S.c.goals.get(p) || {}, key), t = today();
+function ziState(key = goalPer(S.zp)){
+  const p = S.zp, per = GPER[key], list = goalList(S.c.goals.get(p) || {}, key), t = today();
   const rs = list.map(x => { const r = goalProg(p, x, per.months); return {x, r, st:goalStat(x, r), done:!!x.done || r.reached}; });
   const pdue = list.map(x => x.due).filter(isDate).sort().at(-1) || '', from = list.map(x => goalFrom(x, per.months)).sort()[0];
   const total = pdue ? Math.max(1, daysBetween(from, pdue)) : 0;
@@ -4516,6 +4765,8 @@ function ziState(){
 }
 // Punkte: der Ring schließt sich erst mit dem Zieldatum, vorher zählt der Schnitt gegen die verstrichene Zeit
 const ziFill = ({r, done}) => done ? 1 : r.ty === 'points' ? (r.pct == null ? 0 : r.exp == null ? r.pct : Math.min(.985, r.avg / r.tg * r.exp)) : r.pct ?? 0;
+// Wohin die Ringe eines Zeitraums laufen
+function ziAim(key){ const {rs, f} = ziState(key), q = [0, 1, 2]; return {y:f, a:q.map(i => rs[i] ? 1 : .6), v:q.map(i => rs[i] ? ziFill(rs[i]) : 0), t:q.map(i => { const o = rs[i]; return o && !o.done && o.r.exp != null && o.r.pct != null ? o.r.exp : 0; })}; }
 const ziStat = ({x, r, done}) => done ? ['ok', 'Erreicht'] : r.left != null && r.left < 0 ? ['', 'Vorbei'] : r.on == null ? ['', 'Offen'] : r.on ? ['ok', 'Im Plan'] : ['hin', 'Hinter Plan'];
 const ziChip = o => { const [c, t] = ziStat(o); return `<span class="z-st ${c}"><i></i>${t}</span>`; };
 function ziVal({x, r, done}){
@@ -4539,8 +4790,9 @@ STG.ziele = {
     swap(this.zt, n ? `<span>${nm}${pdue ? ` bis ${fmtDate(pdue, true)}` : ''}</span>${pdue ? `<span>${Math.round(f * 100)} % der Zeit um</span>` : ''}` : '');
     this.cv.setAttribute('aria-label', rs.map(o => `${goalText(o.x)}: ${Math.round(ziFill(o) * 100)} Prozent, ${ziStat(o)[1]}`).join('. ') || `Noch keine ${per.pl}`);
     const tick = rs.some(o => !o.done && o.r.exp != null && o.r.pct != null);
-    morph(this.gr, rs.map((o, i) => `<button class="row" data-a="gjump" data-v="${i}" data-k="${ziId(o.x, i)}">${goalIc(o.x, o.r)}<span><b>${esc(goalText(o.x))}</b><small>${ziVal(o)}</small></span>${ziChip(o)}</button>`).join('') + (n ? `<p class="meta">Jeder Ring ist ein Ziel, außen das erste.${tick ? ' Der weiße Strich zeigt, wo du laut Plan heute wärst.' : ''}</p>` : ''), fresh);
-    ZI.y.go(f); [0, 1, 2].forEach(i => { const o = rs[i]; ZI.a[i].go(o ? 1 : .6); ZI.v[i].go(o ? ziFill(o) : 0, {resp:.9}); ZI.t[i].go(o && !o.done && o.r.exp != null && o.r.pct != null ? o.r.exp : 0); });
+    morph(this.gr, rs.map((o, i) => `<button class="row" data-a="gjump" data-v="${i}" data-k="${ziId(o.x, i)}">${goalIc(o.x, o.r)}<span><b>${esc(goalText(o.x))}</b><small>${ziVal(o)}</small></span>${ziChip(o)}</button>`).join('') + (n ? `<p class="meta">Jeder Ring ist ein Ziel, außen das erste.${tick ? ' Der weiße Strich zeigt, wo du laut Plan heute wärst.' : ''}</p>` : ''), fresh || S.sgFx);
+    if (SX.gp.on) return; // beim Umschalten führt der Schieber die Ringe
+    const z = ziAim(); ZI.y.go(z.y); [0, 1, 2].forEach(i => { ZI.a[i].go(z.a[i]); ZI.v[i].go(z.v[i], {resp:.9}); ZI.t[i].go(z.t[i]); });
   },
   enter(){ if (RM) return; ZI.grow.set(0); setTimeout(() => ZI.grow.go(1), S.intro === 'done' ? 60 : 260); },
   paint(){ if (this.V.w) this.V.draw({c:[this.W / 2, ZI.H / 2], v:new Float32Array(ZI.v.map(s => s.x)), t:new Float32Array(ZI.t.map(s => s.x)), a:new Float32Array(ZI.a.map(s => s.x)), h:new Float32Array(ZI.h.map(s => s.x)), y:ZI.y.x, grow:ZI.grow.x, m:this.m || 0}); }
@@ -5381,15 +5633,15 @@ function sheetAcct(){
   const row = (a, v, ic, t, s) => `<button class="row" type="button" data-a="${a}" data-v="${v}">${ic}<span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${I.r}</button>`;
   return `${head('Dein Konto')}
   <div class="acc">${P[p] ? av(p, 'lg') : ''}<div><p class="nm">${P[p] ? P[p].n : ''}</p><p class="meta">${esc(S.email)}</p></div></div>
-  <div id="thm" class="lks">${themeSec()}</div>
+  <div class="lks">${lumHTML()}</div>
   ${row('acct', 'lock', I.lock, 'App-Sperre', lockCfg() ? 'Eingeschaltet, nur auf diesem Gerät' : `PIN${bioOK ? ` oder ${BIO}` : ''} für dieses Gerät`)}
   ${row('acct', 'nts', I.bell, 'Mitteilungen', `<span id="nts-s">${ntsSum(pushState())}</span>`)}
   ${row('exp', '', I.dl, 'Daten exportieren', 'Tabellen oder komplette Sicherung')}
   ${row('acct', 'pw', I.key || I.lock, 'Passwort ändern', '')}
   <div class="sh-f"><button class="btn ghost txt" type="button" data-a="logout">Abmelden</button><span class="sp"></span><button class="btn pri" type="button" data-a="close">Fertig</button></div>`;
 }
-const SHEETS = {kadd:sheetKadd, khist:sheetKhist, kedit:sheetKedit, bell:sheetBell, info:sheetInfo, weeks:sheetWeeks, day:sheetDay, goal:sheetGoal, wadd:sheetWadd, mtab:sheetMtab, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp, gyd:sheetGyd};
-const LIVE = {stk:sheetStk, cal:sheetCal, bell:sheetBell, khist:sheetKhist, kedit:sheetKedit};
+const SHEETS = {kadd:sheetKadd, khist:sheetKhist, kedit:sheetKedit, bell:sheetBell, info:sheetInfo, weeks:sheetWeeks, day:sheetDay, goal:sheetGoal, wadd:sheetWadd, mtab:sheetMtab, meas:sheetMeas, cats:sheetCats, item:sheetItem, acct:sheetAcct, pause:sheetPause, weight:sheetWeight, stk:sheetStk, cal:sheetCal, exp:sheetExp, gyd:sheetGyd, hab:sheetHab};
+const LIVE = {stk:sheetStk, cal:sheetCal, bell:sheetBell, khist:sheetKhist, kedit:sheetKedit, hab:sheetHab};
 /* ---------- Sheets wie auf dem iPhone: Feder, Ziehen zum Schließen, Seite dahinter rückt zurück ---------- */
 const springs = {}, springT = {};
 // Feder mit Dämpfung und Antwortzeit (wie bei Apple), startet immer vom aktuellen Wert und lässt sich unterbrechen
@@ -5461,7 +5713,7 @@ function closeSheetFx(){
   const el = src.cloneNode(true);
   el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   el.setAttribute('aria-hidden', 'true'); el.inert = true; el.style.pointerEvents = 'none';
-  src.after(el);
+  src.after(el); luMove(el);
   ghost = {el, t:performance.now()};
   const v = shV; shV = 0;
   const me = ghost;
@@ -5477,7 +5729,7 @@ function openSheet(sh){
   if (sh.kind === 'meas') renderPh();
   $('#sheet').hidden = false; document.body.style.overflow = 'hidden';
   $('#panel').scrollTop = 0; $('#panel').classList.remove('scd');
-  openSheetFx(swap, prevP, h0); reveal($('#panel'));
+  luInit(); openSheetFx(swap, prevP, h0); reveal($('#panel'));
   $('#panel').focus({preventScroll:true});
 }
 function closeSheet(saved, keepFocus){
@@ -6587,6 +6839,7 @@ const GRX = {tom:['#F2C4B8', '#7E2B33', '#C96A4F'], maria:['#B4D0E0', '#4C6FA8',
 const GR = {v:ls.get(GVKEY) === 'ring' ? 'ring' : 'gx', m:null, box:null, R:null, sel:null, NW:26, sub:2, NL:52, c0:null, c1:null, sp:new Float32Array(0), sc:new Float32Array(0), n:0, id:0, st:[],
   yaw:new Spring(-.35, .5, 1, .0006), pit:new Spring(.74, .5, 1, .0006), zm:new Spring(1, .45, 1, .0006), grow:new Spring(1, 2, 1, .0008), mix:new Spring(1, .55, 1, .001), mk:new Spring(0, .3, .8, .002)};
 GR.m = new Spring(GR.v === 'ring' ? 1 : 0, .5, 1, .002);
+GR.yo = GR.po = 0; GR.gw = 1; // Drehung, Neigung und Wachstum beim Umschalten
 const grFull = () => GR.v === 'ring' && GR.m.x > .998; // die Ringe decken das Bild darunter ganz ab
 const grHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const grCol = k => { const p = GX.p === 'maria' ? 'maria' : 'tom', i = spx().all.filter(s => !GRC[p][s.k]).findIndex(s => s.k === k); return GRC[p][k] || (k === gxGym() ? GRC[p].gym : GRX[p][Math.max(0, i) % 3]); };
@@ -6643,19 +6896,20 @@ function grSync(){
   grTip(); tick();
 }
 // Dieselbe Rechnung wie im Shader, für Beschriftung und Antippen
-function grAt(w, a, r = grRad(w)){ const y = .055 * Math.sin(a * T2 - w * .12) * (r + .2) + .1 * (1 - r) * (1 - r), t = a * T2 + GR.yaw.x, x = Math.sin(t) * r, z = -Math.cos(t) * r, c = Math.cos(GR.pit.x), s = Math.sin(GR.pit.x), py = y * s - z * c, pz = y * c + z * s, k = 3.4 / (3.4 - pz), v = GR.view; return [GC.w / 2 + x * k * v.s, GC.h / 2 + v.y - py * k * v.s, pz]; }
+function grAt(w, a, r = grRad(w)){ const y = .055 * Math.sin(a * T2 - w * .12) * (r + .2) + .1 * (1 - r) * (1 - r), t = a * T2 + GR.yaw.x + GR.yo, x = Math.sin(t) * r, z = -Math.cos(t) * r, c = Math.cos(GR.pit.x + GR.po), s = Math.sin(GR.pit.x + GR.po), py = y * s - z * c, pz = y * c + z * s, k = 3.4 / (3.4 - pz), v = GR.view; return [GC.w / 2 + x * k * v.s, GC.h / 2 + v.y - py * k * v.s, pz]; }
 function grPaint(){
   const R = GR.R, gl = R?.gl, C = GC; if (!GR.box || S.tab !== 'recap') return;
-  const m = GR.m.x; GR.box.style.opacity = m > .998 ? '' : m.toFixed(3); GR.box.style.visibility = m > .002 ? '' : 'hidden';
+  const m = GR.m.x; GR.box.style.opacity = m > .998 ? '' : smooth(.06, .72, m).toFixed(3); GR.box.style.visibility = m > .002 ? '' : 'hidden';
+  GR.yo = RM ? 0 : (m - 1) * 1.5; GR.po = RM ? 0 : (m - 1) * .32; GR.gw = GR.grow.x * (RM ? 1 : smooth(-.05, 1, m));
   if (m < .002 || !gl || !R.ok || !C.W || (RC.kind === 'st' && RC.depth && ST.p > .98)) return;
   const d = Math.min(3, devicePixelRatio || 1, Math.sqrt(5e6 / (C.W * C.H))), w = Math.round(C.W * d), h = Math.round(C.H * d);
   if (R.cv.width !== w || R.cv.height !== h){ R.cv.width = w; R.cv.height = h; R.cv.style.width = C.W + 'px'; R.cv.style.height = C.H + 'px'; }
   const e = clamp(C.full, 0, 1), v = GR.view = {s:mix(Math.min(GX.cw * .405, GX.ch * .46), Math.min(GX.vw * .415, (GX.vh - 300) * .5), e) * GR.zm.x, y:mix(-14, -36, e)};
   if (R.st !== GR.id) grLoad();
   gl.viewport(0, 0, w, h); gl.clearColor(4 / 255, 1 / 255, 1 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-  for (const [p, va] of [[R.A, R.VA], [R.B, R.VB]]){ gl.useProgram(p.p); gl.uniform4f(p.u('u_v'), 0, v.y, C.W, C.H); gl.uniform4f(p.u('u_c'), GR.yaw.x, GR.pit.x, v.s, 0); gl.uniform1f(p.u('u_dpr'), d); gl.uniform1f(p.u('u_grow'), GR.grow.x); gl.uniform1f(p.u('u_mix'), GR.mix.x); gl.uniform1f(p.u('u_n'), GR.NW); gl.bindVertexArray(va); if (p === R.A) gl.drawElements(gl.TRIANGLES, R.ni, gl.UNSIGNED_SHORT, 0); else if (GR.n) gl.drawArrays(gl.POINTS, 0, GR.n); }
+  for (const [p, va] of [[R.A, R.VA], [R.B, R.VB]]){ gl.useProgram(p.p); gl.uniform4f(p.u('u_v'), 0, v.y, C.W, C.H); gl.uniform4f(p.u('u_c'), GR.yaw.x + GR.yo, GR.pit.x + GR.po, v.s, 0); gl.uniform1f(p.u('u_dpr'), d); gl.uniform1f(p.u('u_grow'), GR.gw); gl.uniform1f(p.u('u_mix'), GR.mix.x); gl.uniform1f(p.u('u_n'), GR.NW); gl.bindVertexArray(va); if (p === R.A) gl.drawElements(gl.TRIANGLES, R.ni, gl.UNSIGNED_SHORT, 0); else if (GR.n) gl.drawArrays(gl.POINTS, 0, GR.n); }
   gl.bindVertexArray(null);
-  const g = smooth(.7, 1, GR.grow.x), near = e > .5 && GR.zm.x > 1.25;
+  const g = smooth(.7, 1, GR.gw), near = e > .5 && GR.zm.x > 1.25;
   GR.ls.forEach((el, i) => { const x = GR.mn[i - 7], q = x ? grAt(x.w, 0) : grAt(GR.NW - 1, (i + .5) / 7, 1.1), o = x ? g * (near || (x.i % 3 === 0 && x.w > 4) ? 1 : 0) * smooth(.12, .35, Math.cos(GR.pit.x) + .2) : g; el.style.transform = `translate3d(${clamp(q[0], 14, C.w - 14).toFixed(1)}px,${q[1].toFixed(1)}px,0) translate(-50%,-50%)`; el.style.opacity = (o * mix(.45, 1, smooth(-1, 1, q[2]))).toFixed(3); });
   const s = GR.sel && GR.st.find(x => x.s === GR.sel); if (s){ const q = grAt(s.w, s.a); GR.mk_.style.transform = `translate3d(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px,0) scale(${mix(1.8, 1, GR.mk.x).toFixed(3)})`; } GR.mk_.style.opacity = s ? clamp(GR.mk.x, 0, 1).toFixed(3) : 0;
 }
@@ -6702,8 +6956,8 @@ function grMode(){
   patch($('#gxs .gx-sw'), segs('gxv', 'Ansicht', [['gx', 'Galaxy'], ['ring', 'Ringe']], GR.v)); if (GR.R) GR.R.cv.setAttribute('aria-label', GX.cv.getAttribute('aria-label') || '');
 }
 function grView(v){
-  if (v === GR.v) return; GR.v = v; ls.set(GVKEY, v); if (v === 'ring'){ grInit(); if (GR.m.x < .02) grEnter(); }
-  GR.m.go(v === 'ring' ? 1 : 0, {resp:.5}); GX.csig = null; GX.cnt = -1; grMode(); gxCount(); gxWake(); tick();
+  if (v === GR.v) return; GR.v = v; ls.set(GVKEY, v); if (v === 'ring') grInit(); // den Übergang führt SX.gxv
+  GX.csig = null; GX.cnt = -1; grMode(); gxCount(); gxWake(); tick();
 }
 /* ---------- Recap: Statistik ---------- */
 const ST = {p:0, sig:''};
@@ -6753,33 +7007,180 @@ function gxAct(a, v, e){
   else if (a === 'gxst') stOpen();
   else if (a === 'gxopen'){ GX.kb = e.detail === 0; gxOpen(); }
   else if (a === 'gxf'){ GX.filt = GX.filt === v ? null : v; if (GX.filt){ const l = GX.stars.filter(gxOn); if (l.length && !l.includes(GX.sel)) GX.sel = l.at(-1); } GX.cnt = -1; if (GR.sel && !grHit(GR.sel)) GR.sel = null; gxCount(); grSync(); gxWake(); }
-  else if (a === 'gxv') grView(v);
+  else if (a === 'gxv') sgPick(a, v);
   else if (a === 'gxwho'){ GX.p = GX.p === S.me ? partnerOf(S.me) : S.me; GX.filt = null; if (GX.p !== S.me && Date.now() - recAt > 30000) recLoad(); gxSync(); gxGrow(true); }
   else if (a === 'gxy'){ const ys = gxYears(), y = GX.y + Number(v); if (!ys.includes(y)) return; GX.y = y; GX.filt = null; GR.sel = null; gxSync(); gxGrow(true); if (!RM){ GR.grow.set(.25); GR.grow.go(1, {resp:1.3}); GR.yaw.go(GR.yaw.x + Number(v) * .5, {resp:.9}); } $(`#gxs [data-a=gxy][data-v="${v}"]:not(:disabled)`)?.focus({preventScroll:true}); }
 }
 gripDrag($('#stl'), {key:'stp', ok:() => RC.depth && RC.kind === 'st', get:() => ST.p, set:p => { ST.p = p; stPaint(); }, H:() => $('#stl .gy-sh').offsetHeight - 40, back:v => rcBack(v), stay:o => stP(1, o)});
 
-/* ---------- Darstellung: automatisch, hell oder dunkel ---------- */
+/* ---------- Darstellung: hell oder dunkel ----------
+   Ein Schalter aus Glas: Die Sonne verfinstert sich, für einen Moment steht nur ihr Rand, dann bleibt die Mondsichel.
+   X = Weg des Griffs von 0 (hell) bis 1 (dunkel). Alles andere folgt aus X, deshalb lässt er sich auch ziehen und jederzeit umkehren. */
 const SYSD = matchMedia('(prefers-color-scheme: dark)');
-const themeNow = () => { const t = ls.get('forme.theme'); return t === 'light' || t === 'dark' ? t : 'auto'; };
+const themeNow = () => { const t = ls.get('forme.theme'); return t === 'light' || t === 'dark' ? t : SYSD.matches ? 'dark' : 'light'; };
 function themeApply(){
-  const t = themeNow(), r = document.documentElement;
-  if (t === 'auto') delete r.dataset.theme; else r.dataset.theme = t;
-  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = (t === 'auto' ? /dark/.test(m.media) : t === 'dark') ? '#040101' : '#F1F6F9'; });
+  const t = themeNow(); document.documentElement.dataset.theme = t;
+  document.querySelectorAll('meta[name=theme-color]').forEach(m => { m.content = t === 'dark' ? '#040101' : '#F1F6F9'; });
 }
 function themeSet(t){
-  if (t === themeNow()) return;
-  if (t === 'auto') ls.del('forme.theme'); else ls.set('forme.theme', t);
-  const go = () => { themeApply(); paintThm(); $(`#thm [data-v=${t}]`)?.focus({preventScroll:true}); };
-  if (document.startViewTransition && !RM) document.startViewTransition(go); else go();
+  if (t === themeNow() && document.documentElement.dataset.theme === t) return;
+  ls.set('forme.theme', t);
+  if (!document.startViewTransition || RM) return themeApply();
+  // Die Seite blendet über, der Schalter selbst läuft dabei weiter
+  const b = LU.el; if (b?.isConnected) b.style.viewTransitionName = 'lum';
+  const done = () => { if (b) b.style.viewTransitionName = ''; };
+  document.startViewTransition(themeApply).finished.then(done, done);
 }
-function themeSec(){
-  const t = themeNow();
-  return `${segs('theme', 'Darstellung', [['auto', 'Automatisch'], ['light', 'Hell'], ['dark', 'Dunkel']], t)}<p class="hint">${t === 'auto' ? `Folgt der Einstellung deines Geräts, gerade ${SYSD.matches ? 'dunkel' : 'hell'}.` : `Bleibt immer ${t === 'dark' ? 'dunkel' : 'hell'}. Gilt nur für dieses Gerät.`}</p>`;
-}
-function paintThm(){ const el = $('#thm'); if (el) patch(el, themeSec()); }
-SYSD.addEventListener?.('change', paintThm);
 themeApply();
+
+const LUFS = `uniform float u_H,u_x,u_d,u_press,u_w,u_fl,u_gl;uniform vec4 u_sun,u_moon;
+float rb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float sq(vec2 p){vec2 q=abs(p)-vec2(.755,.92)+.74,m=max(q,0.);return min(max(q.x,q.y),0.)+pow(pow(m.x,2.4)+pow(m.y,2.4),1./2.4)-.74;}
+vec4 c=vec4(0.);
+void ov(vec3 k,float a){a=clamp(a,0.,1.);c=vec4(c.rgb*(1.-a)+k*a,c.a*(1.-a)+a);}
+void main(){
+  float aa=.75/(u_H*u_dpr);vec2 p=(gl_FragCoord.xy/u_dpr-u_s*.5)/u_H,k=(p-vec2(u_x,0.))/(1.-.035*u_press);
+  float dT=rb(p,vec2(1.35,.5),.5),dK=sq(k),D=u_d;
+  // Bahn
+  vec3 fill=mix(mix(vec3(.700,.710,.745),vec3(.655,.665,.705),p.y+.5),mix(vec3(.046,.047,.055),vec3(.060,.061,.071),p.y+.5),D);
+  ov(fill,1.-smoothstep(-aa,aa,dT));
+  ov(vec3(1.),(1.-smoothstep(.006,.006+2.*aa,abs(dT+.009)))*mix(.95,.14+.12*smoothstep(-.3,.5,p.y),D));
+  c.rgb+=vec3(1.)*exp(min(dT,0.)/.035)*step(dT,0.)*mix(.22,.03,D);
+  // Schatten des Griffs
+  float sh=sq(k-vec2(0.,-.09));ov(vec3(.02,.03,.05),smoothstep(.25,-.12,sh)*mix(.25,.60,D)*smoothstep(-aa,aa,dK));
+  if(dK<.03){
+    // Glas: am Rand biegt es, was darunter liegt, zur Mitte hin
+    float e=max(-dK,0.),u=clamp(1.-e/.32,0.,1.),bend=.38*(1.-sqrt(max(0.,1.-u*u)));
+    vec2 h=vec2(.004,0.),n=normalize(vec2(sq(k+h.xy)-sq(k-h.xy),sq(k+h.yx)-sq(k-h.yx))+1e-6),p2=p-n*bend;
+    float d2=rb(p2,vec2(1.35,.5),.5),a2=clamp(fwidth(d2)*.75,aa,.06);
+    vec3 free=mix(mix(vec3(.925,.930,.940),vec3(.965,.965,.970),k.y*.5+.5),mix(vec3(.112,.112,.120),vec3(.150,.147,.150),k.y*.5+.5),D);
+    vec3 band=mix(mix(vec3(.715,.722,.762),vec3(.662,.670,.712),k.y+.5),mix(vec3(.094,.095,.105),vec3(.112,.112,.124),k.y+.5),D);
+    float in2=1.-smoothstep(-a2,a2,d2);
+    vec3 g=mix(free,band,in2);
+    g=mix(g,mix(vec3(.86,.88,1.),vec3(.27,.26,.36),D),in2*smoothstep(.45,1.,u)*.45);
+    float ln2=1.-smoothstep(.007,.007+2.*a2,abs(d2));
+    g=mix(g,mix(vec3(1.),vec3(.40,.39,.46),D),ln2*mix(.95,.60,D));
+    g+=exp(-abs(d2)/.05)*mix(.10,.018,D);
+    g+=exp(-e/.045)*mix(.05,.035,D);
+    // Warmes Licht der Finsternis im Glas
+    g+=u_w*vec3(.20,.125,.065)*exp(-length(k)/.42);
+    // Sonne, Bedeckung, Strahlen
+    float r=length(k),rs=u_sun.x,ds=r-rs,om=length(k-u_moon.xy)-u_moon.z,mo=u_moon.z>.001?1.-smoothstep(-aa,aa,om):0.;
+    vec2 un=k/max(r,.001),od=length(u_moon.xy)>.004?normalize(u_moon.xy):vec2(0.);
+    float side=mix(1.,clamp(.45-.75*dot(un,od),0.,1.),step(.001,u_moon.z)*step(.5,D));
+    g+=vec3(1.)*(exp(-max(ds,0.)/.045)*.42+exp(-max(ds,0.)/.14)*.12)*u_gl*side*mix(.35,1.,D);
+    float an=atan(k.y,k.x),st=.78539816;an=mod(an+st*.5,st)-st*.5;vec2 q=r*vec2(cos(an),sin(an));
+    float ry=length(q-vec2(clamp(q.x,u_sun.y,u_sun.z),0.))-.02;
+    g=mix(g,vec3(1.),(1.-smoothstep(-aa,aa,ry))*u_sun.w*(1.-mo));g+=exp(-max(ry,0.)/.03)*.14*mix(.4,1.,D)*u_sun.w*(1.-mo);
+    float su=1.-smoothstep(-aa,aa,ds);
+    g=mix(g,mix(band*.55,vec3(.018,.016,.016),u_moon.w),su*mo*mix(.75,1.,u_moon.w)*step(.001,u_moon.z));
+    g=mix(g,vec3(1.),su*(1.-mo)*(1.-u_w));
+    // Rand der Sonne während der Finsternis
+    float dr=r-.219;
+    g+=u_w*(1.-smoothstep(-aa,aa,.0-dr)*.96)*(vec3(1.,.93,.80)*exp(-abs(dr)/.011)*1.1+vec3(1.,.70,.36)*exp(-max(dr,0.)/.035)*.72+vec3(.60,.35,.15)*exp(-max(dr,0.)/.15)*.45);
+    vec2 f=k-vec2(.184,.124);float fr=length(f);vec2 fd=vec2(dot(f,vec2(.7071)),dot(f,vec2(.7071,-.7071)));
+    g+=u_fl*(vec3(1.,.96,.88)*exp(-fr/.026)*1.5+vec3(1.,.90,.74)*(exp(-abs(fd.y)/.006)*exp(-abs(fd.x)/.085)+exp(-abs(fd.x)/.006)*exp(-abs(fd.y)/.075))*.85);
+    ov(clamp(g,0.,1.),1.-smoothstep(-aa,aa,dK));
+    // Kante des Glases
+    float ed=1.-smoothstep(.006,.006+2.*aa,abs(dK+.010));vec3 ec=mix(vec3(1.),mix(vec3(.30,.30,.33),vec3(.62,.61,.65),smoothstep(-.7,.8,k.y)),D);
+    ec=mix(ec,vec3(1.,.76,.48),u_w*smoothstep(.2,1.,dot(normalize(k+1e-4),vec2(.6,-.8))));ov(ec,ed*mix(1.,.75,D));
+    ov(vec3(.42,.46,.54),(1.-smoothstep(.0,.004+2.*aa,abs(dK-.004)))*.30*(1.-D));
+  }
+  c.rgb+=(hash(gl_FragCoord.xy)-.5)/255.*c.a;
+  o=vec4(clamp(c.rgb,0.,c.a),c.a);
+}`;
+// Weg des Griffs über die Zeit, alle 0,1 s: zügig los, langsam durch die Finsternis, zügig ans Ziel
+const LUP = [0, .018, .05, .09, .135, .183, .235, .283, .325, .365, .402, .43, .446, .457, .466, .475, .483, .491, .5, .509, .521, .54, .57, .612, .662, .722, .79, .855, .908, .948, .975, .99, 1];
+const luX = t => { const f = clamp(t * 10, 0, LUP.length - 1), i = Math.min(LUP.length - 2, Math.floor(f)), u = f - i, a = LUP[Math.max(0, i - 1)], b = LUP[i], c = LUP[i + 1], d = LUP[Math.min(LUP.length - 1, i + 2)]; return b + .5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a))); };
+const luT = x => { let a = 0, b = (LUP.length - 1) / 10; for (let i = 0; i < 24; i++){ const m = (a + b) / 2; luX(m) < x ? a = m : b = m; } return (a + b) / 2; };
+// Zwischenwerte aus einer kleinen Tabelle: [Weg, Werte …]
+const luK = (x, k) => { let i = 0; while (i < k.length - 2 && x > k[i + 1][0]) i++; const [a, b] = [k[i], k[i + 1]], u = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return a.slice(1).map((v, j) => mix(v, b[j + 1], u)); };
+const LUS = [[0, .121, .206, .247, 1], [.1, .124, .206, .247, 1], [.18, .15, .2, .238, 1], [.235, .168, .195, .226, 1], [.27, .186, .2, .218, 1], [.31, .198, .206, .214, .8], [.36, .214, .21, .212, 0], [.41, .219, .21, .212, 0], [1, .219, .21, .212, 0]];
+const LUM = [[.255, -.17, -.14, 0, 0], [.27, -.155, -.125, .05, .1], [.30, -.127, -.105, .1, .2], [.335, -.094, -.072, .127, .35], [.365, -.055, -.05, .166, .6], [.402, -.022, -.028, .193, .85], [.43, -.004, -.004, .213, 1], [.455, 0, 0, .213, 1], [.525, 0, 0, .213, 1], [.57, .012, .014, .206, .95], [.612, .03, .03, .2, .7], [.662, .055, .055, .196, .35], [.79, .08, .08, .193, 0], [1, .083, .083, .193, 0]];
+const LU = {cv:null, V:null, el:null, H:52, X:0, t:0, to:0, dir:1, run:false, hand:false, k:'', x:new Spring(0, .1, 1, .0005), r:new Spring(0, .3, 1, .001), p:new Spring(0, .24, 1, .002)};
+const lumHTML = () => `<button class="lum" type="button" role="switch" data-a="theme" aria-checked="${themeNow() === 'dark'}" aria-label="Dunkle Darstellung"><span aria-hidden="true">Hell</span><span aria-hidden="true">Dunkel</span></button>`;
+function luInit(){
+  if (LU.run) luEnd(); LU.el = $('#panel .lum'); const b = LU.el; if (!b) return;
+  if (!LU.cv){ LU.cv = document.createElement('canvas'); LU.V = glview(LU.cv, LUFS, null, true); }
+  b.prepend(LU.cv); LU.V.size(216, 132); b.classList.toggle('no', !LU.V.gl);
+  LU.to = LU.X = themeNow() === 'dark' ? 1 : 0; LU.t = LU.to * (LUP.length - 1) / 10; LU.run = LU.hand = false; LU.r.set(0); LU.p.set(0); LU.k = '';
+  LU.tx = [...b.querySelectorAll('span')].map((s, i) => { const w = s.offsetWidth, l = 108 + (i ? -.57 : .57) * LU.H - w / 2; s.style.left = l + 'px'; return {s, l, w}; });
+  b.addEventListener('pointerdown', () => LU.p.go(1, {resp:.2})); for (const e of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(e, () => LU.p.go(0, {resp:.4}));
+  drag(b, {
+    start:() => { LU.run = false; LU.hand = true; LU.x.set(LU.X); LU.dir = 0; return LU.X; },
+    move:(d, x) => { const to = clamp(x + d / (1.7 * LU.H), 0, 1); LU.dir = Math.sign(to - LU.x.to) || LU.dir; LU.x.go(to, {resp:.09}); },
+    end:(v, x, e) => { LU.hand = false; const s = v / (1.7 * LU.H), to = e.type === 'pointercancel' ? LU.to : LU.X + project(s) > .5 ? 1 : 0; luGo(to, clamp(Math.abs(s) * .5, 1, 3) * (to ? 1 : -1)); }
+  });
+  luPaint(0);
+}
+function luGo(to, r){
+  LU.to = to; LU.dir = to ? 1 : -1; LU.el?.setAttribute('aria-checked', !!to);
+  if (RM){ LU.X = to; LU.t = to * (LUP.length - 1) / 10; luTheme(true); luPaint(0); return; }
+  LU.t = luT(LU.X); LU.r.x = r ?? LU.r.x; LU.r.go(LU.dir, {resp:.3}); LU.run = true; tick();
+}
+const luTap = () => { if (LU.el) luGo(LU.to ? 0 : 1); };
+function luEnd(){ LU.run = false; LU.X = LU.to; LU.t = LU.to * (LUP.length - 1) / 10; LU.r.set(0); luTheme(true); }
+// Hell wird dunkel, sobald sich die Sonne verdeckt, und umgekehrt, sobald sie wieder hervorkommt
+function luTheme(end){
+  const X = LU.X, now = themeNow();
+  const t = end ? (LU.to ? 'dark' : 'light') : LU.hand ? (X > .42 ? 'dark' : X < .12 ? 'light' : now) : LU.dir > 0 ? (X > .13 ? 'dark' : now) : X < .42 ? 'light' : now;
+  if (t !== now) themeSet(t);
+}
+function luPaint(dt){
+  const T = (LUP.length - 1) / 10;
+  if (LU.run){ LU.t = clamp(LU.t + dt * LU.r.x, 0, T); LU.X = luX(LU.t); if (!LU.el?.isConnected || (LU.to ? LU.t >= T : LU.t <= 0)) luEnd(); else { luTheme(); tick(); } }
+  else if (LU.hand){ LU.X = LU.x.x; luTheme(); }
+  if (!LU.el?.isConnected || !LU.V) return;
+  const X = LU.X, k = X.toFixed(4) + LU.p.x.toFixed(3); if (k === LU.k) return; LU.k = k;
+  const H = LU.H, x = (X - .5) * 1.7, w = smooth(.41, .455, X) * (1 - smooth(.525, .59, X)), edge = [108 + (x + .755) * H, 108 + (x - .755) * H];
+  LU.V.draw({H, x, d:smooth(.08, .41, X), press:LU.p.x, sun:luK(X, LUS), moon:luK(X, LUM), w, fl:smooth(.455, .472, X) * (1 - smooth(.49, .515, X)), gl:1 - w});
+  LU.tx.forEach(({s, l, w:b}, i) => { const o = i ? smooth(.70, .92, X) : 1 - smooth(.06, .235, X), c = i ? `inset(0 ${Math.max(0, l + b - edge[1]).toFixed(1)}px 0 0)` : `inset(0 0 0 ${Math.max(0, edge[0] - l).toFixed(1)}px)`; s.style.opacity = o.toFixed(3); s.style.clipPath = c; });
+}
+paints.push(luPaint);
+// Das Blatt schließt als Kopie: Die Leinwand zieht mit um, damit der Schalter sichtbar bleibt
+function luMove(root){ const b = root.querySelector('.lum'); if (!b || !LU.cv) return; b.querySelector('canvas')?.remove(); b.prepend(LU.cv); LU.el = b; LU.tx = [...b.querySelectorAll('span')].map((s, i) => ({...LU.tx[i], s})); LU.k = ''; luPaint(0); }
+
+/* ---------- Umschalter, deren Inhalt mitwandert ----------
+   Der Weg des Schiebers (0 bis 1) steuert auch die Seite: Wie bei nebeneinander liegenden Seiten zieht das Alte ab,
+   in der Mitte wechselt der Inhalt, das Neue kommt von der Seite des Schieberfelds. Finger und Seite hängen am selben Wert, jede Bewegung lässt sich umkehren. */
+const SX = {
+  // Konto: die Kiste blendet zwischen beiden Farben
+  kp:{x:new Spring(0, .44, 1, .001), get:() => PEOPLE.indexOf(S.kp), set(i){ S.kp = PEOPLE[i]; S.armed = null; }, els:['#main', '#stg .k-st'], soft:[], at(x){ KS.m.set(1 - x); }},
+  // Ziele: jeder Ring läuft von seinem alten auf seinen neuen Stand
+  gp:{x:new Spring(0, .44, 1, .001), get:() => goalPer(S.zp) === 'half' ? 1 : 0, set(i){ S.gp = i ? 'half' : 'year'; }, els:['#main', '#stg .z-gr', '#stg .z-zt'], soft:['#stg .z-md'], box:'#stg .z-dl', hh:new Spring(0, .42, 1, .3),
+    start(){ this.a = ziAim('year'); this.b = ziAim('half'); }, at(x){ const {a, b} = this; for (const k of ['v', 't', 'a']) ZI[k].forEach((s, i) => s.set(mix(a[k][i], b[k][i], x))); ZI.y.set(mix(a.y, b.y, x)); }},
+  // Recap: Die Galaxy kommt näher und löst sich auf, aus ihrer Mitte wachsen und drehen sich die Ringe
+  gxv:{x:GR.m, get:() => GR.v === 'ring' ? 1 : 0, set(i){ grView(i ? 'ring' : 'gx'); }, els:['#gxs .gx-lg'], soft:[], start(){ grInit(); GR.grow.set(1); },
+    at(x){ const c = GX.cv.style, on = x > 0 && x < 1 && !RM; c.scale = on ? (1 + .3 * x * x).toFixed(4) : ''; c.filter = on ? `blur(${(14 * smooth(.1, .9, x)).toFixed(2)}px)` : '';
+      const b = GX.box.style, mid = x > 0 && x < 1; b.setProperty('--gv', mid ? (1 - smooth(0, .4, x)).toFixed(3) : 1); b.setProperty('--rv', mid ? smooth(.55, .95, x).toFixed(3) : 1); gxWake(); }}
+};
+function sxSet(h, i){
+  if (h.get() === i) return;
+  if (rq){ cancelAnimationFrame(rq); clearTimeout(rqT); rq = 0; }
+  const el = h.box && $(h.box)?.parentElement, a = el?.offsetHeight;
+  h.set(i); S.sgFx = true; try { draw(); } finally { S.sgFx = false; }
+  // Wird die Karte höher oder flacher, wächst sie dorthin
+  if (el && !RM){ el.style.height = ''; const b = el.offsetHeight; if (Math.abs(a - b) > 1){ h.hh.set(a); h.hh.go(b); h.el = el; el.style.height = a + 'px'; } }
+}
+function sgPick(a, v){
+  const h = SX[a], b = $(`.seg.sl [data-a="${a}"][data-v="${v}"]`), sg = b?.parentElement; if (!sg) return;
+  const i = [...sg.children].indexOf(b) - 1; if (i === h.x.to && i === h.get()) return;
+  h.on = true; h.start?.(); sgTo(sg.firstElementChild, i); h.x.go(i, {resp:.44, damp:1}); clearTimeout(h.tm); h.tm = setTimeout(() => { if (!h.drag && h.x.to === i) sxSet(h, i); }, 700);
+}
+// Wechselt der Stand auf anderem Weg (anderer Reiter, neue Daten), springt der Wert ohne Bewegung mit
+function sxSync(){ for (const k in SX){ const h = SX[k], i = h.get(); if (!h.on && h.x.to !== i) h.x.set(i); } }
+paints.push(() => {
+  for (const k in SX){
+    const h = SX[k]; if (h.el){ const l = liveSp.has(h.hh); h.el.style.height = l ? h.hh.x.toFixed(1) + 'px' : ''; if (!l) h.el = null; }
+    if (!h.on) continue;
+    const x = clamp(h.x.x, 0, 1), rest = !h.drag && !liveSp.has(h.x), n = x > .5 ? 1 : 0;
+    h.at(x); sxSet(h, rest ? h.x.to : n);
+    const q = rest ? 0 : 1 - Math.abs(2 * x - 1), o = q ? (1 - smooth(0, .94, q)).toFixed(3) : '', tx = q && !RM ? `${((x > .5 ? 1 - x : -x) * 60).toFixed(2)}px` : '', bl = q && !RM ? `blur(${(q * 9).toFixed(2)}px)` : '';
+    for (const s of h.els){ const el = $(s); if (el){ el.style.opacity = o; el.style.translate = tx; } }
+    for (const s of h.soft){ const el = $(s); if (el){ el.style.opacity = o; el.style.filter = bl; } }
+    if (rest) h.on = false;
+  }
+});
 
 /* ---------- Zeichnen ---------- */
 const VIEWS = {aktivitaet:[heroAkt, mainAkt], recap:[heroRecap, mainRecap], konto:[heroKonto, mainKonto], koerper:[heroKoerper, mainKoerper], ziele:[heroZiele, mainZiele], training:[heroTraining, mainTraining]};
@@ -6857,13 +7258,14 @@ function draw(){
     b.classList.toggle('dot', !!d);
     if (sp && sp.textContent !== t) sp.textContent = t;
   }
+  nvSync(); sxSync();
   const [h, m] = VIEWS[S.tab];
   // Eingaben (Gewicht, Notiz am Tag) überstehen ein Neuzeichnen, auch wenn gerade Daten der anderen Person kommen
   const kin = [...document.querySelectorAll('#main input[id], #panel #d-note')].map(x => [x.id, x.value]);
   const fid = f?.id && f.matches?.('#main input[id], #d-note') ? f.id : null, fsel = fid ? [f.selectionStart, f.selectionEnd] : null;
   const still = !!S.tabFx || drTab !== S.tab; drTab = S.tab;
   if (morph($('#hero'), h(), still)){ const th = $('#hero .th'); if (th) (th.querySelector('.wn') || th).append(w); }
-  if (morph($('#main'), m(), still) === true) reveal($('#main'));
+  if (morph($('#main'), m(), still || S.sgFx) === true) reveal($('#main'));
   morph($('#note'), notes(), true); document.body.classList.toggle('t-akt', S.tab === 'aktivitaet');
   stage();
   const qh = qbarPaint(), qb = $('#qbar'); qb.hidden = !qh; document.body.classList.toggle('hasq', !!qh);
@@ -7052,7 +7454,7 @@ document.addEventListener('click', e => {
     case 'pushtest': pushTest(); break;
     case 'logout': logout(); break;
     case 'retry': location.reload(); break;
-    case 'kp': S.kp = v; S.armed = null; render(); break;
+    case 'kp': case 'gp': sgPick(a, v); break;
     case 'cats': if (ownItem(v, 'reward')) openSheet({kind:'cats', id:v}); break;
     case 'cat': { const id = S.sheet?.id; closeSheet(false, true); openChest(id, v); break; }
     case 'kbox': kTap(); break;
@@ -7062,7 +7464,6 @@ document.addEventListener('click', e => {
     case 'done': markDone(v); break;
     case 'goal': openGoal(v); break;
     case 'gdel': deleteGoal(); break;
-    case 'gp': if (GPER[v]){ S.gp = v; render(); } break;
     case 'wadd': if (S.me && S.zp === S.me && canWrite()){ openSheet({kind:'wadd'}); } break;
     case 'mtab': if (S.me && S.zp === S.me) openSheet({kind:'mtab', back:S.sheet?.kind === 'khist' ? {kind:'khist'} : null}); break;
     case 'gsave': saveGoal(); break;
@@ -7101,9 +7502,9 @@ document.addEventListener('click', e => {
     case 'wall': if (S.me && S.zp === S.me) openSheet({kind:'weight', arm:null}); break;
     case 'wdel': delWeight(v); break;
     case 'stk': if (P[v] && ready()) openSheet({kind:'stk', p:v}); break;
-    case 'stkp': if (S.sheet?.kind === 'stk' && P[v]){ S.sheet.p = v; $('#panel').innerHTML = sheetStk(); } break;
+    case 'stkp': if (S.sheet?.kind === 'stk' && P[v]){ S.sheet.p = v; patch($('#panel'), sheetStk()); } break;
     case 'cal': if (ready()) openCal(); break;
-    case 'calp': if (S.sheet?.kind === 'cal' && P[v]){ S.sheet.p = v; $('#panel').innerHTML = sheetCal(); } break;
+    case 'calp': if (S.sheet?.kind === 'cal' && P[v]){ S.sheet.p = v; patch($('#panel'), sheetCal()); } break;
     case 'calm': if (S.sheet?.kind === 'cal'){ const m = addMonth(S.sheet.m, Number(v)); if (m >= firstMonth() && m <= monthOf(today())){ S.sheet.m = m; S.sheet.sel = null; $('#panel').innerHTML = sheetCal(); $('#panel [data-a="calm"][data-v="' + v + '"]')?.focus(); } } break;
     case 'cald': if (S.sheet?.kind === 'cal'){ S.sheet.sel = S.sheet.sel === v ? null : v; const y = $('#panel').scrollTop; $('#panel').innerHTML = sheetCal(); $('#panel').scrollTop = y; $(`#panel [data-a="cald"][data-v="${v}"]`)?.focus({preventScroll:true}); } break;
     case 'caled': if (S.sheet?.kind === 'cal' && S.me && canEditDay(v)){ const back = {...S.sheet, sel:v}; closeSheet(false, true); openSheet({kind:'day', d:v, p:S.me, back}); } break;
@@ -7124,7 +7525,12 @@ document.addEventListener('click', e => {
     case 'lockafter': { const c = lockCfg(); if (c){ c.after = Number(v); lockSave(c); paintLks(); } break; }
     case 'lockoff': lockDrop(); paintLks(); toast('App-Sperre ist ausgeschaltet'); break;
     case 'locknow': closeSheet(); lockNow(true); break;
-    case 'theme': themeSet(v); break;
+    case 'theme': luTap(); break;
+    case 'hab': if (hbOn() && ready()) openSheet({kind:'hab'}); break;
+    case 'hbw': hbSet(x => x.w.push(Number(v))); break;
+    case 'hbu': hbSet(x => x.w.pop()); break;
+    case 'hbk': hbSet(x => { x.k = x.k.includes(v) ? x.k.filter(k => k !== v) : [...x.k, v]; }); break;
+    case 'hbs': hbSet(x => { x.s = x.s == null ? HBS : clamp(x.s + Number(v) * .5, 3, 12); }); break;
   }
 });
 document.addEventListener('input', e => {
